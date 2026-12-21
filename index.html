@@ -441,7 +441,7 @@
     .hub-chip {
       font-size: 0.64rem;
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #03101d;
       background: var(--cyan);
@@ -479,22 +479,21 @@
 
     .archive-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: 1fr;
+      gap: 14px;
       padding-bottom: 42px;
-    }
-
-    @media (max-width: 680px) {
-      .archive-grid { grid-template-columns: 1fr; }
     }
 
     .archive-card {
       position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 185px;
+      max-height: 280px;
       background: #060d1b;
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
-      min-height: 290px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -512,7 +511,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center center;
+      object-position: center 42%;
       display: block;
     }
 
@@ -521,10 +520,15 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(
+        90deg,
+        rgba(4, 8, 17, 0.86) 0%,
+        rgba(4, 8, 17, 0.56) 58%,
+        rgba(4, 8, 17, 0.25) 100%
+      ),
+      linear-gradient(
         180deg,
         rgba(4, 8, 17, 0.08) 0%,
-        rgba(4, 8, 17, 0.35) 48%,
-        rgba(4, 8, 17, 0.88) 100%
+        rgba(4, 8, 17, 0.84) 100%
       );
       pointer-events: none;
     }
@@ -540,23 +544,24 @@
       color: var(--cyan);
       font-weight: 800;
       margin-bottom: 4px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
 
     .archive-body {
       position: relative;
       z-index: 2;
-      padding: 18px 16px 16px;
+      max-width: 540px;
+      padding: 16px 18px;
       background: transparent;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      gap: 6px;
+      gap: 4px;
     }
 
     .archive-body h3 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: #fff;
@@ -566,13 +571,13 @@
     .archive-body p {
       margin: 0;
       font-size: 0.82rem;
-      line-height: 1.45;
-      color: #dbeafe;
+      line-height: 1.4;
+      color: #e0f2fe;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
 
     .archive-link {
-      margin-top: 6px;
+      margin-top: 4px;
       align-self: flex-start;
       font-size: 0.72rem;
       font-weight: 800;
@@ -645,11 +650,11 @@
         <span>Active / Banned</span>
       </div>
       <div class="metric">
-        <strong>28.7K+</strong>
+        <strong>34.1K+</strong>
         <span>Total Followers</span>
       </div>
       <div class="metric">
-        <strong>1.01M+</strong>
+        <strong>2.5M+</strong>
         <span>Combined Likes</span>
       </div>
     </div>
@@ -798,7 +803,7 @@
 
       <a class="hub-option" href="https://chat.whatsapp.com/LYxG8jN7E5N2nd5aWKRDiJ?s=cl&p=a&iam=2" target="_blank" rel="noopener">
         <div class="hub-top">
-          <span class="hub-chip">Sri Lanka No.1 Admin Support</span>
+          <span class="hub-chip">Srilanka No 1 Admin support wp group 🎐</span>
           <span class="hub-chip alt">Group</span>
         </div>
         <h3>Backgrounds</h3>
@@ -808,7 +813,7 @@
 
       <a class="hub-option" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener">
         <div class="hub-top">
-          <span class="hub-chip">Sri Lanka No.1 Assets Drop</span>
+          <span class="hub-chip">Srilanka No 1 Admin support wp channel 🎐</span>
           <span class="hub-chip alt">Channel</span>
         </div>
         <h3>Backgrounds</h3>
