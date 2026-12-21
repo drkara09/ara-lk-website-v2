@@ -14,6 +14,8 @@
       --muted: #9eb3d1;
       --cyan: #24c6ff;
       --blue: #1677ff;
+      --ok: #22c55e;
+      --ban: #ef4444;
     }
 
     * { box-sizing: border-box; }
@@ -151,10 +153,7 @@
       text-transform: uppercase;
     }
 
-    h1 span {
-      display: block;
-      color: var(--cyan);
-    }
+    h1 span { display: block; color: var(--cyan); }
 
     .creator-sub {
       margin: 10px 0 12px;
@@ -173,11 +172,7 @@
       max-width: 560px;
     }
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .btn {
       display: inline-flex;
@@ -278,6 +273,10 @@
       gap: 10px;
     }
 
+    @media (max-width: 560px) {
+      .channels-grid { grid-template-columns: 1fr; }
+    }
+
     .channel-card {
       display: block;
       text-decoration: none;
@@ -302,6 +301,100 @@
       line-height: 1.45;
       color: var(--muted);
       word-break: break-word;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      background: var(--panel-solid);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      color: #03101d;
+      background: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .accounts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .accounts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .acc-card {
+      background: var(--panel-solid);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .acc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .acc-handle {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #fff;
+      word-break: break-word;
+    }
+
+    .badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge.active-acc {
+      color: #bbf7d0;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+
+    .badge.banned-acc {
+      color: #fecaca;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+    }
+
+    .acc-meta {
+      font-size: 0.78rem;
+      color: var(--cyan);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .acc-note {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
     }
 
     .portfolio-grid {
@@ -375,7 +468,7 @@
     </div>
     <nav class="nav">
       <a href="#hero">Edits</a>
-      <a href="#channels">Bio</a>
+      <a href="#accounts">Accounts</a>
       <a href="#telemetry">Telemetry</a>
       <a href="#portfolio">Projects</a>
       <a href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener">Contact</a>
@@ -398,14 +491,14 @@
       <h1>ARA LK <span>EDITS &amp; CLIPS</span></h1>
       <div class="creator-sub">ARA STATUS • CREATIVE</div>
       <p class="lead">
-        The official creative space for ARA LK — bringing viral edits, trending TikTok drops,
+        The official creative space for ARA LK — bringing viral edits, TikTok account history,
         community telemetry, and visual project showcases together in one command center.
       </p>
       <div class="actions">
         <a class="btn primary" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">Enter TikTok ↗</a>
         <a class="btn" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener">WhatsApp Chat ↗</a>
         <a class="btn" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener">Facebook Page ↗</a>
-        <a class="btn" href="#portfolio">Project Vault</a>
+        <a class="btn" href="#accounts">TT Archive</a>
       </div>
       <div class="scroll-hint">Scroll to explore<br />↓</div>
     </div>
@@ -414,25 +507,139 @@
   <section id="telemetry" class="wrap">
     <div class="sec-head">
       <h2>Creator Telemetry</h2>
-      <p>Live Hub Snapshot</p>
+      <p>Archive Snapshot</p>
     </div>
     <div class="telemetry-grid">
       <div class="metric">
-        <strong>120 FPS</strong>
-        <span>Video Quality</span>
+        <strong>11</strong>
+        <span>Tracked TT Pages</span>
       </div>
       <div class="metric">
-        <strong>24/7</strong>
-        <span>Hub Status</span>
+        <strong>7 / 4</strong>
+        <span>Active / Banned</span>
       </div>
       <div class="metric">
-        <strong>8.7 MB</strong>
-        <span>Hero Edit Size</span>
+        <strong>28.7K+</strong>
+        <span>Total Followers</span>
       </div>
       <div class="metric">
-        <strong>103K+</strong>
-        <span>Reach / Engagement</span>
+        <strong>1.01M+</strong>
+        <span>Combined Likes</span>
       </div>
+    </div>
+  </section>
+
+  <section id="accounts" class="wrap">
+    <div class="sec-head">
+      <h2>TikTok Accounts Archive</h2>
+      <p>History, Pages &amp; Ban Log</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all" type="button">All (11)</button>
+      <button class="filter-btn" data-filter="active" type="button">Active (7)</button>
+      <button class="filter-btn" data-filter="banned" type="button">Banned (4)</button>
+    </div>
+
+    <div class="accounts-grid" id="accountsGrid">
+      <article class="acc-card" data-status="active">
+        <div class="acc-top">
+          <span class="acc-handle">@ara_quotes1</span>
+          <span class="badge active-acc">Active</span>
+        </div>
+        <div class="acc-meta">ARA • 284 Followers • 12.8K Likes</div>
+        <p class="acc-note">Admin: Janiru • "WRITING MY OWN UNFINISHED STORY"</p>
+      </article>
+
+      <article class="acc-card" data-status="banned">
+        <div class="acc-top">
+          <span class="acc-handle">@ara_status</span>
+          <span class="badge banned-acc">Banned</span>
+        </div>
+        <div class="acc-meta">ARA • 8,715 Followers • 236.8K Likes</div>
+        <p class="acc-note">Legacy high-reach page — no longer available on TikTok.</p>
+      </article>
+
+      <article class="acc-card" data-status="active">
+        <div class="acc-top">
+          <span class="acc-handle">@krishu.4you</span>
+          <span class="badge active-acc">Active</span>
+        </div>
+        <div class="acc-meta">ARAZZ • 6,603 Followers • 184.3K Likes</div>
+        <p class="acc-note">ARA STATUS • Gampaha • "WHERE FEELINGS BECOME WORDS"</p>
+      </article>
+
+      <article class="acc-card" data-status="active">
+        <div class="acc-top">
+          <span class="acc-handle">@moonn_page</span>
+          <span class="badge active-acc">Active</span>
+        </div>
+        <div class="acc-meta">The Ara • 3,087 Followers • 134.6K Likes</div>
+        <p class="acc-note">Road to 200K • Romantic &amp; quote edit archive.</p>
+      </article>
+
+      <article class="acc-card" data-status="active">
+        <div class="acc-top">
+          <span class="acc-handle">@ara.lk</span>
+          <span class="badge active-acc">Active</span>
+        </div>
+        <div class="acc-meta">ARA • 1,542 Followers • 77.5K Likes</div>
+        <p class="acc-note">Primary current hub • ARA STATUS • Gampaha.</p>
+      </article>
+
+      <article class="acc-card" data-status="active">
+        <div class="acc-top">
+          <span class="acc-handle">ARAZz 🖤</span>
+          <span class="badge active-acc">Active</span>
+        </div>
+        <div class="acc-meta">6,648 Followers • 100.2K Likes</div>
+        <p class="acc-note">Secondary edit vault • "ERASE ALL YOUR FACKING MEMORIES".</p>
+      </article>
+
+      <article class="acc-card" data-status="active">
+        <div class="acc-top">
+          <span class="acc-handle">@sevi.lk</span>
+          <span class="badge active-acc">Active</span>
+        </div>
+        <div class="acc-meta">SEVII - Q • 1,568 Followers • 55.1K Likes</div>
+        <p class="acc-note">High-engagement clip showcase (473.9K top clip view).</p>
+      </article>
+
+      <article class="acc-card" data-status="active">
+        <div class="acc-top">
+          <span class="acc-handle">@sevi_status</span>
+          <span class="badge active-acc">Active</span>
+        </div>
+        <div class="acc-meta">SEVII - Q • 1,575 Followers • 54.3K Likes</div>
+        <p class="acc-note">Backup status &amp; roster page.</p>
+      </article>
+
+      <article class="acc-card" data-status="banned">
+        <div class="acc-top">
+          <span class="acc-handle">user88509640987</span>
+          <span class="badge banned-acc">Banned</span>
+        </div>
+        <div class="acc-meta">@mora_statuss • 1,035 Followers • 49K Likes</div>
+        <p class="acc-note">Account banned during past moderation waves.</p>
+      </article>
+
+      <article class="acc-card" data-status="banned">
+        <div class="acc-top">
+          <span class="acc-handle">user83114431844</span>
+          <span class="badge banned-acc">Banned</span>
+        </div>
+        <div class="acc-meta">@methuz.lk • 2,602 Followers • 50.4K Likes</div>
+        <p class="acc-note">Account banned — archived in history log.</p>
+      </article>
+
+      <article class="acc-card" data-status="banned">
+        <div class="acc-top">
+          <span class="acc-handle">user58830264435</span>
+          <span class="badge banned-acc">Banned</span>
+        </div>
+        <div class="acc-meta">@_thinu_page_ • 458 Followers • 14.5K Likes</div>
+        <p class="acc-note">Account banned — no longer available.</p>
+      </article>
     </div>
   </section>
 
@@ -511,8 +718,22 @@
       }
       syncButton();
     });
-
     syncButton();
+
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const accCards = document.querySelectorAll(".acc-card");
+
+    filterBtns.forEach((fBtn) => {
+      fBtn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        fBtn.classList.add("active");
+        const mode = fBtn.dataset.filter;
+        accCards.forEach((card) => {
+          const show = mode === "all" || card.dataset.status === mode;
+          card.style.display = show ? "" : "none";
+        });
+      });
+    });
   </script>
 </body>
 </html>
