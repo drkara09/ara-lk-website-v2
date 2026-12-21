@@ -7,11 +7,11 @@
   <style>
     :root {
       --bg: #040811;
-      --panel: rgba(8, 15, 29, 0.78);
-      --panel-solid: #0a1222;
-      --border: rgba(120, 205, 255, 0.22);
+      --panel: rgba(8, 15, 29, 0.56);
+      --panel-solid: rgba(10, 18, 34, 0.62);
+      --border: rgba(120, 205, 255, 0.24);
       --text: #f3f8ff;
-      --muted: #9eb3d1;
+      --muted: #a6bddc;
       --cyan: #24c6ff;
       --blue: #1677ff;
     }
@@ -25,6 +25,34 @@
       background: var(--bg);
       color: var(--text);
       overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Full-page fixed background video */
+    .bg-video-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 55%;
+      display: block;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(4, 8, 17, 0.88) 0%, rgba(4, 8, 17, 0.58) 55%, rgba(4, 8, 17, 0.42) 100%),
+        linear-gradient(180deg, rgba(4, 8, 17, 0.45) 0%, rgba(4, 8, 17, 0.78) 65%, rgba(4, 8, 17, 0.92) 100%);
     }
 
     .snow-layer {
@@ -67,8 +95,8 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 14px;
-      background: rgba(4, 8, 17, 0.84);
-      backdrop-filter: blur(12px);
+      background: rgba(4, 8, 17, 0.72);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -118,7 +146,8 @@
     .nav a:hover, .music-pill {
       color: var(--text);
       border-color: var(--border);
-      background: rgba(36, 198, 255, 0.1);
+      background: rgba(36, 198, 255, 0.14);
+      backdrop-filter: blur(8px);
     }
 
     .hero {
@@ -128,26 +157,6 @@
       flex-direction: column;
       justify-content: space-between;
       padding: 20px 16px 28px;
-      overflow: hidden;
-    }
-
-    .hero-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 65%;
-      z-index: 0;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(4, 8, 17, 0.92) 0%, rgba(4, 8, 17, 0.55) 60%, rgba(4, 8, 17, 0.35) 100%),
-        linear-gradient(180deg, rgba(4, 8, 17, 0.35) 0%, rgba(4, 8, 17, 0.98) 95%);
-      z-index: 1;
     }
 
     .hero-top {
@@ -184,6 +193,7 @@
       line-height: 0.98;
       letter-spacing: -0.02em;
       text-transform: uppercase;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
     }
 
     h1 span { display: block; color: var(--cyan); }
@@ -199,10 +209,11 @@
 
     .lead {
       margin: 0 0 20px;
-      color: var(--muted);
+      color: #c5d7ef;
       font-size: 0.94rem;
       line-height: 1.55;
       max-width: 560px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
     }
 
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -221,7 +232,7 @@
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--text);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
     }
 
     .btn.primary {
@@ -240,6 +251,8 @@
     }
 
     .wrap {
+      position: relative;
+      z-index: 2;
       max-width: 820px;
       margin: 0 auto;
       padding: 26px 16px;
@@ -259,6 +272,7 @@
       font-size: 1.35rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
     }
 
     .sec-head p {
@@ -281,6 +295,7 @@
 
     .metric {
       background: var(--panel-solid);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px;
@@ -309,6 +324,7 @@
 
     .filter-btn {
       background: var(--panel-solid);
+      backdrop-filter: blur(10px);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -338,6 +354,7 @@
 
     .acc-card {
       background: var(--panel-solid);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px;
@@ -377,14 +394,14 @@
 
     .badge.active-acc {
       color: #bbf7d0;
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid rgba(34, 197, 94, 0.48);
     }
 
     .badge.banned-acc {
       color: #fecaca;
-      background: rgba(239, 68, 68, 0.18);
-      border: 1px solid rgba(239, 68, 68, 0.5);
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(239, 68, 68, 0.52);
     }
 
     .acc-meta {
@@ -405,7 +422,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
     @media (max-width: 640px) {
@@ -419,7 +436,8 @@
       gap: 10px;
       text-decoration: none;
       color: inherit;
-      background: linear-gradient(160deg, rgba(14, 27, 52, 0.96), rgba(8, 15, 29, 0.96));
+      background: linear-gradient(160deg, rgba(14, 27, 52, 0.68), rgba(8, 15, 29, 0.64));
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 15px;
@@ -451,8 +469,8 @@
 
     .hub-chip.alt {
       color: #bae6fd;
-      background: rgba(22, 119, 255, 0.24);
-      border: 1px solid rgba(36, 198, 255, 0.35);
+      background: rgba(22, 119, 255, 0.28);
+      border: 1px solid rgba(36, 198, 255, 0.38);
     }
 
     .hub-option h3 {
@@ -477,11 +495,68 @@
       color: var(--cyan);
     }
 
+    /* Separate Contact Links Grid */
+    .quick-contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .quick-contact-grid { grid-template-columns: 1fr; }
+    }
+
+    .contact-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--panel-solid);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .contact-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    .contact-pill-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .contact-pill-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .contact-pill-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .contact-pill-arrow {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
     .archive-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
-      padding-bottom: 42px;
+      padding-bottom: 48px;
     }
 
     .archive-card {
@@ -490,7 +565,7 @@
       aspect-ratio: 16 / 9;
       min-height: 185px;
       max-height: 280px;
-      background: #060d1b;
+      background: rgba(6, 13, 27, 0.72);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
@@ -590,6 +665,12 @@
   </style>
 </head>
 <body>
+  <div class="bg-video-wrap" aria-hidden="true">
+    <video id="heroVideo" class="bg-video" autoplay muted loop playsinline poster="ara-creative-logo.jpg">
+      <source src="hero.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
   <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
   <header class="topbar">
@@ -601,17 +682,13 @@
       <a href="#hero">Edits</a>
       <a href="#accounts">Pages</a>
       <a href="#telemetry">Telemetry</a>
-      <a href="#contact-hub">Contact &amp; Hub</a>
+      <a href="#contact-hub">Hub</a>
+      <a href="#quick-contact">Contact</a>
       <a href="#archive">Archive</a>
     </nav>
   </header>
 
   <section id="hero" class="hero">
-    <video id="heroVideo" class="hero-video" autoplay muted loop playsinline poster="ara-creative-logo.jpg">
-      <source src="hero.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-overlay"></div>
-
     <div class="hero-top">
       <button class="music-pill" id="snowBtn" type="button">❄ Snow On</button>
       <button class="music-pill" id="musicBtn" type="button">♫ Music</button>
@@ -627,7 +704,7 @@
       </p>
       <div class="actions">
         <a class="btn primary" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">Enter TikTok ↗</a>
-        <a class="btn" href="#contact-hub">Contact Options</a>
+        <a class="btn" href="#quick-contact">Contact Me</a>
         <a class="btn" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener">WhatsApp Chat ↗</a>
         <a class="btn" href="#archive">Project Archive</a>
       </div>
@@ -776,18 +853,18 @@
 
   <section id="contact-hub" class="wrap">
     <div class="sec-head">
-      <h2>Contact &amp; Hub Options</h2>
-      <p>Telegram • Bots • Backgrounds</p>
+      <h2>Hub Options</h2>
+      <p>Direct DM • Bots • Backgrounds</p>
     </div>
 
     <div class="contact-hub-grid">
-      <a class="hub-option" href="https://t.me/NoraaZz0" target="_blank" rel="noopener">
+      <a class="hub-option" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener">
         <div class="hub-top">
           <span class="hub-chip">Direct DM</span>
-          <span class="hub-chip alt">Telegram</span>
+          <span class="hub-chip alt">WhatsApp</span>
         </div>
-        <h3>Telegram Account</h3>
-        <p>Direct contact for edits, collabs, and private inquiries via t.me/NoraaZz0.</p>
+        <h3>WhatsApp Direct</h3>
+        <p>Direct message for edits, collabs, and private inquiries via WhatsApp.</p>
         <span class="hub-action">Message Now ↗</span>
       </a>
 
@@ -796,7 +873,7 @@
           <span class="hub-chip">Fast Tools</span>
           <span class="hub-chip alt">Telegram Bot</span>
         </div>
-        <h3>🖤 Aяa TεsT Bo†</h3>
+        <h3>Aяa TεsT Bo† 🖤</h3>
         <p>Media &amp; MP3 downloader with fast modes and smart replies.</p>
         <span class="hub-action">Launch Bot ↗</span>
       </a>
@@ -819,6 +896,47 @@
         <h3>Backgrounds</h3>
         <p>Curated wallpapers, edit backgrounds, and audio drops straight to your feed.</p>
         <span class="hub-action">Follow Channel ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="quick-contact" class="wrap">
+    <div class="sec-head">
+      <h2>Contact Me</h2>
+      <p>TikTok • WhatsApp • Mail • Telegram</p>
+    </div>
+
+    <div class="quick-contact-grid">
+      <a class="contact-pill" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">
+        <div class="contact-pill-left">
+          <span class="contact-pill-label">Contact in TikTok</span>
+          <span class="contact-pill-sub">@ara.lk</span>
+        </div>
+        <span class="contact-pill-arrow">↗</span>
+      </a>
+
+      <a class="contact-pill" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener">
+        <div class="contact-pill-left">
+          <span class="contact-pill-label">Contact in WhatsApp</span>
+          <span class="contact-pill-sub">+94 77 453 9865</span>
+        </div>
+        <span class="contact-pill-arrow">↗</span>
+      </a>
+
+      <a class="contact-pill" href="mailto:nezuustatus@gmail.com">
+        <div class="contact-pill-left">
+          <span class="contact-pill-label">Contact in Mail</span>
+          <span class="contact-pill-sub">nezuustatus@gmail.com</span>
+        </div>
+        <span class="contact-pill-arrow">↗</span>
+      </a>
+
+      <a class="contact-pill" href="https://t.me/NoraaZz0" target="_blank" rel="noopener">
+        <div class="contact-pill-left">
+          <span class="contact-pill-label">Contact in Telegram</span>
+          <span class="contact-pill-sub">t.me/NoraaZz0</span>
+        </div>
+        <span class="contact-pill-arrow">↗</span>
       </a>
     </div>
   </section>
