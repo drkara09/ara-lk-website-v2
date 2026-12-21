@@ -92,11 +92,11 @@
 
     .hero {
       position: relative;
-      min-height: 82vh;
+      min-height: 88vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px 16px 28px;
+      padding: 16px 16px 28px;
       overflow: hidden;
     }
 
@@ -115,7 +115,7 @@
       inset: 0;
       background:
         linear-gradient(90deg, rgba(4, 8, 17, 0.92) 0%, rgba(4, 8, 17, 0.55) 60%, rgba(4, 8, 17, 0.35) 100%),
-        linear-gradient(180deg, rgba(4, 8, 17, 0.35) 0%, rgba(4, 8, 17, 0.98) 95%);
+        linear-gradient(180deg, rgba(4, 8, 17, 0.45) 0%, rgba(4, 8, 17, 0.98) 95%);
       z-index: 1;
     }
 
@@ -123,7 +123,45 @@
       position: relative;
       z-index: 2;
       display: flex;
-      justify-content: flex-end;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto 14px;
+    }
+
+    .top-reel-box {
+      position: relative;
+      width: min(320px, 74vw);
+      height: 128px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(8, 15, 29, 0.86);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .top-reel-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+    }
+
+    .top-reel-label {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #03101d;
+      background: var(--cyan);
     }
 
     .hero-inner {
@@ -366,81 +404,7 @@
       line-height: 1.45;
     }
 
-    .hub-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 640px) {
-      .hub-strip { grid-template-columns: 1fr; }
-    }
-
-    .hub-card {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      background: rgba(10, 18, 34, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
-    }
-
-    .hub-head {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 8px;
-    }
-
-    .hub-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-size: 0.85rem;
-      font-weight: 800;
-      background: rgba(36, 198, 255, 0.16);
-      color: var(--cyan);
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .hub-title {
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #fff;
-    }
-
-    .hub-sub {
-      font-size: 0.68rem;
-      color: var(--muted);
-    }
-
-    .hub-pill {
-      display: inline-block;
-      font-size: 0.64rem;
-      font-weight: 700;
-      color: #9be7ff;
-      background: rgba(22, 119, 255, 0.16);
-      border: 1px solid rgba(36, 198, 255, 0.28);
-      border-radius: 999px;
-      padding: 2px 8px;
-      margin-bottom: 7px;
-    }
-
-    .hub-card p {
-      margin: 0;
-      font-size: 0.76rem;
-      line-height: 1.42;
-      color: var(--muted);
-    }
-
-    .community-grid {
+    .contact-hub-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
@@ -448,54 +412,70 @@
     }
 
     @media (max-width: 640px) {
-      .community-grid { grid-template-columns: 1fr; }
+      .contact-hub-grid { grid-template-columns: 1fr; }
     }
 
-    .comm-card {
+    .hub-option {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       text-decoration: none;
       color: inherit;
-      background: var(--panel-solid);
+      background: linear-gradient(160deg, rgba(14, 27, 52, 0.96), rgba(8, 15, 29, 0.96));
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 15px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
-    .comm-top {
+    .hub-option:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    .hub-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .comm-tag {
-      font-size: 0.65rem;
+    .hub-chip {
+      font-size: 0.64rem;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--cyan);
+      color: #03101d;
+      background: var(--cyan);
+      padding: 3px 8px;
+      border-radius: 999px;
     }
 
-    .comm-card h3 {
+    .hub-chip.alt {
+      color: #bae6fd;
+      background: rgba(22, 119, 255, 0.24);
+      border: 1px solid rgba(36, 198, 255, 0.35);
+    }
+
+    .hub-option h3 {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: 1rem;
       color: #fff;
+      letter-spacing: 0.03em;
     }
 
-    .comm-card p {
+    .hub-option p {
       margin: 0;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      line-height: 1.42;
+      line-height: 1.45;
     }
 
-    .comm-cta {
-      font-size: 0.7rem;
+    .hub-action {
+      font-size: 0.72rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--cyan);
     }
@@ -604,19 +584,24 @@
       <a href="#hero">Edits</a>
       <a href="#accounts">Pages</a>
       <a href="#telemetry">Telemetry</a>
-      <a href="#archive">Hub &amp; Archive</a>
-      <a href="https://t.me/NoraaZz0" target="_blank" rel="noopener">Telegram</a>
-      <a href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">TikTok</a>
+      <a href="#contact-hub">Contact &amp; Hub</a>
+      <a href="#archive">Archive</a>
     </nav>
   </header>
 
   <section id="hero" class="hero">
     <video id="heroVideo" class="hero-video" autoplay muted loop playsinline poster="ara-creative-logo.jpg">
-      <source src="gojo.v1.mp4" type="video/mp4" />
+      <source src="hero.mp4" type="video/mp4" />
     </video>
     <div class="hero-overlay"></div>
 
     <div class="hero-top">
+      <div class="top-reel-box">
+        <video id="heroVideoTop" class="top-reel-video" autoplay muted loop playsinline poster="ara-creative-logo.jpg">
+          <source src="gojo.v1.mp4" type="video/mp4" />
+        </video>
+        <span class="top-reel-label">Gojo V1 • Top</span>
+      </div>
       <button class="music-pill" id="musicBtn" type="button">♫ Music</button>
     </div>
 
@@ -626,11 +611,11 @@
       <div class="creator-sub">ARA STATUS • CREATIVE</div>
       <p class="lead">
         The official creative space for ARA LK — bringing viral edits, TikTok page history,
-        community telemetry, Telegram bots, and WhatsApp channels into one command center.
+        community telemetry, bots, and Backgrounds spaces together in one command center.
       </p>
       <div class="actions">
         <a class="btn primary" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">Enter TikTok ↗</a>
-        <a class="btn" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener">Telegram Bot ↗</a>
+        <a class="btn" href="#contact-hub">Contact Options</a>
         <a class="btn" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener">WhatsApp Chat ↗</a>
         <a class="btn" href="#archive">Project Archive</a>
       </div>
@@ -777,88 +762,56 @@
     </div>
   </section>
 
-  <section id="archive" class="wrap">
-    <div class="hub-strip">
-      <a class="hub-card" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">
-        <div class="hub-head">
-          <div class="hub-icon">♪</div>
-          <div>
-            <div class="hub-title">TikTok Reels</div>
-            <div class="hub-sub">ARA LK Edits</div>
-          </div>
-        </div>
-        <span class="hub-pill">120 FPS Hub</span>
-        <p>Primary edit drops, viral anime cuts, and motion graphics.</p>
-      </a>
-
-      <a class="hub-card" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener">
-        <div class="hub-head">
-          <div class="hub-icon">✈</div>
-          <div>
-            <div class="hub-title">🖤 Aяa TεsT Bo†</div>
-            <div class="hub-sub">@Arazz_bot_01_bot</div>
-          </div>
-        </div>
-        <span class="hub-pill">Media &amp; MP3</span>
-        <p>Fast modes, smart replies, and instant media downloader.</p>
-      </a>
-
-      <a class="hub-card" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener">
-        <div class="hub-head">
-          <div class="hub-icon">❝</div>
-          <div>
-            <div class="hub-title">Quote Vault</div>
-            <div class="hub-sub">Sinhala &amp; English</div>
-          </div>
-        </div>
-        <span class="hub-pill">Trending Lines</span>
-        <p>Romantic, breakup, and motivational captions &amp; status edits.</p>
-      </a>
-    </div>
-
+  <section id="contact-hub" class="wrap">
     <div class="sec-head">
-      <h2>Communities &amp; Bots</h2>
-      <p>WhatsApp • Telegram</p>
+      <h2>Contact &amp; Hub Options</h2>
+      <p>Telegram • Bots • Backgrounds</p>
     </div>
 
-    <div class="community-grid">
-      <a class="comm-card" href="https://chat.whatsapp.com/LYxG8jN7E5N2nd5aWKRDiJ?s=cl&p=a&iam=2" target="_blank" rel="noopener">
-        <div class="comm-top">
-          <span class="comm-tag">WhatsApp Group</span>
-          <span class="comm-cta">Join ↗</span>
+    <div class="contact-hub-grid">
+      <a class="hub-option" href="https://t.me/NoraaZz0" target="_blank" rel="noopener">
+        <div class="hub-top">
+          <span class="hub-chip">Direct DM</span>
+          <span class="hub-chip alt">Telegram</span>
         </div>
-        <h3>Srilanka No 1 Admin support group</h3>
-        <p>Admin coordination, page protection, and squad updates.</p>
+        <h3>Telegram Account</h3>
+        <p>Direct contact for edits, collabs, and private inquiries via t.me/NoraaZz0.</p>
+        <span class="hub-action">Message Now ↗</span>
       </a>
 
-      <a class="comm-card" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener">
-        <div class="comm-top">
-          <span class="comm-tag">WhatsApp Channel</span>
-          <span class="comm-cta">Follow ↗</span>
-        </div>
-        <h3>ʙ ᴀ ᴄ ᴋ ɢ ʀ ᴏ ᴜ ɴ ᴅ s 🎐</h3>
-        <p>Background assets, wallpapers, and sound drops on WhatsApp.</p>
-      </a>
-
-      <a class="comm-card" href="https://t.me/NoraaZz0" target="_blank" rel="noopener">
-        <div class="comm-top">
-          <span class="comm-tag">Telegram Account</span>
-          <span class="comm-cta">Open ↗</span>
-        </div>
-        <h3>t.me/NoraaZz0</h3>
-        <p>Direct Telegram contact for edits, collabs, and private requests.</p>
-      </a>
-
-      <a class="comm-card" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener">
-        <div class="comm-top">
-          <span class="comm-tag">Telegram Bot</span>
-          <span class="comm-cta">Launch ↗</span>
+      <a class="hub-option" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener">
+        <div class="hub-top">
+          <span class="hub-chip">Fast Tools</span>
+          <span class="hub-chip alt">Telegram Bot</span>
         </div>
         <h3>🖤 Aяa TεsT Bo†</h3>
         <p>Media &amp; MP3 downloader with fast modes and smart replies.</p>
+        <span class="hub-action">Launch Bot ↗</span>
+      </a>
+
+      <a class="hub-option" href="https://chat.whatsapp.com/LYxG8jN7E5N2nd5aWKRDiJ?s=cl&p=a&iam=2" target="_blank" rel="noopener">
+        <div class="hub-top">
+          <span class="hub-chip">Sri Lanka No.1 Admin Support</span>
+          <span class="hub-chip alt">Group</span>
+        </div>
+        <h3>Backgrounds</h3>
+        <p>Trusted Sri Lanka admin support group for page protection, backups, and team chat.</p>
+        <span class="hub-action">Join Group ↗</span>
+      </a>
+
+      <a class="hub-option" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener">
+        <div class="hub-top">
+          <span class="hub-chip">Sri Lanka No.1 Assets Drop</span>
+          <span class="hub-chip alt">Channel</span>
+        </div>
+        <h3>Backgrounds</h3>
+        <p>Curated wallpapers, edit backgrounds, and audio drops straight to your feed.</p>
+        <span class="hub-action">Follow Channel ↗</span>
       </a>
     </div>
+  </section>
 
+  <section id="archive" class="wrap">
     <div class="sec-head">
       <h2>The Project Archive</h2>
       <p>Edits • Quotes • Tools</p>
@@ -891,7 +844,7 @@
             <h3>Sinhala // English</h3>
             <p>Viral status lines, breakup quotes, and aesthetic reel overlays.</p>
           </div>
-          <a class="archive-link" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener">Open Channel ↗</a>
+          <a class="archive-link" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener">Open Page ↗</a>
         </div>
       </article>
 
@@ -904,7 +857,7 @@
           <div>
             <div class="archive-meta">03 / Telegram Bot</div>
             <h3>Bot Hub</h3>
-            <p>Direct media downloader, smart replies, and squad community tools.</p>
+            <p>Direct media downloader, smart replies, and Backgrounds community tools.</p>
           </div>
           <a class="archive-link" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener">Open Bot ↗</a>
         </div>
@@ -913,18 +866,21 @@
   </section>
 
   <script>
-    const video = document.getElementById("heroVideo");
+    const heroVideo = document.getElementById("heroVideo");
+    const topVideo = document.getElementById("heroVideoTop");
     const btn = document.getElementById("musicBtn");
 
     function syncButton() {
-      const isMuted = video.muted || video.volume === 0;
+      const isMuted = heroVideo.muted || heroVideo.volume === 0;
       btn.textContent = isMuted ? "♫ Music" : "❚❚ Mute";
     }
 
     btn.addEventListener("click", async () => {
-      video.muted = !video.muted;
-      if (!video.muted) {
-        try { await video.play(); } catch (e) {}
+      const nextMuted = !heroVideo.muted;
+      heroVideo.muted = nextMuted;
+      topVideo.muted = true;
+      if (!nextMuted) {
+        try { await heroVideo.play(); } catch (e) {}
       }
       syncButton();
     });
