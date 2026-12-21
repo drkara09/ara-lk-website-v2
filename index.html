@@ -14,8 +14,6 @@
       --muted: #9eb3d1;
       --cyan: #24c6ff;
       --blue: #1677ff;
-      --ok: #22c55e;
-      --ban: #ef4444;
     }
 
     * { box-sizing: border-box; }
@@ -354,6 +352,13 @@
       margin-bottom: 6px;
     }
 
+    .acc-rank {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
     .acc-handle {
       font-weight: 800;
       font-size: 0.92rem;
@@ -468,7 +473,7 @@
     </div>
     <nav class="nav">
       <a href="#hero">Edits</a>
-      <a href="#accounts">Accounts</a>
+      <a href="#accounts">Pages</a>
       <a href="#telemetry">Telemetry</a>
       <a href="#portfolio">Projects</a>
       <a href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener">Contact</a>
@@ -491,14 +496,14 @@
       <h1>ARA LK <span>EDITS &amp; CLIPS</span></h1>
       <div class="creator-sub">ARA STATUS • CREATIVE</div>
       <p class="lead">
-        The official creative space for ARA LK — bringing viral edits, TikTok account history,
+        The official creative space for ARA LK — bringing viral edits, TikTok page history,
         community telemetry, and visual project showcases together in one command center.
       </p>
       <div class="actions">
         <a class="btn primary" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">Enter TikTok ↗</a>
         <a class="btn" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener">WhatsApp Chat ↗</a>
         <a class="btn" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener">Facebook Page ↗</a>
-        <a class="btn" href="#accounts">TT Archive</a>
+        <a class="btn" href="#accounts">Pages Archive</a>
       </div>
       <div class="scroll-hint">Scroll to explore<br />↓</div>
     </div>
@@ -512,7 +517,7 @@
     <div class="telemetry-grid">
       <div class="metric">
         <strong>11</strong>
-        <span>Tracked TT Pages</span>
+        <span>Tracked Pages</span>
       </div>
       <div class="metric">
         <strong>7 / 4</strong>
@@ -531,8 +536,8 @@
 
   <section id="accounts" class="wrap">
     <div class="sec-head">
-      <h2>TikTok Accounts Archive</h2>
-      <p>History, Pages &amp; Ban Log</p>
+      <h2>TikTok Pages Archive</h2>
+      <p>Sorted High → Low Likes</p>
     </div>
 
     <div class="filters">
@@ -542,103 +547,103 @@
     </div>
 
     <div class="accounts-grid" id="accountsGrid">
-      <article class="acc-card" data-status="active">
+      <article class="acc-card" data-status="banned" data-likes="236800" data-followers="8715">
         <div class="acc-top">
-          <span class="acc-handle">@ara_quotes1</span>
-          <span class="badge active-acc">Active</span>
-        </div>
-        <div class="acc-meta">ARA • 284 Followers • 12.8K Likes</div>
-        <p class="acc-note">Admin: Janiru • "WRITING MY OWN UNFINISHED STORY"</p>
-      </article>
-
-      <article class="acc-card" data-status="banned">
-        <div class="acc-top">
-          <span class="acc-handle">@ara_status</span>
+          <span class="acc-handle"><span class="acc-rank">#1</span>ARA</span>
           <span class="badge banned-acc">Banned</span>
         </div>
-        <div class="acc-meta">ARA • 8,715 Followers • 236.8K Likes</div>
+        <div class="acc-meta">8,715 Followers • 236.8K Likes</div>
         <p class="acc-note">Legacy high-reach page — no longer available on TikTok.</p>
       </article>
 
-      <article class="acc-card" data-status="active">
+      <article class="acc-card" data-status="active" data-likes="184300" data-followers="6603">
         <div class="acc-top">
-          <span class="acc-handle">@krishu.4you</span>
+          <span class="acc-handle"><span class="acc-rank">#2</span>ARAZZ</span>
           <span class="badge active-acc">Active</span>
         </div>
-        <div class="acc-meta">ARAZZ • 6,603 Followers • 184.3K Likes</div>
+        <div class="acc-meta">6,603 Followers • 184.3K Likes</div>
         <p class="acc-note">ARA STATUS • Gampaha • "WHERE FEELINGS BECOME WORDS"</p>
       </article>
 
-      <article class="acc-card" data-status="active">
+      <article class="acc-card" data-status="active" data-likes="134600" data-followers="3087">
         <div class="acc-top">
-          <span class="acc-handle">@moonn_page</span>
+          <span class="acc-handle"><span class="acc-rank">#3</span>The Ara</span>
           <span class="badge active-acc">Active</span>
         </div>
-        <div class="acc-meta">The Ara • 3,087 Followers • 134.6K Likes</div>
+        <div class="acc-meta">3,087 Followers • 134.6K Likes</div>
         <p class="acc-note">Road to 200K • Romantic &amp; quote edit archive.</p>
       </article>
 
-      <article class="acc-card" data-status="active">
+      <article class="acc-card" data-status="active" data-likes="100200" data-followers="6648">
         <div class="acc-top">
-          <span class="acc-handle">@ara.lk</span>
-          <span class="badge active-acc">Active</span>
-        </div>
-        <div class="acc-meta">ARA • 1,542 Followers • 77.5K Likes</div>
-        <p class="acc-note">Primary current hub • ARA STATUS • Gampaha.</p>
-      </article>
-
-      <article class="acc-card" data-status="active">
-        <div class="acc-top">
-          <span class="acc-handle">ARAZz 🖤</span>
+          <span class="acc-handle"><span class="acc-rank">#4</span>ARAZz 🖤</span>
           <span class="badge active-acc">Active</span>
         </div>
         <div class="acc-meta">6,648 Followers • 100.2K Likes</div>
         <p class="acc-note">Secondary edit vault • "ERASE ALL YOUR FACKING MEMORIES".</p>
       </article>
 
-      <article class="acc-card" data-status="active">
+      <article class="acc-card" data-status="active" data-likes="77500" data-followers="1542">
         <div class="acc-top">
-          <span class="acc-handle">@sevi.lk</span>
+          <span class="acc-handle"><span class="acc-rank">#5</span>ARA</span>
           <span class="badge active-acc">Active</span>
         </div>
-        <div class="acc-meta">SEVII - Q • 1,568 Followers • 55.1K Likes</div>
+        <div class="acc-meta">1,542 Followers • 77.5K Likes</div>
+        <p class="acc-note">Primary current hub • ARA STATUS • Gampaha.</p>
+      </article>
+
+      <article class="acc-card" data-status="active" data-likes="55100" data-followers="1568">
+        <div class="acc-top">
+          <span class="acc-handle"><span class="acc-rank">#6</span>SEVII - Q</span>
+          <span class="badge active-acc">Active</span>
+        </div>
+        <div class="acc-meta">1,568 Followers • 55.1K Likes</div>
         <p class="acc-note">High-engagement clip showcase (473.9K top clip view).</p>
       </article>
 
-      <article class="acc-card" data-status="active">
+      <article class="acc-card" data-status="active" data-likes="54300" data-followers="1575">
         <div class="acc-top">
-          <span class="acc-handle">@sevi_status</span>
+          <span class="acc-handle"><span class="acc-rank">#7</span>SEVII - Q</span>
           <span class="badge active-acc">Active</span>
         </div>
-        <div class="acc-meta">SEVII - Q • 1,575 Followers • 54.3K Likes</div>
+        <div class="acc-meta">1,575 Followers • 54.3K Likes</div>
         <p class="acc-note">Backup status &amp; roster page.</p>
       </article>
 
-      <article class="acc-card" data-status="banned">
+      <article class="acc-card" data-status="banned" data-likes="50400" data-followers="2602">
         <div class="acc-top">
-          <span class="acc-handle">user88509640987</span>
+          <span class="acc-handle"><span class="acc-rank">#8</span>Methuz LK</span>
           <span class="badge banned-acc">Banned</span>
         </div>
-        <div class="acc-meta">@mora_statuss • 1,035 Followers • 49K Likes</div>
-        <p class="acc-note">Account banned during past moderation waves.</p>
+        <div class="acc-meta">2,602 Followers • 50.4K Likes</div>
+        <p class="acc-note">Page banned — archived in history log.</p>
       </article>
 
-      <article class="acc-card" data-status="banned">
+      <article class="acc-card" data-status="banned" data-likes="49000" data-followers="1035">
         <div class="acc-top">
-          <span class="acc-handle">user83114431844</span>
+          <span class="acc-handle"><span class="acc-rank">#9</span>Nora Status</span>
           <span class="badge banned-acc">Banned</span>
         </div>
-        <div class="acc-meta">@methuz.lk • 2,602 Followers • 50.4K Likes</div>
-        <p class="acc-note">Account banned — archived in history log.</p>
+        <div class="acc-meta">1,035 Followers • 49K Likes</div>
+        <p class="acc-note">Page banned during past moderation waves.</p>
       </article>
 
-      <article class="acc-card" data-status="banned">
+      <article class="acc-card" data-status="banned" data-likes="14500" data-followers="458">
         <div class="acc-top">
-          <span class="acc-handle">user58830264435</span>
+          <span class="acc-handle"><span class="acc-rank">#10</span>Thinu Page</span>
           <span class="badge banned-acc">Banned</span>
         </div>
-        <div class="acc-meta">@_thinu_page_ • 458 Followers • 14.5K Likes</div>
-        <p class="acc-note">Account banned — no longer available.</p>
+        <div class="acc-meta">458 Followers • 14.5K Likes</div>
+        <p class="acc-note">Page banned — no longer available.</p>
+      </article>
+
+      <article class="acc-card" data-status="active" data-likes="12800" data-followers="284">
+        <div class="acc-top">
+          <span class="acc-handle"><span class="acc-rank">#11</span>ARA Quotes</span>
+          <span class="badge active-acc">Active</span>
+        </div>
+        <div class="acc-meta">284 Followers • 12.8K Likes</div>
+        <p class="acc-note">Admin: Janiru • "WRITING MY OWN UNFINISHED STORY"</p>
       </article>
     </div>
   </section>
@@ -651,7 +656,7 @@
     <div class="channels-grid">
       <a class="channel-card" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">
         <h3>TikTok Reels</h3>
-        <p>@ara.lk — Primary hub for anime edits, viral drops, and motion clips.</p>
+        <p>ARA LK — Primary hub for anime edits, viral drops, and motion clips.</p>
       </a>
       <a class="channel-card" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener">
         <h3>Ara Status FB</h3>
@@ -720,8 +725,17 @@
     });
     syncButton();
 
+    const accountsGrid = document.getElementById("accountsGrid");
+    const accCards = Array.from(accountsGrid.querySelectorAll(".acc-card"));
     const filterBtns = document.querySelectorAll(".filter-btn");
-    const accCards = document.querySelectorAll(".acc-card");
+
+    accCards
+      .sort((a, b) => Number(b.dataset.likes) - Number(a.dataset.likes))
+      .forEach((card, idx) => {
+        const rankEl = card.querySelector(".acc-rank");
+        if (rankEl) rankEl.textContent = `#${idx + 1}`;
+        accountsGrid.appendChild(card);
+      });
 
     filterBtns.forEach((fBtn) => {
       fBtn.addEventListener("click", () => {
