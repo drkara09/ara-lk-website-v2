@@ -106,7 +106,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center 65%;
       z-index: 0;
     }
 
@@ -265,42 +265,6 @@
       text-transform: uppercase;
     }
 
-    .channels-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    @media (max-width: 560px) {
-      .channels-grid { grid-template-columns: 1fr; }
-    }
-
-    .channel-card {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      background: rgba(8, 15, 29, 0.84);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .channel-card h3 {
-      margin: 0 0 6px;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan);
-    }
-
-    .channel-card p {
-      margin: 0;
-      font-size: 0.78rem;
-      line-height: 1.45;
-      color: var(--muted);
-      word-break: break-word;
-    }
-
     .filters {
       display: flex;
       flex-wrap: wrap;
@@ -402,63 +366,228 @@
       line-height: 1.45;
     }
 
-    .portfolio-grid {
+    .hub-strip {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      padding-bottom: 34px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
     }
 
-    @media (min-width: 680px) {
-      .portfolio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 640px) {
+      .hub-strip { grid-template-columns: 1fr; }
     }
 
-    .port-card {
-      background: var(--panel-solid);
+    .hub-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(10, 18, 34, 0.92);
       border: 1px solid var(--border);
-      border-top: 2px solid var(--cyan);
-      border-radius: 10px;
-      padding: 16px;
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .hub-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 8px;
+    }
+
+    .hub-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: rgba(36, 198, 255, 0.16);
+      color: var(--cyan);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .hub-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .hub-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .hub-pill {
+      display: inline-block;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #9be7ff;
+      background: rgba(22, 119, 255, 0.16);
+      border: 1px solid rgba(36, 198, 255, 0.28);
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-bottom: 7px;
+    }
+
+    .hub-card p {
+      margin: 0;
+      font-size: 0.76rem;
+      line-height: 1.42;
+      color: var(--muted);
+    }
+
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .community-grid { grid-template-columns: 1fr; }
+    }
+
+    .comm-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--panel-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
     }
 
-    .port-num {
-      font-size: 0.7rem;
-      color: var(--muted);
-      text-align: right;
+    .comm-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .comm-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
       letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
     }
 
-    .port-tag {
-      font-size: 0.66rem;
-      letter-spacing: 0.14em;
-      color: var(--cyan);
+    .comm-card h3 {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #fff;
+    }
+
+    .comm-card p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    .comm-cta {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 4px;
+      color: var(--cyan);
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-bottom: 42px;
+    }
+
+    @media (max-width: 680px) {
+      .archive-grid { grid-template-columns: 1fr; }
+    }
+
+    .archive-card {
+      background: var(--panel-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .archive-thumb {
+      position: relative;
+      height: 108px;
+      background: linear-gradient(135deg, #0b1933, #060d1b);
+      overflow: hidden;
+    }
+
+    .archive-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      opacity: 0.86;
+    }
+
+    .archive-badge {
+      position: absolute;
+      inset: 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(120, 205, 255, 0.35);
+      background: rgba(4, 8, 17, 0.65);
+      display: grid;
+      place-items: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #dff5ff;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .archive-body {
+      padding: 13px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .archive-meta {
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
       font-weight: 700;
     }
 
-    .port-card h3 {
-      margin: 0 0 8px;
-      font-size: 1rem;
+    .archive-body h3 {
+      margin: 0;
+      font-size: 0.96rem;
       letter-spacing: 0.05em;
       text-transform: uppercase;
+      color: #fff;
     }
 
-    .port-card p {
+    .archive-body p {
       margin: 0;
-      font-size: 0.84rem;
-      line-height: 1.5;
+      font-size: 0.78rem;
+      line-height: 1.45;
       color: var(--muted);
     }
 
-    .port-link {
-      font-size: 0.72rem;
+    .archive-link {
+      margin-top: 6px;
+      font-size: 0.7rem;
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--cyan);
       text-decoration: none;
@@ -475,15 +604,15 @@
       <a href="#hero">Edits</a>
       <a href="#accounts">Pages</a>
       <a href="#telemetry">Telemetry</a>
-      <a href="#portfolio">Projects</a>
-      <a href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener">Contact</a>
+      <a href="#archive">Hub &amp; Archive</a>
+      <a href="https://t.me/NoraaZz0" target="_blank" rel="noopener">Telegram</a>
       <a href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">TikTok</a>
     </nav>
   </header>
 
   <section id="hero" class="hero">
     <video id="heroVideo" class="hero-video" autoplay muted loop playsinline poster="ara-creative-logo.jpg">
-      <source src="hero.mp4" type="video/mp4" />
+      <source src="gojo.v1.mp4" type="video/mp4" />
     </video>
     <div class="hero-overlay"></div>
 
@@ -497,13 +626,13 @@
       <div class="creator-sub">ARA STATUS • CREATIVE</div>
       <p class="lead">
         The official creative space for ARA LK — bringing viral edits, TikTok page history,
-        community telemetry, and visual project showcases together in one command center.
+        community telemetry, Telegram bots, and WhatsApp channels into one command center.
       </p>
       <div class="actions">
         <a class="btn primary" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">Enter TikTok ↗</a>
+        <a class="btn" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener">Telegram Bot ↗</a>
         <a class="btn" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener">WhatsApp Chat ↗</a>
-        <a class="btn" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener">Facebook Page ↗</a>
-        <a class="btn" href="#accounts">Pages Archive</a>
+        <a class="btn" href="#archive">Project Archive</a>
       </div>
       <div class="scroll-hint">Scroll to explore<br />↓</div>
     </div>
@@ -648,61 +777,137 @@
     </div>
   </section>
 
-  <section id="channels" class="wrap">
-    <div class="sec-head">
-      <h2>Active Channels</h2>
-      <p>TikTok • Facebook • WhatsApp</p>
-    </div>
-    <div class="channels-grid">
-      <a class="channel-card" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">
-        <h3>TikTok Reels</h3>
-        <p>ARA LK — Primary hub for anime edits, viral drops, and motion clips.</p>
-      </a>
-      <a class="channel-card" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener">
-        <h3>Ara Status FB</h3>
-        <p>Facebook page for motivational clips, daily status edits, and shares.</p>
-      </a>
-      <a class="channel-card" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20for%20collabs%20%26%20promos" target="_blank" rel="noopener">
-        <h3>Collabs &amp; Promos</h3>
-        <p>Direct WhatsApp inquiries (+94 77 453 9865) for business and shoutouts.</p>
-      </a>
-    </div>
-  </section>
-
-  <section id="portfolio" class="wrap">
-    <div class="sec-head">
-      <h2>The Portfolio</h2>
-      <p>ARA Creative Hub connects edits, soundscapes, and public links.</p>
-    </div>
-    <div class="portfolio-grid">
-      <article class="port-card">
-        <div>
-          <div class="port-num">01</div>
-          <div class="port-tag">Core Creative</div>
-          <h3>Core Creative</h3>
-          <p>ARA LK leads the motion editing and VFX flow with high-FPS cuts and custom audio sync.</p>
+  <section id="archive" class="wrap">
+    <div class="hub-strip">
+      <a class="hub-card" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">
+        <div class="hub-head">
+          <div class="hub-icon">♪</div>
+          <div>
+            <div class="hub-title">TikTok Reels</div>
+            <div class="hub-sub">ARA LK Edits</div>
+          </div>
         </div>
-        <a class="port-link" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">Open TikTok ↗</a>
+        <span class="hub-pill">120 FPS Hub</span>
+        <p>Primary edit drops, viral anime cuts, and motion graphics.</p>
+      </a>
+
+      <a class="hub-card" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener">
+        <div class="hub-head">
+          <div class="hub-icon">✈</div>
+          <div>
+            <div class="hub-title">🖤 Aяa TεsT Bo†</div>
+            <div class="hub-sub">@Arazz_bot_01_bot</div>
+          </div>
+        </div>
+        <span class="hub-pill">Media &amp; MP3</span>
+        <p>Fast modes, smart replies, and instant media downloader.</p>
+      </a>
+
+      <a class="hub-card" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener">
+        <div class="hub-head">
+          <div class="hub-icon">❝</div>
+          <div>
+            <div class="hub-title">Quote Vault</div>
+            <div class="hub-sub">Sinhala &amp; English</div>
+          </div>
+        </div>
+        <span class="hub-pill">Trending Lines</span>
+        <p>Romantic, breakup, and motivational captions &amp; status edits.</p>
+      </a>
+    </div>
+
+    <div class="sec-head">
+      <h2>Communities &amp; Bots</h2>
+      <p>WhatsApp • Telegram</p>
+    </div>
+
+    <div class="community-grid">
+      <a class="comm-card" href="https://chat.whatsapp.com/LYxG8jN7E5N2nd5aWKRDiJ?s=cl&p=a&iam=2" target="_blank" rel="noopener">
+        <div class="comm-top">
+          <span class="comm-tag">WhatsApp Group</span>
+          <span class="comm-cta">Join ↗</span>
+        </div>
+        <h3>Srilanka No 1 Admin support group</h3>
+        <p>Admin coordination, page protection, and squad updates.</p>
+      </a>
+
+      <a class="comm-card" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener">
+        <div class="comm-top">
+          <span class="comm-tag">WhatsApp Channel</span>
+          <span class="comm-cta">Follow ↗</span>
+        </div>
+        <h3>ʙ ᴀ ᴄ ᴋ ɢ ʀ ᴏ ᴜ ɴ ᴅ s 🎐</h3>
+        <p>Background assets, wallpapers, and sound drops on WhatsApp.</p>
+      </a>
+
+      <a class="comm-card" href="https://t.me/NoraaZz0" target="_blank" rel="noopener">
+        <div class="comm-top">
+          <span class="comm-tag">Telegram Account</span>
+          <span class="comm-cta">Open ↗</span>
+        </div>
+        <h3>t.me/NoraaZz0</h3>
+        <p>Direct Telegram contact for edits, collabs, and private requests.</p>
+      </a>
+
+      <a class="comm-card" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener">
+        <div class="comm-top">
+          <span class="comm-tag">Telegram Bot</span>
+          <span class="comm-cta">Launch ↗</span>
+        </div>
+        <h3>🖤 Aяa TεsT Bo†</h3>
+        <p>Media &amp; MP3 downloader with fast modes and smart replies.</p>
+      </a>
+    </div>
+
+    <div class="sec-head">
+      <h2>The Project Archive</h2>
+      <p>Edits • Quotes • Tools</p>
+    </div>
+
+    <div class="archive-grid">
+      <article class="archive-card">
+        <div class="archive-thumb">
+          <img src="ara-creative-logo.jpg" alt="Core Edits Preview" />
+          <div class="archive-badge">GOJO VFX // 120FPS</div>
+        </div>
+        <div class="archive-body">
+          <div>
+            <div class="archive-meta">01 / Motion VFX</div>
+            <h3>Core Edits</h3>
+            <p>Pushing frames with 120 FPS anime edits and custom audio sync.</p>
+          </div>
+          <a class="archive-link" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">Watch Drops ↗</a>
+        </div>
       </article>
 
-      <article class="port-card">
-        <div>
-          <div class="port-num">02</div>
-          <div class="port-tag">Ara Status</div>
-          <h3>Ara Status</h3>
-          <p>Dedicated community status space for motivational storytelling and viral short-form edits.</p>
+      <article class="archive-card">
+        <div class="archive-thumb">
+          <img src="ara-creative-logo.jpg" alt="Quote Vault Preview" />
+          <div class="archive-badge">SINHALA // ENGLISH</div>
         </div>
-        <a class="port-link" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener">Open Facebook ↗</a>
+        <div class="archive-body">
+          <div>
+            <div class="archive-meta">02 / Quote Vault</div>
+            <h3>Sinhala // English</h3>
+            <p>Viral status lines, breakup quotes, and aesthetic reel overlays.</p>
+          </div>
+          <a class="archive-link" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener">Open Channel ↗</a>
+        </div>
       </article>
 
-      <article class="port-card">
-        <div>
-          <div class="port-num">03</div>
-          <div class="port-tag">Project Vault</div>
-          <h3>Project Vault</h3>
-          <p>Showcase for edit releases, hero background assets, and direct creator contact links.</p>
+      <article class="archive-card">
+        <div class="archive-thumb">
+          <img src="ara-creative-logo.jpg" alt="Bot Hub Preview" />
+          <div class="archive-badge">BOT HUB // 24-7</div>
         </div>
-        <a class="port-link" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20want%20to%20collab" target="_blank" rel="noopener">Message WhatsApp ↗</a>
+        <div class="archive-body">
+          <div>
+            <div class="archive-meta">03 / Telegram Bot</div>
+            <h3>Bot Hub</h3>
+            <p>Direct media downloader, smart replies, and squad community tools.</p>
+          </div>
+          <a class="archive-link" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener">Open Bot ↗</a>
+        </div>
       </article>
     </div>
   </section>
