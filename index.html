@@ -13,11 +13,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ARA LK — Creative Hub" />
   <meta property="og:description" content="Official creator hub for ARA LK — 34.1K+ followers, 2.5M+ combined likes, TikTok archive, Telegram bot, and Backgrounds admin support." />
-  <meta property="og:image" content="ara-creative-logo.jpg" />
+  <meta property="og:image" content="ara-creative.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ARA LK — Creative Hub" />
   <meta name="twitter:description" content="Viral edits, TikTok page archive, bot tools, and Backgrounds community." />
-  <meta name="twitter:image" content="ara-creative-logo.jpg" />
+  <meta name="twitter:image" content="ara-creative.jpg" />
 
   <style>
     :root {
@@ -310,6 +310,7 @@
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--border);
+      background: #040811;
     }
 
     .topbar-controls {
@@ -1044,7 +1045,6 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
-      padding-bottom: 48px;
     }
 
     .archive-card {
@@ -1152,6 +1152,115 @@
       text-decoration: none;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
+
+    /* Creator Identity Card */
+    .creator-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(8, 16, 32, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(36, 198, 255, 0.34);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+    }
+
+    .creator-avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(120, 205, 255, 0.35);
+      flex-shrink: 0;
+      background: #040811;
+    }
+
+    .creator-info h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .creator-role {
+      margin-top: 3px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .creator-action {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e0f2fe;
+      text-decoration: none;
+    }
+
+    .creator-action:hover { color: var(--cyan); }
+
+    /* Bottom Private Lock Section */
+    .creator-lock-wrap {
+      padding-bottom: 56px;
+    }
+
+    .creator-lock-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: none;
+    }
+
+    .pin-box {
+      background: var(--panel-solid);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .pin-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pin-input {
+      flex: 1 1 160px;
+      max-width: 240px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(4, 8, 17, 0.85);
+      color: var(--text);
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      outline: none;
+    }
+
+    .pin-input:focus { border-color: var(--cyan); }
+
+    .pin-err {
+      margin: 8px 0 0;
+      font-size: 0.76rem;
+      color: #fca5a5;
+      min-height: 1.1em;
+    }
+
+    .pin-box[hidden],
+    .private-content[hidden] { display: none; }
 
     .bg-modal,
     .video-modal {
@@ -1359,7 +1468,7 @@
 
   <header class="topbar">
     <div class="brand">
-      <img src="ara-creative-logo.jpg" alt="ARA LK Logo" />
+      <img src="ara-creative.jpg" alt="ARA LK Logo" />
       <span>ARA LK • CREATIVE HUB</span>
     </div>
 
@@ -1379,6 +1488,7 @@
     <a href="#contact-hub">Hub Options <span>↗</span></a>
     <a href="#quick-contact">Contact <span>↗</span></a>
     <a href="#archive">Project Archive <span>↗</span></a>
+    <a href="#creator-card">Creator <span>↗</span></a>
     <div class="drawer-divider"></div>
     <button class="drawer-action" id="openBgDrawerBtn" type="button">Backgrounds Hub <span>🎐</span></button>
     <button class="drawer-action" id="drawerReplayBtn" type="button">Replay Start Gate <span>↻</span></button>
@@ -1764,6 +1874,64 @@
     </div>
   </section>
 
+  <!-- Creator Identity Card -->
+  <section id="creator-card" class="wrap">
+    <div class="sec-head">
+      <h2>Creator Identity</h2>
+      <p>Lead • Creative Hub</p>
+    </div>
+
+    <article class="creator-card">
+      <img class="creator-avatar" src="ara-creative.jpg" alt="ARA LK Creator" />
+      <div class="creator-info">
+        <h3>ARA LK</h3>
+        <div class="creator-role">CREATOR • DEVELOPER</div>
+        <a class="creator-action" href="#contact-hub">OPEN LOCATION ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- Bottom Private Lock Section -->
+  <section id="private-vault" class="wrap creator-lock-wrap">
+    <button class="btn creator-lock-btn" id="lockedByCreatorBtn" type="button" aria-expanded="false" aria-controls="pinGateCard">
+      Locked by creator 💭
+    </button>
+
+    <div class="pin-box" id="pinGateCard" hidden>
+      <p class="acc-note">Enter creator PIN to unlock private space.</p>
+      <form class="pin-row" id="pinForm">
+        <input
+          class="pin-input"
+          id="pinInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="12"
+          placeholder="••••••••"
+          autocomplete="off"
+          aria-label="Enter PIN"
+        />
+        <button class="btn primary" type="submit">Unlock</button>
+      </form>
+      <p class="pin-err" id="pinError" role="alert"></p>
+    </div>
+
+    <div class="private-content" id="privateContent" hidden>
+      <div class="accounts-grid" style="margin-top: 12px;">
+        <article class="acc-card">
+          <div>
+            <div class="acc-top"><span class="acc-handle">Private Space</span><span class="badge active-acc">Unlocked</span></div>
+            <div class="acc-meta">ARA LK • Creator Vault</div>
+            <p class="acc-note">Add your private notes, roster backups, or admin links here.</p>
+          </div>
+          <div class="acc-footer">
+            <button class="copy-btn" type="button" data-copy="https://t.me/Arazz_bot_01_bot">Copy Bot</button>
+            <button class="copy-btn" id="lockVaultBtn" type="button">Lock</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- Live Video Preview Modal -->
   <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
     <div class="video-modal-card">
@@ -2033,6 +2201,7 @@
     document.querySelectorAll(".copy-btn").forEach((cBtn) => {
       cBtn.addEventListener("click", async () => {
         const value = cBtn.dataset.copy || "";
+        if (!value) return;
         await copyText(value);
         const prev = cBtn.textContent;
         cBtn.textContent = "Copied ✓";
@@ -2130,6 +2299,66 @@
     closeBgModalBtn.addEventListener("click", closeBgModal);
     bgModal.addEventListener("click", (e) => {
       if (e.target === bgModal) closeBgModal();
+    });
+
+    /* Bottom Private Lock (PIN: 20160530 — UI lock only, not server-side auth) */
+    const PRIVATE_PIN = "20160530";
+    const PIN_SESSION_KEY = "ara_private_unlocked";
+
+    const lockedByCreatorBtn = document.getElementById("lockedByCreatorBtn");
+    const pinForm = document.getElementById("pinForm");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
+    const pinGateCard = document.getElementById("pinGateCard");
+    const privateContent = document.getElementById("privateContent");
+    const lockVaultBtn = document.getElementById("lockVaultBtn");
+
+    function renderVaultState(unlocked) {
+      privateContent.hidden = !unlocked;
+      if (unlocked) {
+        pinGateCard.hidden = true;
+        lockedByCreatorBtn.textContent = "Unlocked by creator 🔓";
+        lockedByCreatorBtn.setAttribute("aria-expanded", "true");
+        sessionStorage.setItem(PIN_SESSION_KEY, "1");
+      } else {
+        lockedByCreatorBtn.textContent = "Locked by creator 💭";
+        lockedByCreatorBtn.setAttribute("aria-expanded", "false");
+        sessionStorage.removeItem(PIN_SESSION_KEY);
+      }
+    }
+
+    if (sessionStorage.getItem(PIN_SESSION_KEY) === "1") {
+      renderVaultState(true);
+    }
+
+    lockedByCreatorBtn.addEventListener("click", () => {
+      if (sessionStorage.getItem(PIN_SESSION_KEY) === "1") {
+        renderVaultState(false);
+        pinGateCard.hidden = true;
+        showToast("Locked");
+        return;
+      }
+      pinGateCard.hidden = !pinGateCard.hidden;
+      if (!pinGateCard.hidden) pinInput.focus();
+    });
+
+    pinForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (pinInput.value.trim() === PRIVATE_PIN) {
+        pinError.textContent = "";
+        pinInput.value = "";
+        renderVaultState(true);
+        showToast("Unlocked ✓");
+      } else {
+        pinError.textContent = "Wrong PIN.";
+        pinInput.select();
+      }
+    });
+
+    lockVaultBtn.addEventListener("click", () => {
+      renderVaultState(false);
+      pinGateCard.hidden = true;
+      showToast("Locked");
     });
 
     document.addEventListener("keydown", (e) => {
