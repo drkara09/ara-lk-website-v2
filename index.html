@@ -719,7 +719,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
-      padding-bottom: 16px;
+      padding-bottom: 48px;
     }
 
     .archive-card {
@@ -824,53 +824,6 @@
       color: var(--cyan);
       text-decoration: none;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
-    }
-
-    /* Bottom Jujutsu Kaisen Clip Box */
-    .jjk-card {
-      background: var(--panel-solid);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 48px;
-    }
-
-    .jjk-player-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #02050c;
-      border: 1px solid rgba(36, 198, 255, 0.25);
-    }
-
-    .jjk-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .jjk-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .jjk-meta strong {
-      display: block;
-      font-size: 0.92rem;
-      color: #fff;
-    }
-
-    .jjk-meta span {
-      font-size: 0.76rem;
-      color: var(--muted);
     }
 
     /* Backgrounds Modal */
@@ -1060,7 +1013,6 @@
       <a href="#contact-hub">Sewzz</a>
       <a href="#quick-contact">Contact</a>
       <a href="#archive">Video</a>
-      <a href="#jjk-clip">Yuta</a>
     </nav>
   </header>
 
@@ -1376,28 +1328,6 @@
     </div>
   </section>
 
-  <!-- Bottom Jujutsu Kaisen Clip -->
-  <section id="jjk-clip" class="wrap">
-    <div class="sec-head">
-      <h2>Jujutsu Kaisen • Yuta Cut</h2>
-      <p>Bottom Bonus Clip</p>
-    </div>
-    <div class="jjk-card">
-      <div class="jjk-player-wrap">
-        <video id="jjkVideo" class="jjk-video" controls loop playsinline preload="none" poster="ara-creative-logo.jpg">
-          <source src="Yuta.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="jjk-footer">
-        <div class="jjk-meta">
-          <strong>Yuta.mp4</strong>
-          <span>Tap play to load &amp; watch (33MB cut).</span>
-        </div>
-        <button class="music-pill" id="jjkSoundBtn" type="button">♫ Mute / Unmute</button>
-      </div>
-    </div>
-  </section>
-
   <!-- Backgrounds Group Intro + Links + Admins Modal -->
   <div class="bg-modal" id="bgModal" role="dialog" aria-modal="true" aria-labelledby="bgModalTitle">
     <div class="bg-modal-card">
@@ -1439,9 +1369,6 @@
     const snowLayer = document.getElementById("snowLayer");
     const snowBtn = document.getElementById("snowBtn");
 
-    const jjkVideo = document.getElementById("jjkVideo");
-    const jjkSoundBtn = document.getElementById("jjkSoundBtn");
-
     function syncButton() {
       const isMuted = heroVideo.muted || heroVideo.volume === 0;
       btn.textContent = isMuted ? "♫ Music" : "❚❚ Mute";
@@ -1468,14 +1395,6 @@
       syncButton();
     });
     syncButton();
-
-    jjkSoundBtn.addEventListener("click", async () => {
-      jjkVideo.muted = !jjkVideo.muted;
-      if (!jjkVideo.muted) {
-        try { await jjkVideo.play(); } catch (e) {}
-      }
-      jjkSoundBtn.textContent = jjkVideo.muted ? "♫ Unmute" : "❚❚ Mute";
-    });
 
     const flakeCount = window.innerWidth < 600 ? 28 : 48;
     for (let i = 0; i < flakeCount; i++) {
