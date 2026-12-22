@@ -513,7 +513,6 @@
       text-transform: uppercase;
     }
 
-    /* Status Highlight Bar */
     .status-bar {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -700,9 +699,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
-      padding-top: 4px;
+      padding-top: 6px;
       border-top: 1px solid rgba(120, 205, 255, 0.14);
+    }
+
+    .acc-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .acc-log-tag {
@@ -712,7 +719,6 @@
       text-transform: uppercase;
     }
 
-    /* Bot Quick-Panel */
     .bot-panel {
       background: var(--panel-solid);
       backdrop-filter: blur(12px);
@@ -1071,7 +1077,6 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
 
-    /* Modals (Backgrounds + Video Preview) */
     .bg-modal,
     .video-modal {
       position: fixed;
@@ -1219,7 +1224,6 @@
       color: var(--muted);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -1285,7 +1289,7 @@
     <nav class="nav">
       <a href="#hero">Edits</a>
       <a href="#accounts">Pages</a>
-      <a href="#telemetry">Telemetry</a>
+      <a href="#apps">Apps</a>
       <a href="#contact-hub">Hub</a>
       <a href="#quick-contact">Contact</a>
       <a href="#archive">Archive</a>
@@ -1305,12 +1309,12 @@
       <div class="creator-sub">ARA STATUS • CREATIVE</div>
       <p class="lead">
         The official creative space for ARA LK — bringing viral edits, TikTok page history,
-        community telemetry, bots, and Backgrounds spaces together in one command center.
+        community telemetry, bots, direct official apps, and Backgrounds spaces together.
       </p>
       <div class="actions">
         <a class="btn primary" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer">Enter TikTok ↗</a>
         <button class="btn" id="openBgHeroBtn" type="button">Backgrounds 🎐</button>
-        <a class="btn" href="#quick-contact">Contact Me</a>
+        <a class="btn" href="#apps">Admin Apps</a>
         <a class="btn" href="#archive">Project Archive</a>
       </div>
       <div class="scroll-hint">Scroll to explore<br />↓</div>
@@ -1460,6 +1464,70 @@
     </div>
   </section>
 
+  <!-- Direct Official Admin Apps Vault -->
+  <section id="apps" class="wrap">
+    <div class="sec-head">
+      <h2>Admin Apps Vault</h2>
+      <p>Direct Official Links • No Mods</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters" id="appFilters">
+        <button class="filter-btn active" data-app-cat="all" type="button">All</button>
+        <button class="filter-btn" data-app-cat="edit" type="button">Editing</button>
+        <button class="filter-btn" data-app-cat="util" type="button">Utilities</button>
+      </div>
+      <button class="btn" id="requestAppBtn" type="button">+ Request App</button>
+    </div>
+
+    <div class="accounts-grid" id="appsGrid">
+      <article class="acc-card" data-cat="edit">
+        <div>
+          <div class="acc-top"><span class="acc-handle">VN Video Editor</span><span class="badge active-acc">Editing</span></div>
+          <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
+          <p class="acc-note">Multi-track timeline, keyframes, and up to 4K 60fps export.</p>
+        </div>
+        <div class="acc-footer">
+          <div class="acc-links">
+            <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.frontrow.vlog" target="_blank" rel="noopener noreferrer">Android ↗</a>
+            <a class="archive-link" href="https://apps.apple.com/us/app/vn-photo-video-editor/id1343581380" target="_blank" rel="noopener noreferrer">iOS ↗</a>
+          </div>
+          <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.frontrow.vlog">Copy Android</button>
+        </div>
+      </article>
+
+      <article class="acc-card" data-cat="edit">
+        <div>
+          <div class="acc-top"><span class="acc-handle">InShot</span><span class="badge active-acc">Editing</span></div>
+          <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
+          <p class="acc-note">Canvas ratios, text overlays, and quick audio sync for reels.</p>
+        </div>
+        <div class="acc-footer">
+          <div class="acc-links">
+            <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.camerasideas.instashot" target="_blank" rel="noopener noreferrer">Android ↗</a>
+            <a class="archive-link" href="https://apps.apple.com/us/app/inshot-video-editor/id997362197" target="_blank" rel="noopener noreferrer">iOS ↗</a>
+          </div>
+          <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.camerasideas.instashot">Copy Android</button>
+        </div>
+      </article>
+
+      <article class="acc-card" data-cat="util">
+        <div>
+          <div class="acc-top"><span class="acc-handle">Telegram Messenger</span><span class="badge active-acc">Utilities</span></div>
+          <div class="acc-meta">Android (Official) • iOS (Search Store)</div>
+          <p class="acc-note">Bot testing, media transfers, and admin coordination.</p>
+        </div>
+        <div class="acc-footer">
+          <div class="acc-links">
+            <a class="archive-link" href="https://telegram.org/android" target="_blank" rel="noopener noreferrer">Android ↗</a>
+            <a class="archive-link" href="https://telegram.org/dl" target="_blank" rel="noopener noreferrer">All Platforms ↗</a>
+          </div>
+          <button class="copy-btn" type="button" data-copy="https://telegram.org/android">Copy Link</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section id="contact-hub" class="wrap">
     <div class="sec-head">
       <h2>Hub Options</h2>
@@ -1500,7 +1568,6 @@
       </a>
     </div>
 
-    <!-- Bot Commands Quick-Panel -->
     <div class="bot-panel">
       <div class="bot-panel-head">
         <h3>Bot Quick-Panel • Aяa TεsT Bo† 🖤</h3>
@@ -1668,7 +1735,6 @@
     const snowLayer = document.getElementById("snowLayer");
     const snowBtn = document.getElementById("snowBtn");
 
-    // Restore saved snow preference
     const savedSnow = localStorage.getItem("ara_snow_off");
     if (savedSnow === "1") {
       snowLayer.classList.add("off");
@@ -1749,7 +1815,7 @@
 
     const accountsGrid = document.getElementById("accountsGrid");
     const accCards = Array.from(accountsGrid.querySelectorAll(".acc-card"));
-    const filterBtns = document.querySelectorAll(".filter-btn");
+    const filterBtns = document.querySelectorAll(".filter-btn[data-filter]");
     const pageSearch = document.getElementById("pageSearch");
     const resultCount = document.getElementById("resultCount");
     let activeFilter = "all";
@@ -1785,6 +1851,28 @@
     });
 
     pageSearch.addEventListener("input", applyArchiveFilters);
+
+    // Admin Apps Vault filters & request
+    const appFilterBtns = document.querySelectorAll("#appFilters .filter-btn");
+    const appCards = Array.from(document.querySelectorAll("#appsGrid .acc-card"));
+    const requestAppBtn = document.getElementById("requestAppBtn");
+
+    appFilterBtns.forEach((b) => {
+      b.addEventListener("click", () => {
+        appFilterBtns.forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        const cat = b.dataset.appCat;
+        appCards.forEach((card) => {
+          card.style.display = cat === "all" || card.dataset.cat === cat ? "" : "none";
+        });
+      });
+    });
+
+    requestAppBtn.addEventListener("click", () => {
+      const subject = encodeURIComponent("ARA LK Admin App Request");
+      const body = encodeURIComponent("App name:\nPlatform (Android/iOS):\nNotes:");
+      window.open(`mailto:nezuustatus@gmail.com?subject=${subject}&body=${body}`, "_blank", "noopener,noreferrer");
+    });
 
     const toast = document.getElementById("toast");
     let toastTimer = null;
@@ -1824,7 +1912,6 @@
       });
     });
 
-    // Live Video Preview Modal
     const videoModal = document.getElementById("videoModal");
     const videoModalTitle = document.getElementById("videoModalTitle");
     const previewModalPlayer = document.getElementById("previewModalPlayer");
@@ -1870,7 +1957,6 @@
       if (e.target === videoModal) closeVideoPreview();
     });
 
-    // Backgrounds Modal
     const bgModal = document.getElementById("bgModal");
     const openBgGroupBtn = document.getElementById("openBgGroupBtn");
     const openBgHeroBtn = document.getElementById("openBgHeroBtn");
