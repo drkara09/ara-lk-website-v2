@@ -1193,19 +1193,6 @@
       color: var(--cyan);
     }
 
-    .creator-action {
-      display: inline-block;
-      margin-top: 8px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #e0f2fe;
-      text-decoration: none;
-    }
-
-    .creator-action:hover { color: var(--cyan); }
-
     /* Bottom Private Lock Section */
     .creator-lock-wrap {
       padding-bottom: 56px;
@@ -1259,8 +1246,7 @@
       min-height: 1.1em;
     }
 
-    .pin-box[hidden],
-    .private-content[hidden] { display: none; }
+    .pin-box[hidden] { display: none; }
 
     .bg-modal,
     .video-modal {
@@ -1874,7 +1860,7 @@
     </div>
   </section>
 
-  <!-- Creator Identity Card -->
+  <!-- Creator Identity Card (location link removed) -->
   <section id="creator-card" class="wrap">
     <div class="sec-head">
       <h2>Creator Identity</h2>
@@ -1886,19 +1872,18 @@
       <div class="creator-info">
         <h3>ARA LK</h3>
         <div class="creator-role">CREATOR • DEVELOPER</div>
-        <a class="creator-action" href="#contact-hub">OPEN LOCATION ↗</a>
       </div>
     </article>
   </section>
 
-  <!-- Bottom Private Lock Section -->
+  <!-- Bottom Private Lock Section (redirects to vault.html on valid PIN) -->
   <section id="private-vault" class="wrap creator-lock-wrap">
     <button class="btn creator-lock-btn" id="lockedByCreatorBtn" type="button" aria-expanded="false" aria-controls="pinGateCard">
       Locked by creator 💭
     </button>
 
     <div class="pin-box" id="pinGateCard" hidden>
-      <p class="acc-note">Enter creator PIN to unlock private space.</p>
+      <p class="acc-note">Enter creator PIN to open private page.</p>
       <form class="pin-row" id="pinForm">
         <input
           class="pin-input"
@@ -1910,25 +1895,9 @@
           autocomplete="off"
           aria-label="Enter PIN"
         />
-        <button class="btn primary" type="submit">Unlock</button>
+        <button class="btn primary" type="submit">Enter</button>
       </form>
       <p class="pin-err" id="pinError" role="alert"></p>
-    </div>
-
-    <div class="private-content" id="privateContent" hidden>
-      <div class="accounts-grid" style="margin-top: 12px;">
-        <article class="acc-card">
-          <div>
-            <div class="acc-top"><span class="acc-handle">Private Space</span><span class="badge active-acc">Unlocked</span></div>
-            <div class="acc-meta">ARA LK • Creator Vault</div>
-            <p class="acc-note">Add your private notes, roster backups, or admin links here.</p>
-          </div>
-          <div class="acc-footer">
-            <button class="copy-btn" type="button" data-copy="https://t.me/Arazz_bot_01_bot">Copy Bot</button>
-            <button class="copy-btn" id="lockVaultBtn" type="button">Lock</button>
-          </div>
-        </article>
-      </div>
     </div>
   </section>
 
@@ -2301,45 +2270,22 @@
       if (e.target === bgModal) closeBgModal();
     });
 
-    /* Bottom Private Lock (PIN: 20160530 — UI lock only, not server-side auth) */
+    /* Bottom Private Lock -> Redirect to vault.html (UI gate only) */
     const PRIVATE_PIN = "20160530";
-    const PIN_SESSION_KEY = "ara_private_unlocked";
+    const VAULT_PAGE = "vault.html";
+    const VAULT_AUTH_KEY = "ara_vault_auth";
 
     const lockedByCreatorBtn = document.getElementById("lockedByCreatorBtn");
     const pinForm = document.getElementById("pinForm");
     const pinInput = document.getElementById("pinInput");
     const pinError = document.getElementById("pinError");
     const pinGateCard = document.getElementById("pinGateCard");
-    const privateContent = document.getElementById("privateContent");
-    const lockVaultBtn = document.getElementById("lockVaultBtn");
-
-    function renderVaultState(unlocked) {
-      privateContent.hidden = !unlocked;
-      if (unlocked) {
-        pinGateCard.hidden = true;
-        lockedByCreatorBtn.textContent = "Unlocked by creator 🔓";
-        lockedByCreatorBtn.setAttribute("aria-expanded", "true");
-        sessionStorage.setItem(PIN_SESSION_KEY, "1");
-      } else {
-        lockedByCreatorBtn.textContent = "Locked by creator 💭";
-        lockedByCreatorBtn.setAttribute("aria-expanded", "false");
-        sessionStorage.removeItem(PIN_SESSION_KEY);
-      }
-    }
-
-    if (sessionStorage.getItem(PIN_SESSION_KEY) === "1") {
-      renderVaultState(true);
-    }
 
     lockedByCreatorBtn.addEventListener("click", () => {
-      if (sessionStorage.getItem(PIN_SESSION_KEY) === "1") {
-        renderVaultState(false);
-        pinGateCard.hidden = true;
-        showToast("Locked");
-        return;
-      }
-      pinGateCard.hidden = !pinGateCard.hidden;
-      if (!pinGateCard.hidden) pinInput.focus();
+      const nextOpen = pinGateCard.hidden;
+      pinGateCard.hidden = !nextOpen;
+      lockedByCreatorBtn.setAttribute("aria-expanded", String(nextOpen));
+      if (nextOpen) pinInput.focus();
     });
 
     pinForm.addEventListener("submit", (e) => {
@@ -2347,18 +2293,13 @@
       if (pinInput.value.trim() === PRIVATE_PIN) {
         pinError.textContent = "";
         pinInput.value = "";
-        renderVaultState(true);
-        showToast("Unlocked ✓");
+        sessionStorage.setItem(VAULT_AUTH_KEY, "1");
+        showToast("Opening Vault ✓");
+        window.location.href = VAULT_PAGE;
       } else {
         pinError.textContent = "Wrong PIN.";
         pinInput.select();
       }
-    });
-
-    lockVaultBtn.addEventListener("click", () => {
-      renderVaultState(false);
-      pinGateCard.hidden = true;
-      showToast("Locked");
     });
 
     document.addEventListener("keydown", (e) => {
