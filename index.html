@@ -279,10 +279,11 @@
       100% { transform: translate3d(calc(var(--drift, 18px) * -0.4), 108vh, 0); }
     }
 
+    /* Topbar + Glassy Hamburger Menu */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 45;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -311,36 +312,111 @@
       border: 1px solid var(--border);
     }
 
-    .nav {
+    .topbar-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      gap: 8px;
     }
 
-    .nav::-webkit-scrollbar { display: none; }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(12, 22, 42, 0.78);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
 
-    .nav a, .music-pill {
-      color: var(--muted);
+    .icon-btn:hover,
+    .icon-btn[aria-expanded="true"] {
+      border-color: var(--cyan);
+      background: rgba(36, 198, 255, 0.18);
+      box-shadow: 0 0 18px rgba(36, 198, 255, 0.22);
+    }
+
+    .menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 42;
+      display: none;
+      background: rgba(2, 5, 12, 0.58);
+      backdrop-filter: blur(6px);
+    }
+
+    .menu-backdrop.open { display: block; }
+
+    .nav-drawer {
+      position: fixed;
+      top: 66px;
+      right: 14px;
+      width: min(300px, calc(100vw - 28px));
+      z-index: 46;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(7, 15, 30, 0.94);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(36, 198, 255, 0.36);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .nav-drawer.open { display: flex; }
+
+    .nav-drawer a,
+    .drawer-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
       text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .nav-drawer a:hover,
+    .drawer-action:hover {
+      border-color: rgba(36, 198, 255, 0.45);
+      background: rgba(36, 198, 255, 0.14);
+      color: #fff;
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: rgba(120, 205, 255, 0.18);
+      margin: 6px 0;
+    }
+
+    .music-pill {
+      color: var(--text);
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 6px 8px;
+      padding: 7px 10px;
       border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .nav a:hover, .music-pill {
-      color: var(--text);
-      border-color: var(--border);
+      border: 1px solid var(--border);
       background: rgba(36, 198, 255, 0.14);
       backdrop-filter: blur(8px);
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .hero {
@@ -1286,15 +1362,27 @@
       <img src="ara-creative-logo.jpg" alt="ARA LK Logo" />
       <span>ARA LK • CREATIVE HUB</span>
     </div>
-    <nav class="nav">
-      <a href="#hero">Edits</a>
-      <a href="#accounts">Pages</a>
-      <a href="#apps">Apps</a>
-      <a href="#contact-hub">Hub</a>
-      <a href="#quick-contact">Contact</a>
-      <a href="#archive">Archive</a>
-    </nav>
+
+    <div class="topbar-controls">
+      <button class="icon-btn" id="topSnowBtn" type="button" aria-label="Toggle snow" title="Snow">❄</button>
+      <button class="icon-btn" id="topMusicBtn" type="button" aria-label="Toggle music" title="Music">♫</button>
+      <button class="icon-btn" id="menuToggleBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">☰</button>
+    </div>
   </header>
+
+  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+  <nav class="nav-drawer" id="navDrawer" aria-label="Site navigation">
+    <a href="#hero">Edits <span>↗</span></a>
+    <a href="#telemetry">Telemetry <span>↗</span></a>
+    <a href="#accounts">Pages <span>↗</span></a>
+    <a href="#apps">Admin Apps <span>↗</span></a>
+    <a href="#contact-hub">Hub Options <span>↗</span></a>
+    <a href="#quick-contact">Contact <span>↗</span></a>
+    <a href="#archive">Project Archive <span>↗</span></a>
+    <div class="drawer-divider"></div>
+    <button class="drawer-action" id="openBgDrawerBtn" type="button">Backgrounds Hub <span>🎐</span></button>
+    <button class="drawer-action" id="drawerReplayBtn" type="button">Replay Start Gate <span>↻</span></button>
+  </nav>
 
   <section id="hero" class="hero">
     <div class="hero-top">
@@ -1732,18 +1820,60 @@
 
     const heroVideo = document.getElementById("heroVideo");
     const btn = document.getElementById("musicBtn");
+    const topMusicBtn = document.getElementById("topMusicBtn");
     const snowLayer = document.getElementById("snowLayer");
     const snowBtn = document.getElementById("snowBtn");
+    const topSnowBtn = document.getElementById("topSnowBtn");
 
-    const savedSnow = localStorage.getItem("ara_snow_off");
-    if (savedSnow === "1") {
-      snowLayer.classList.add("off");
-      snowBtn.textContent = "❄ Snow Off";
-    }
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const menuBackdrop = document.getElementById("menuBackdrop");
+    const navDrawer = document.getElementById("navDrawer");
+    const openBgDrawerBtn = document.getElementById("openBgDrawerBtn");
+    const drawerReplayBtn = document.getElementById("drawerReplayBtn");
 
     function syncButton() {
       const isMuted = heroVideo.muted || heroVideo.volume === 0;
       btn.textContent = isMuted ? "♫ Music" : "❚❚ Mute";
+      topMusicBtn.textContent = isMuted ? "♫" : "❚❚";
+    }
+
+    function syncSnowButtons() {
+      const isOff = snowLayer.classList.contains("off");
+      snowBtn.textContent = isOff ? "❄ Snow Off" : "❄ Snow On";
+      topSnowBtn.style.opacity = isOff ? "0.55" : "1";
+    }
+
+    const savedSnow = localStorage.getItem("ara_snow_off");
+    if (savedSnow === "1") snowLayer.classList.add("off");
+    syncSnowButtons();
+
+    function openDrawer() {
+      navDrawer.classList.add("open");
+      menuBackdrop.classList.add("open");
+      menuToggleBtn.setAttribute("aria-expanded", "true");
+      menuToggleBtn.textContent = "✕";
+    }
+
+    function closeDrawer() {
+      navDrawer.classList.remove("open");
+      menuBackdrop.classList.remove("open");
+      menuToggleBtn.setAttribute("aria-expanded", "false");
+      menuToggleBtn.textContent = "☰";
+    }
+
+    menuToggleBtn.addEventListener("click", () => {
+      if (navDrawer.classList.contains("open")) closeDrawer();
+      else openDrawer();
+    });
+
+    menuBackdrop.addEventListener("click", closeDrawer);
+    navDrawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeDrawer));
+
+    function openStartGate() {
+      closeDrawer();
+      domainGate.classList.remove("done");
+      document.body.classList.add("gate-locked");
+      gateBtnVideo.play().catch(() => {});
     }
 
     function enterSite() {
@@ -1769,20 +1899,20 @@
     introVideo.addEventListener("error", enterSite);
     skipIntroBtn.addEventListener("click", enterSite);
 
-    replayDomainBtn.addEventListener("click", () => {
-      domainGate.classList.remove("done");
-      document.body.classList.add("gate-locked");
-      gateBtnVideo.play().catch(() => {});
-    });
+    replayDomainBtn.addEventListener("click", openStartGate);
+    drawerReplayBtn.addEventListener("click", openStartGate);
 
-    btn.addEventListener("click", async () => {
+    async function toggleMusic() {
       heroVideo.muted = !heroVideo.muted;
       localStorage.setItem("ara_music_on", heroVideo.muted ? "0" : "1");
       if (!heroVideo.muted) {
         try { await heroVideo.play(); } catch (e) {}
       }
       syncButton();
-    });
+    }
+
+    btn.addEventListener("click", toggleMusic);
+    topMusicBtn.addEventListener("click", toggleMusic);
     syncButton();
 
     const flakeCount = window.innerWidth < 600 ? 28 : 48;
@@ -1801,11 +1931,14 @@
       snowLayer.appendChild(flake);
     }
 
-    snowBtn.addEventListener("click", () => {
+    function toggleSnow() {
       const isOff = snowLayer.classList.toggle("off");
       localStorage.setItem("ara_snow_off", isOff ? "1" : "0");
-      snowBtn.textContent = isOff ? "❄ Snow Off" : "❄ Snow On";
-    });
+      syncSnowButtons();
+    }
+
+    snowBtn.addEventListener("click", toggleSnow);
+    topSnowBtn.addEventListener("click", toggleSnow);
 
     document.querySelectorAll(".archive-video, .hub-bg-video").forEach((v) => {
       v.muted = true;
@@ -1852,7 +1985,6 @@
 
     pageSearch.addEventListener("input", applyArchiveFilters);
 
-    // Admin Apps Vault filters & request
     const appFilterBtns = document.querySelectorAll("#appFilters .filter-btn");
     const appCards = Array.from(document.querySelectorAll("#appsGrid .acc-card"));
     const requestAppBtn = document.getElementById("requestAppBtn");
@@ -1983,6 +2115,7 @@
     );
 
     function openBgModal() {
+      closeDrawer();
       bgModal.classList.add("open");
       document.body.classList.add("modal-open");
     }
@@ -1993,9 +2126,18 @@
 
     openBgGroupBtn.addEventListener("click", openBgModal);
     openBgHeroBtn.addEventListener("click", openBgModal);
+    openBgDrawerBtn.addEventListener("click", openBgModal);
     closeBgModalBtn.addEventListener("click", closeBgModal);
     bgModal.addEventListener("click", (e) => {
       if (e.target === bgModal) closeBgModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDrawer();
+        closeBgModal();
+        closeVideoPreview();
+      }
     });
   </script>
 </body>
