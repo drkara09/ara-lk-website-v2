@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ARA LK — Creative Hub</title>
 
+  <!-- Preload Key Visuals -->
+  <link rel="preload" as="image" href="intropic.jpg" />
+  <link rel="preload" as="image" href="backsite.jpg" />
+
   <!-- Open Graph / Social Preview Meta Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ARA LK — Creative Hub" />
@@ -19,7 +23,7 @@
     :root {
       --bg: #040811;
       --panel: rgba(8, 15, 29, 0.56);
-      --panel-solid: rgba(10, 18, 34, 0.68);
+      --panel-solid: rgba(10, 18, 34, 0.72);
       --border: rgba(120, 205, 255, 0.24);
       --text: #f3f8ff;
       --muted: #a6bddc;
@@ -39,7 +43,8 @@
       min-height: 100vh;
     }
 
-    body.gate-locked {
+    body.gate-locked,
+    body.modal-open {
       overflow: hidden;
       height: 100vh;
     }
@@ -283,7 +288,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 14px;
-      background: rgba(4, 8, 17, 0.74);
+      background: rgba(4, 8, 17, 0.76);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -423,7 +428,10 @@
       color: var(--text);
       backdrop-filter: blur(10px);
       cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
+
+    .btn:hover { transform: translateY(-1px); border-color: var(--cyan); }
 
     .btn.primary {
       background: linear-gradient(135deg, var(--blue), var(--cyan));
@@ -505,6 +513,43 @@
       text-transform: uppercase;
     }
 
+    /* Status Highlight Bar */
+    .status-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .status-bar { grid-template-columns: 1fr; }
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel-solid);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.78rem;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .status-dot.green { background: #22c55e; box-shadow: 0 0 10px #22c55e; }
+    .status-dot.red { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+
+    .status-pill strong { color: #fff; }
+    .status-pill span { color: var(--muted); }
+
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -583,6 +628,16 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .acc-card:hover {
+      border-color: rgba(36, 198, 255, 0.55);
+      transform: translateY(-1px);
     }
 
     .acc-top {
@@ -590,7 +645,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
     }
 
     .acc-rank {
@@ -632,7 +686,6 @@
     .acc-meta {
       font-size: 0.78rem;
       color: var(--cyan);
-      margin-bottom: 6px;
       font-weight: 600;
     }
 
@@ -641,6 +694,82 @@
       font-size: 0.8rem;
       color: var(--muted);
       line-height: 1.45;
+    }
+
+    .acc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(120, 205, 255, 0.14);
+    }
+
+    .acc-log-tag {
+      font-size: 0.66rem;
+      color: #cbd5e1;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Bot Quick-Panel */
+    .bot-panel {
+      background: var(--panel-solid);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .bot-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .bot-panel-head h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: #fff;
+      letter-spacing: 0.04em;
+    }
+
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .cmd-grid { grid-template-columns: 1fr; }
+    }
+
+    .cmd-item {
+      background: rgba(6, 13, 27, 0.72);
+      border: 1px solid rgba(36, 198, 255, 0.22);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cmd-item code {
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .cmd-item span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .contact-hub-grid {
@@ -849,6 +978,13 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .archive-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
     }
 
     .archive-thumb {
@@ -918,9 +1054,14 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
 
+    .archive-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
     .archive-link {
-      margin-top: 4px;
-      align-self: flex-start;
       font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.09em;
@@ -930,31 +1071,53 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
 
-    /* Backgrounds Modal */
-    .bg-modal {
+    /* Modals (Backgrounds + Video Preview) */
+    .bg-modal,
+    .video-modal {
       position: fixed;
       inset: 0;
-      z-index: 70;
+      z-index: 75;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(2, 5, 12, 0.82);
-      backdrop-filter: blur(10px);
+      background: rgba(2, 5, 12, 0.86);
+      backdrop-filter: blur(12px);
     }
 
-    .bg-modal.open { display: flex; }
+    .bg-modal.open,
+    .video-modal.open { display: flex; }
 
-    .bg-modal-card {
+    .bg-modal-card,
+    .video-modal-card {
       width: 100%;
-      max-width: 540px;
-      max-height: 86vh;
+      max-width: 580px;
+      max-height: 88vh;
       overflow-y: auto;
       background: rgba(8, 16, 32, 0.96);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
+    }
+
+    .video-modal-player {
+      width: 100%;
+      max-height: 56vh;
+      border-radius: 12px;
+      background: #02050c;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .video-modal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .bg-modal-head {
@@ -967,7 +1130,7 @@
 
     .bg-modal-head h3 {
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
@@ -1165,6 +1328,16 @@
       <div class="metric"><strong>34.1K+</strong><span>Total Followers</span></div>
       <div class="metric"><strong>2.5M+</strong><span>Combined Likes</span></div>
     </div>
+    <div class="status-bar">
+      <div class="status-pill">
+        <span class="status-dot green"></span>
+        <div><strong>Active Main Hub:</strong> <span>@ara.lk &amp; ARAZZ (184.3K likes)</span></div>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot red"></span>
+        <div><strong>Archive Log:</strong> <span>4 Banned pages tracked (appeal/history)</span></div>
+      </div>
+    </div>
   </section>
 
   <section id="accounts" class="wrap">
@@ -1187,59 +1360,102 @@
 
     <div class="accounts-grid" id="accountsGrid">
       <article class="acc-card" data-status="banned" data-likes="236800" data-followers="8715">
-        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#1</span>ARA</span><span class="badge banned-acc">Banned</span></div>
-        <div class="acc-meta">8,715 Followers • 236.8K Likes</div>
-        <p class="acc-note">Legacy high-reach page — no longer available on TikTok.</p>
+        <div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#1</span>ARA</span><span class="badge banned-acc">Banned</span></div>
+          <div class="acc-meta">8,715 Followers • 236.8K Likes</div>
+          <p class="acc-note">Legacy high-reach page — no longer available on TikTok.</p>
+        </div>
+        <div class="acc-footer"><span class="acc-log-tag">Legacy Archive</span><button class="copy-btn" type="button" data-copy="ARA (Banned - 236.8K Likes)">Copy</button></div>
       </article>
+
       <article class="acc-card" data-status="active" data-likes="184300" data-followers="6603">
-        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#2</span>ARAZZ</span><span class="badge active-acc">Active</span></div>
-        <div class="acc-meta">6,603 Followers • 184.3K Likes</div>
-        <p class="acc-note">ARA STATUS • Gampaha • "WHERE FEELINGS BECOME WORDS"</p>
+        <div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#2</span>ARAZZ</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-meta">6,603 Followers • 184.3K Likes</div>
+          <p class="acc-note">ARA STATUS • Gampaha • "WHERE FEELINGS BECOME WORDS"</p>
+        </div>
+        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="ARAZZ">Copy</button></div>
       </article>
+
       <article class="acc-card" data-status="active" data-likes="134600" data-followers="3087">
-        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#3</span>The Ara</span><span class="badge active-acc">Active</span></div>
-        <div class="acc-meta">3,087 Followers • 134.6K Likes</div>
-        <p class="acc-note">Road to 200K • Romantic &amp; quote edit archive.</p>
+        <div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#3</span>The Ara</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-meta">3,087 Followers • 134.6K Likes</div>
+          <p class="acc-note">Road to 200K • Romantic &amp; quote edit archive.</p>
+        </div>
+        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="The Ara">Copy</button></div>
       </article>
+
       <article class="acc-card" data-status="active" data-likes="100200" data-followers="6648">
-        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#4</span>ARAZz 🖤</span><span class="badge active-acc">Active</span></div>
-        <div class="acc-meta">6,648 Followers • 100.2K Likes</div>
-        <p class="acc-note">Secondary edit vault • "ERASE ALL YOUR FACKING MEMORIES".</p>
+        <div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#4</span>ARAZz 🖤</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-meta">6,648 Followers • 100.2K Likes</div>
+          <p class="acc-note">Secondary edit vault • "ERASE ALL YOUR FACKING MEMORIES".</p>
+        </div>
+        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="ARAZz">Copy</button></div>
       </article>
+
       <article class="acc-card" data-status="active" data-likes="77500" data-followers="1542">
-        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#5</span>ARA</span><span class="badge active-acc">Active</span></div>
-        <div class="acc-meta">1,542 Followers • 77.5K Likes</div>
-        <p class="acc-note">Primary current hub • ARA STATUS • Gampaha.</p>
+        <div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#5</span>ARA</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-meta">1,542 Followers • 77.5K Likes</div>
+          <p class="acc-note">Primary current hub • ARA STATUS • Gampaha.</p>
+        </div>
+        <div class="acc-footer"><span class="acc-log-tag">Main Hub</span><button class="copy-btn" type="button" data-copy="@ara.lk">Copy</button></div>
       </article>
+
       <article class="acc-card" data-status="active" data-likes="55100" data-followers="1568">
-        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#6</span>SEVII - Q</span><span class="badge active-acc">Active</span></div>
-        <div class="acc-meta">1,568 Followers • 55.1K Likes</div>
-        <p class="acc-note">High-engagement clip showcase (473.9K top clip view).</p>
+        <div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#6</span>SEVII - Q</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-meta">1,568 Followers • 55.1K Likes</div>
+          <p class="acc-note">High-engagement clip showcase (473.9K top clip view).</p>
+        </div>
+        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="SEVII - Q">Copy</button></div>
       </article>
+
       <article class="acc-card" data-status="active" data-likes="54300" data-followers="1575">
-        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#7</span>SEVII - Q</span><span class="badge active-acc">Active</span></div>
-        <div class="acc-meta">1,575 Followers • 54.3K Likes</div>
-        <p class="acc-note">Backup status &amp; roster page.</p>
+        <div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#7</span>SEVII - Q</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-meta">1,575 Followers • 54.3K Likes</div>
+          <p class="acc-note">Backup status &amp; roster page.</p>
+        </div>
+        <div class="acc-footer"><span class="acc-log-tag">Backup</span><button class="copy-btn" type="button" data-copy="SEVII - Q Backup">Copy</button></div>
       </article>
+
       <article class="acc-card" data-status="banned" data-likes="50400" data-followers="2602">
-        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#8</span>Methuz LK</span><span class="badge banned-acc">Banned</span></div>
-        <div class="acc-meta">2,602 Followers • 50.4K Likes</div>
-        <p class="acc-note">Page banned — archived in history log.</p>
+        <div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#8</span>Methuz LK</span><span class="badge banned-acc">Banned</span></div>
+          <div class="acc-meta">2,602 Followers • 50.4K Likes</div>
+          <p class="acc-note">Page banned — archived in history log.</p>
+        </div>
+        <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="methuz.lk">Copy</button></div>
       </article>
+
       <article class="acc-card" data-status="banned" data-likes="49000" data-followers="1035">
-        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#9</span>Nora Status</span><span class="badge banned-acc">Banned</span></div>
-        <div class="acc-meta">1,035 Followers • 49K Likes</div>
-        <p class="acc-note">Page banned during past moderation waves.</p>
+        <div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#9</span>Nora Status</span><span class="badge banned-acc">Banned</span></div>
+          <div class="acc-meta">1,035 Followers • 49K Likes</div>
+          <p class="acc-note">Page banned during past moderation waves.</p>
+        </div>
+        <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="Nora Status">Copy</button></div>
       </article>
+
       <article class="acc-card" data-status="banned" data-likes="14500" data-followers="458">
-        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#10</span>Thinu Page</span><span class="badge banned-acc">Banned</span></div>
-        <div class="acc-meta">458 Followers • 14.5K Likes</div>
-        <p class="acc-note">Page banned — no longer available.</p>
+        <div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#10</span>Thinu Page</span><span class="badge banned-acc">Banned</span></div>
+          <div class="acc-meta">458 Followers • 14.5K Likes</div>
+          <p class="acc-note">Page banned — no longer available.</p>
+        </div>
+        <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="@_thinu_page_">Copy</button></div>
       </article>
+
       <article class="acc-card" data-status="active" data-likes="12800" data-followers="284">
-        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#11</span>ARA Quotes</span><span class="badge active-acc">Active</span></div>
-        <div class="acc-meta">284 Followers • 12.8K Likes</div>
-        <p class="acc-note">Admin: Janiru • "WRITING MY OWN UNFINISHED STORY"</p>
+        <div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#11</span>ARA Quotes</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-meta">284 Followers • 12.8K Likes</div>
+          <p class="acc-note">Admin: Janiru • "WRITING MY OWN UNFINISHED STORY"</p>
+        </div>
+        <div class="acc-footer"><span class="acc-log-tag">Admin: Janiru</span><button class="copy-btn" type="button" data-copy="ARA Quotes">Copy</button></div>
       </article>
     </div>
   </section>
@@ -1283,6 +1499,32 @@
         <span class="hub-action">Follow Channel ↗</span>
       </a>
     </div>
+
+    <!-- Bot Commands Quick-Panel -->
+    <div class="bot-panel">
+      <div class="bot-panel-head">
+        <h3>Bot Quick-Panel • Aяa TεsT Bo† 🖤</h3>
+        <a class="btn primary" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener noreferrer">Open Bot ↗</a>
+      </div>
+      <div class="cmd-grid">
+        <div class="cmd-item">
+          <div><code>/start</code><span>Open main inline menu &amp; start banner</span></div>
+          <button class="copy-btn" type="button" data-copy="/start">Copy</button>
+        </div>
+        <div class="cmd-item">
+          <div><code>TikTok / Reels Link</code><span>Download watermark-free MP4 or MP3</span></div>
+          <button class="copy-btn" type="button" data-copy="https://t.me/Arazz_bot_01_bot">Copy</button>
+        </div>
+        <div class="cmd-item">
+          <div><code>Pinterest / Threads</code><span>Fast media grab directly in chat</span></div>
+          <button class="copy-btn" type="button" data-copy="https://t.me/Arazz_bot_01_bot">Copy</button>
+        </div>
+        <div class="cmd-item">
+          <div><code>Song Title / AI Chat</code><span>Search audio by name &amp; smart replies</span></div>
+          <button class="copy-btn" type="button" data-copy="https://t.me/Arazz_bot_01_bot">Copy</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="quick-contact" class="wrap">
@@ -1322,39 +1564,68 @@
   <section id="archive" class="wrap">
     <div class="sec-head">
       <h2>The Project Archive</h2>
-      <p>Edits • Quotes • Tools</p>
+      <p>Tap Any Card For Live Preview</p>
     </div>
 
     <div class="archive-grid">
-      <article class="archive-card">
+      <article class="archive-card" data-preview-src="gojo.v1.mp4" data-preview-title="01 / Core Edits" data-preview-url="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq">
         <div class="archive-thumb"><video class="archive-video" autoplay muted loop playsinline preload="metadata"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
         <div class="archive-body">
           <span class="archive-tag-pill">01 / Motion VFX</span>
           <h3>Core Edits</h3>
           <p>Pushing frames with 120 FPS anime edits and custom audio sync.</p>
-          <a class="archive-link" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer">Watch Drops ↗</a>
+          <div class="archive-actions">
+            <span class="archive-link">▶ Preview</span>
+            <a class="archive-link" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Watch Drops ↗</a>
+          </div>
         </div>
       </article>
-      <article class="archive-card">
+
+      <article class="archive-card" data-preview-src="gojo.v1.mp4" data-preview-title="02 / Quote Vault" data-preview-url="https://www.facebook.com/share/14xpvWH64PC/">
         <div class="archive-thumb"><video class="archive-video" autoplay muted loop playsinline preload="metadata"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
         <div class="archive-body">
           <span class="archive-tag-pill">02 / Quote Vault</span>
           <h3>Sinhala // English</h3>
           <p>Viral status lines, breakup quotes, and aesthetic reel overlays.</p>
-          <a class="archive-link" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener noreferrer">Open Page ↗</a>
+          <div class="archive-actions">
+            <span class="archive-link">▶ Preview</span>
+            <a class="archive-link" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Open Page ↗</a>
+          </div>
         </div>
       </article>
-      <article class="archive-card">
+
+      <article class="archive-card" data-preview-src="gojo.v1.mp4" data-preview-title="03 / Telegram Bot" data-preview-url="https://t.me/Arazz_bot_01_bot">
         <div class="archive-thumb"><video class="archive-video" autoplay muted loop playsinline preload="metadata"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
         <div class="archive-body">
           <span class="archive-tag-pill">03 / Telegram Bot</span>
           <h3>Bot Hub</h3>
           <p>Direct media downloader, smart replies, and Backgrounds community tools.</p>
-          <a class="archive-link" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener noreferrer">Open Bot ↗</a>
+          <div class="archive-actions">
+            <span class="archive-link">▶ Preview</span>
+            <a class="archive-link" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Open Bot ↗</a>
+          </div>
         </div>
       </article>
     </div>
   </section>
+
+  <!-- Live Video Preview Modal -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="video-modal-card">
+      <div class="bg-modal-head">
+        <h3 id="videoModalTitle">Edit Preview</h3>
+        <button class="close-modal-btn" id="closeVideoModalBtn" type="button">✕ Close</button>
+      </div>
+      <video id="previewModalPlayer" class="video-modal-player" controls playsinline loop></video>
+      <div class="video-modal-controls">
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="previewMuteBtn" type="button">♫ Unmute</button>
+          <button class="btn" id="previewCopyBtn" type="button">Copy Link</button>
+        </div>
+        <a class="btn primary" id="previewOpenLink" href="#" target="_blank" rel="noopener noreferrer">Open Source ↗</a>
+      </div>
+    </div>
+  </div>
 
   <!-- Backgrounds Group Intro + Links + Admins Modal -->
   <div class="bg-modal" id="bgModal" role="dialog" aria-modal="true" aria-labelledby="bgModalTitle">
@@ -1397,6 +1668,13 @@
     const snowLayer = document.getElementById("snowLayer");
     const snowBtn = document.getElementById("snowBtn");
 
+    // Restore saved snow preference
+    const savedSnow = localStorage.getItem("ara_snow_off");
+    if (savedSnow === "1") {
+      snowLayer.classList.add("off");
+      snowBtn.textContent = "❄ Snow Off";
+    }
+
     function syncButton() {
       const isMuted = heroVideo.muted || heroVideo.volume === 0;
       btn.textContent = isMuted ? "♫ Music" : "❚❚ Mute";
@@ -1433,6 +1711,7 @@
 
     btn.addEventListener("click", async () => {
       heroVideo.muted = !heroVideo.muted;
+      localStorage.setItem("ara_music_on", heroVideo.muted ? "0" : "1");
       if (!heroVideo.muted) {
         try { await heroVideo.play(); } catch (e) {}
       }
@@ -1458,6 +1737,7 @@
 
     snowBtn.addEventListener("click", () => {
       const isOff = snowLayer.classList.toggle("off");
+      localStorage.setItem("ara_snow_off", isOff ? "1" : "0");
       snowBtn.textContent = isOff ? "❄ Snow Off" : "❄ Snow On";
     });
 
@@ -1516,23 +1796,27 @@
       toastTimer = setTimeout(() => toast.classList.remove("show"), 1700);
     }
 
+    async function copyText(value) {
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = value;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      showToast("Copied ✓");
+    }
+
     document.querySelectorAll(".copy-btn").forEach((cBtn) => {
       cBtn.addEventListener("click", async () => {
         const value = cBtn.dataset.copy || "";
-        try {
-          await navigator.clipboard.writeText(value);
-        } catch (e) {
-          const ta = document.createElement("textarea");
-          ta.value = value;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          ta.remove();
-        }
+        await copyText(value);
         const prev = cBtn.textContent;
         cBtn.textContent = "Copied ✓";
         cBtn.classList.add("copied");
-        showToast("Copied ✓");
         setTimeout(() => {
           cBtn.textContent = prev;
           cBtn.classList.remove("copied");
@@ -1540,6 +1824,53 @@
       });
     });
 
+    // Live Video Preview Modal
+    const videoModal = document.getElementById("videoModal");
+    const videoModalTitle = document.getElementById("videoModalTitle");
+    const previewModalPlayer = document.getElementById("previewModalPlayer");
+    const previewMuteBtn = document.getElementById("previewMuteBtn");
+    const previewCopyBtn = document.getElementById("previewCopyBtn");
+    const previewOpenLink = document.getElementById("previewOpenLink");
+    const closeVideoModalBtn = document.getElementById("closeVideoModalBtn");
+    let currentPreviewUrl = "";
+
+    function openVideoPreview(card) {
+      const src = card.dataset.previewSrc || "gojo.v1.mp4";
+      const title = card.dataset.previewTitle || "Edit Preview";
+      currentPreviewUrl = card.dataset.previewUrl || window.location.href;
+      videoModalTitle.textContent = title;
+      previewOpenLink.href = currentPreviewUrl;
+      previewModalPlayer.src = src;
+      previewModalPlayer.muted = true;
+      previewMuteBtn.textContent = "♫ Unmute";
+      videoModal.classList.add("open");
+      document.body.classList.add("modal-open");
+      previewModalPlayer.play().catch(() => {});
+    }
+
+    function closeVideoPreview() {
+      previewModalPlayer.pause();
+      previewModalPlayer.removeAttribute("src");
+      videoModal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    document.querySelectorAll(".archive-card").forEach((card) => {
+      card.addEventListener("click", () => openVideoPreview(card));
+    });
+
+    previewMuteBtn.addEventListener("click", () => {
+      previewModalPlayer.muted = !previewModalPlayer.muted;
+      previewMuteBtn.textContent = previewModalPlayer.muted ? "♫ Unmute" : "❚❚ Mute";
+    });
+
+    previewCopyBtn.addEventListener("click", () => copyText(currentPreviewUrl));
+    closeVideoModalBtn.addEventListener("click", closeVideoPreview);
+    videoModal.addEventListener("click", (e) => {
+      if (e.target === videoModal) closeVideoPreview();
+    });
+
+    // Backgrounds Modal
     const bgModal = document.getElementById("bgModal");
     const openBgGroupBtn = document.getElementById("openBgGroupBtn");
     const openBgHeroBtn = document.getElementById("openBgHeroBtn");
@@ -1565,8 +1896,14 @@
       })
     );
 
-    function openBgModal() { bgModal.classList.add("open"); }
-    function closeBgModal() { bgModal.classList.remove("open"); }
+    function openBgModal() {
+      bgModal.classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+    function closeBgModal() {
+      bgModal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
 
     openBgGroupBtn.addEventListener("click", openBgModal);
     openBgHeroBtn.addEventListener("click", openBgModal);
