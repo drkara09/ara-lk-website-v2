@@ -719,7 +719,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
-      padding-bottom: 48px;
+      padding-bottom: 16px;
     }
 
     .archive-card {
@@ -824,6 +824,53 @@
       color: var(--cyan);
       text-decoration: none;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Bottom Jujutsu Kaisen Clip Box */
+    .jjk-card {
+      background: var(--panel-solid);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 48px;
+    }
+
+    .jjk-player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #02050c;
+      border: 1px solid rgba(36, 198, 255, 0.25);
+    }
+
+    .jjk-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .jjk-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .jjk-meta strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #fff;
+    }
+
+    .jjk-meta span {
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
     /* Backgrounds Modal */
@@ -1010,9 +1057,10 @@
       <a href="#hero">Edits</a>
       <a href="#accounts">Pages</a>
       <a href="#telemetry">Telemetry</a>
-      <a href="#contact-hub">Hub</a>
+      <a href="#contact-hub">Sewzz</a>
       <a href="#quick-contact">Contact</a>
-      <a href="#archive">Archive</a>
+      <a href="#archive">Video</a>
+      <a href="#jjk-clip">Yuta</a>
     </nav>
   </header>
 
@@ -1032,10 +1080,10 @@
         community telemetry, bots, and Backgrounds spaces together in one command center.
       </p>
       <div class="actions">
-        <a class="btn primary" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">Enter TikTok ↗</a>
+        <a class="btn primary" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer">Enter TikTok ↗</a>
         <button class="btn" id="openBgHeroBtn" type="button">Backgrounds 🎐</button>
         <a class="btn" href="#quick-contact">Contact Me</a>
-        <a class="btn" href="#archive">Project Archive</a>
+        <a class="btn" href="#archive">Video Archive</a>
       </div>
       <div class="scroll-hint">Scroll to explore<br />↓</div>
     </div>
@@ -1189,12 +1237,12 @@
 
   <section id="contact-hub" class="wrap">
     <div class="sec-head">
-      <h2>Hub Options</h2>
+      <h2>Sewzz Hub</h2>
       <p>Direct DM • Bots • Backgrounds</p>
     </div>
 
     <div class="contact-hub-grid">
-      <a class="hub-option" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener">
+      <a class="hub-option" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener noreferrer">
         <div class="hub-top">
           <span class="hub-chip">Direct DM</span>
           <span class="hub-chip alt">WhatsApp</span>
@@ -1204,7 +1252,7 @@
         <span class="hub-action">Message Now ↗</span>
       </a>
 
-      <a class="hub-option" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener">
+      <a class="hub-option" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener noreferrer">
         <div class="hub-top">
           <span class="hub-chip">Fast Tools</span>
           <span class="hub-chip alt">Telegram Bot</span>
@@ -1224,7 +1272,7 @@
         <span class="hub-action">Open Hub &amp; Admins ↗</span>
       </button>
 
-      <a class="hub-option" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener">
+      <a class="hub-option" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener noreferrer">
         <div class="hub-top">
           <span class="hub-chip">Srilanka No 1 Admin support wp channel 🎐</span>
           <span class="hub-chip alt">Channel</span>
@@ -1244,7 +1292,7 @@
 
     <div class="quick-contact-grid">
       <div class="contact-pill">
-        <a class="contact-pill-link" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">
+        <a class="contact-pill-link" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer">
           <span class="contact-pill-label">Contact in TikTok</span>
           <span class="contact-pill-sub">@ara.lk</span>
         </a>
@@ -1252,7 +1300,7 @@
       </div>
 
       <div class="contact-pill">
-        <a class="contact-pill-link" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener">
+        <a class="contact-pill-link" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener noreferrer">
           <span class="contact-pill-label">Contact in WhatsApp</span>
           <span class="contact-pill-sub">+94 77 453 9865</span>
         </a>
@@ -1268,7 +1316,7 @@
       </div>
 
       <div class="contact-pill">
-        <a class="contact-pill-link" href="https://t.me/NoraaZz0" target="_blank" rel="noopener">
+        <a class="contact-pill-link" href="https://t.me/NoraaZz0" target="_blank" rel="noopener noreferrer">
           <span class="contact-pill-label">Contact in Telegram</span>
           <span class="contact-pill-sub">t.me/NoraaZz0</span>
         </a>
@@ -1279,7 +1327,7 @@
 
   <section id="archive" class="wrap">
     <div class="sec-head">
-      <h2>The Project Archive</h2>
+      <h2>Video Archive</h2>
       <p>Edits • Quotes • Tools</p>
     </div>
 
@@ -1294,7 +1342,7 @@
           <span class="archive-tag-pill">01 / Motion VFX</span>
           <h3>Core Edits</h3>
           <p>Pushing frames with 120 FPS anime edits and custom audio sync.</p>
-          <a class="archive-link" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">Watch Drops ↗</a>
+          <a class="archive-link" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer">Watch Drops ↗</a>
         </div>
       </article>
 
@@ -1308,7 +1356,7 @@
           <span class="archive-tag-pill">02 / Quote Vault</span>
           <h3>Sinhala // English</h3>
           <p>Viral status lines, breakup quotes, and aesthetic reel overlays.</p>
-          <a class="archive-link" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener">Open Page ↗</a>
+          <a class="archive-link" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener noreferrer">Open Page ↗</a>
         </div>
       </article>
 
@@ -1322,9 +1370,31 @@
           <span class="archive-tag-pill">03 / Telegram Bot</span>
           <h3>Bot Hub</h3>
           <p>Direct media downloader, smart replies, and Backgrounds community tools.</p>
-          <a class="archive-link" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener">Open Bot ↗</a>
+          <a class="archive-link" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener noreferrer">Open Bot ↗</a>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- Bottom Jujutsu Kaisen Clip -->
+  <section id="jjk-clip" class="wrap">
+    <div class="sec-head">
+      <h2>Jujutsu Kaisen • Yuta Cut</h2>
+      <p>Bottom Bonus Clip</p>
+    </div>
+    <div class="jjk-card">
+      <div class="jjk-player-wrap">
+        <video id="jjkVideo" class="jjk-video" controls loop playsinline preload="none" poster="ara-creative-logo.jpg">
+          <source src="Yuta.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="jjk-footer">
+        <div class="jjk-meta">
+          <strong>Yuta.mp4</strong>
+          <span>Tap play to load &amp; watch (33MB cut).</span>
+        </div>
+        <button class="music-pill" id="jjkSoundBtn" type="button">♫ Mute / Unmute</button>
+      </div>
     </div>
   </section>
 
@@ -1341,11 +1411,11 @@
       </p>
 
       <div class="bg-links">
-        <a class="bg-link-btn" href="https://chat.whatsapp.com/LYxG8jN7E5N2nd5aWKRDiJ?s=cl&p=a&iam=2" target="_blank" rel="noopener">
+        <a class="bg-link-btn" href="https://chat.whatsapp.com/LYxG8jN7E5N2nd5aWKRDiJ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
           <span>Srilanka No 1 Admin support wp group 🎐</span>
           <span>Join ↗</span>
         </a>
-        <a class="bg-link-btn" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener">
+        <a class="bg-link-btn" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener noreferrer">
           <span>Srilanka No 1 Admin support wp channel 🎐</span>
           <span>Follow ↗</span>
         </a>
@@ -1368,6 +1438,9 @@
     const btn = document.getElementById("musicBtn");
     const snowLayer = document.getElementById("snowLayer");
     const snowBtn = document.getElementById("snowBtn");
+
+    const jjkVideo = document.getElementById("jjkVideo");
+    const jjkSoundBtn = document.getElementById("jjkSoundBtn");
 
     function syncButton() {
       const isMuted = heroVideo.muted || heroVideo.volume === 0;
@@ -1395,6 +1468,14 @@
       syncButton();
     });
     syncButton();
+
+    jjkSoundBtn.addEventListener("click", async () => {
+      jjkVideo.muted = !jjkVideo.muted;
+      if (!jjkVideo.muted) {
+        try { await jjkVideo.play(); } catch (e) {}
+      }
+      jjkSoundBtn.textContent = jjkVideo.muted ? "♫ Unmute" : "❚❚ Mute";
+    });
 
     const flakeCount = window.innerWidth < 600 ? 28 : 48;
     for (let i = 0; i < flakeCount; i++) {
@@ -1499,7 +1580,7 @@
       });
     });
 
-    // Backgrounds Modal + Admins Roster
+    // Backgrounds Modal + Safe DOM Admins Roster
     const bgModal = document.getElementById("bgModal");
     const openBgGroupBtn = document.getElementById("openBgGroupBtn");
     const openBgHeroBtn = document.getElementById("openBgHeroBtn");
@@ -1510,15 +1591,20 @@
       { name: "ARA LK", role: "Founder & Lead Admin", note: "Main hub, edits, and Backgrounds support." }
     ];
 
-    adminList.innerHTML = adminsData
-      .map((a) => `
-        <div class="admin-item">
-          <strong>${a.name}</strong>
-          <span>${a.role}</span>
-          <p>${a.note}</p>
-        </div>
-      `)
-      .join("");
+    adminList.replaceChildren(
+      ...adminsData.map((a) => {
+        const item = document.createElement("div");
+        item.className = "admin-item";
+        const strong = document.createElement("strong");
+        strong.textContent = a.name;
+        const span = document.createElement("span");
+        span.textContent = a.role;
+        const p = document.createElement("p");
+        p.textContent = a.note;
+        item.append(strong, span, p);
+        return item;
+      })
+    );
 
     function openBgModal() { bgModal.classList.add("open"); }
     function closeBgModal() { bgModal.classList.remove("open"); }
