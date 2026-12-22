@@ -4,11 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ARA LK — Creative Hub</title>
+
+  <!-- Open Graph / Social Preview Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ARA LK — Creative Hub" />
+  <meta property="og:description" content="Official creator hub for ARA LK — 34.1K+ followers, 2.5M+ combined likes, TikTok archive, Telegram bot, and Backgrounds admin support." />
+  <meta property="og:image" content="ara-creative-logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ARA LK — Creative Hub" />
+  <meta name="twitter:description" content="Viral edits, TikTok page archive, bot tools, and Backgrounds community." />
+  <meta name="twitter:image" content="ara-creative-logo.jpg" />
+
   <style>
     :root {
       --bg: #040811;
       --panel: rgba(8, 15, 29, 0.56);
-      --panel-solid: rgba(10, 18, 34, 0.62);
+      --panel-solid: rgba(10, 18, 34, 0.68);
       --border: rgba(120, 205, 255, 0.24);
       --text: #f3f8ff;
       --muted: #a6bddc;
@@ -33,7 +44,7 @@
       height: 100vh;
     }
 
-    /* Simple Intro Gate with Video Inside the START Button */
+    /* Entry Gate with 60fps.mp4 playing inside the START button */
     .domain-gate {
       position: fixed;
       inset: 0;
@@ -82,11 +93,6 @@
     .start-video-btn:hover {
       transform: translateY(-2px) scale(1.01);
       border-color: #bae6fd;
-      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.8), 0 0 38px rgba(36, 198, 255, 0.55);
-    }
-
-    .start-video-btn:active {
-      transform: scale(0.97);
     }
 
     .start-btn-video {
@@ -95,7 +101,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
       display: block;
       z-index: 0;
     }
@@ -104,11 +109,7 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: linear-gradient(
-        180deg,
-        rgba(4, 8, 17, 0.22) 0%,
-        rgba(4, 8, 17, 0.52) 100%
-      );
+      background: linear-gradient(180deg, rgba(4, 8, 17, 0.22) 0%, rgba(4, 8, 17, 0.52) 100%);
       pointer-events: none;
     }
 
@@ -118,7 +119,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       width: 100%;
       height: 100%;
       font-size: 1.25rem;
@@ -197,7 +197,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 14px;
-      background: rgba(4, 8, 17, 0.72);
+      background: rgba(4, 8, 17, 0.74);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -336,6 +336,7 @@
       background: var(--panel);
       color: var(--text);
       backdrop-filter: blur(10px);
+      cursor: pointer;
     }
 
     .btn.primary {
@@ -418,11 +419,19 @@
       text-transform: uppercase;
     }
 
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
     .filters {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
     }
 
     .filter-btn {
@@ -443,6 +452,37 @@
       color: #03101d;
       background: var(--cyan);
       border-color: var(--cyan);
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 220px;
+      max-width: 320px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-solid);
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      font-size: 0.78rem;
+      outline: none;
+    }
+
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus { border-color: var(--cyan); }
+
+    .result-count {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .accounts-grid {
@@ -539,12 +579,14 @@
       gap: 10px;
       text-decoration: none;
       color: inherit;
-      background: linear-gradient(160deg, rgba(14, 27, 52, 0.68), rgba(8, 15, 29, 0.64));
+      background: linear-gradient(160deg, rgba(14, 27, 52, 0.74), rgba(8, 15, 29, 0.68));
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 15px;
       transition: transform 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
+      text-align: left;
     }
 
     .hub-option:hover {
@@ -557,6 +599,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      width: 100%;
     }
 
     .hub-chip {
@@ -614,8 +657,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      text-decoration: none;
-      color: var(--text);
       background: var(--panel-solid);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
@@ -629,10 +670,13 @@
       border-color: var(--cyan);
     }
 
-    .contact-pill-left {
+    .contact-pill-link {
       display: flex;
       flex-direction: column;
       gap: 2px;
+      text-decoration: none;
+      flex: 1;
+      min-width: 0;
     }
 
     .contact-pill-label {
@@ -646,12 +690,29 @@
     .contact-pill-sub {
       font-size: 0.74rem;
       color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    .contact-pill-arrow {
-      font-size: 0.9rem;
-      font-weight: 800;
+    .copy-btn {
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(36, 198, 255, 0.14);
       color: var(--cyan);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .copy-btn.copied {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #bbf7d0;
     }
 
     .archive-grid {
@@ -764,6 +825,157 @@
       text-decoration: none;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
+
+    /* Backgrounds Modal */
+    .bg-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(2, 5, 12, 0.82);
+      backdrop-filter: blur(10px);
+    }
+
+    .bg-modal.open { display: flex; }
+
+    .bg-modal-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: rgba(8, 16, 32, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .bg-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .bg-modal-head h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .close-modal-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .bg-intro {
+      margin: 0 0 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .bg-links {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .bg-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid rgba(36, 198, 255, 0.35);
+      background: rgba(22, 119, 255, 0.16);
+    }
+
+    .bg-link-btn:hover { border-color: var(--cyan); }
+
+    .admins-title {
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    .admin-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .admin-item {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: rgba(12, 24, 46, 0.85);
+      border: 1px solid var(--border);
+    }
+
+    .admin-item strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .admin-item span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--cyan);
+      margin-bottom: 3px;
+    }
+
+    .admin-item p {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 16px);
+      z-index: 95;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(8, 18, 36, 0.94);
+      border: 1px solid var(--cyan);
+      color: #e0f2fe;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
   </style>
 </head>
 <body class="gate-locked">
@@ -821,8 +1033,8 @@
       </p>
       <div class="actions">
         <a class="btn primary" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">Enter TikTok ↗</a>
+        <button class="btn" id="openBgHeroBtn" type="button">Backgrounds 🎐</button>
         <a class="btn" href="#quick-contact">Contact Me</a>
-        <a class="btn" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener">WhatsApp Chat ↗</a>
         <a class="btn" href="#archive">Project Archive</a>
       </div>
       <div class="scroll-hint">Scroll to explore<br />↓</div>
@@ -860,10 +1072,17 @@
       <p>Sorted High → Low Likes</p>
     </div>
 
-    <div class="filters">
-      <button class="filter-btn active" data-filter="all" type="button">All (11)</button>
-      <button class="filter-btn" data-filter="active" type="button">Active (7)</button>
-      <button class="filter-btn" data-filter="banned" type="button">Banned (4)</button>
+    <div class="toolbar">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all" type="button">All (11)</button>
+        <button class="filter-btn" data-filter="active" type="button">Active (7)</button>
+        <button class="filter-btn" data-filter="banned" type="button">Banned (4)</button>
+      </div>
+
+      <div class="search-wrap">
+        <input class="search-input" id="pageSearch" type="search" placeholder="Search page or admin..." aria-label="Search TikTok pages" />
+        <span class="result-count" id="resultCount">Showing 11 of 11</span>
+      </div>
     </div>
 
     <div class="accounts-grid" id="accountsGrid">
@@ -995,22 +1214,22 @@
         <span class="hub-action">Launch Bot ↗</span>
       </a>
 
-      <a class="hub-option" href="https://chat.whatsapp.com/LYxG8jN7E5N2nd5aWKRDiJ?s=cl&p=a&iam=2" target="_blank" rel="noopener">
+      <button class="hub-option" id="openBgGroupBtn" type="button">
         <div class="hub-top">
           <span class="hub-chip">Srilanka No 1 Admin support wp group 🎐</span>
-          <span class="hub-chip alt">Group</span>
+          <span class="hub-chip alt">Group &amp; Admins</span>
         </div>
-        <h3>Backgrounds</h3>
-        <p>Trusted Sri Lanka admin support group for page protection, backups, and team chat.</p>
-        <span class="hub-action">Join Group ↗</span>
-      </a>
+        <h3>Backgrounds Group</h3>
+        <p>Tap to view intro, Group &amp; Channel links, and the Admins list.</p>
+        <span class="hub-action">Open Hub &amp; Admins ↗</span>
+      </button>
 
       <a class="hub-option" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener">
         <div class="hub-top">
           <span class="hub-chip">Srilanka No 1 Admin support wp channel 🎐</span>
           <span class="hub-chip alt">Channel</span>
         </div>
-        <h3>Backgrounds</h3>
+        <h3>Backgrounds Channel</h3>
         <p>Curated wallpapers, edit backgrounds, and audio drops straight to your feed.</p>
         <span class="hub-action">Follow Channel ↗</span>
       </a>
@@ -1020,41 +1239,41 @@
   <section id="quick-contact" class="wrap">
     <div class="sec-head">
       <h2>Contact Me</h2>
-      <p>TikTok • WhatsApp • Mail • Telegram</p>
+      <p>One-Tap Copy • Direct Links</p>
     </div>
 
     <div class="quick-contact-grid">
-      <a class="contact-pill" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">
-        <div class="contact-pill-left">
+      <div class="contact-pill">
+        <a class="contact-pill-link" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener">
           <span class="contact-pill-label">Contact in TikTok</span>
           <span class="contact-pill-sub">@ara.lk</span>
-        </div>
-        <span class="contact-pill-arrow">↗</span>
-      </a>
+        </a>
+        <button class="copy-btn" type="button" data-copy="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq">Copy</button>
+      </div>
 
-      <a class="contact-pill" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener">
-        <div class="contact-pill-left">
+      <div class="contact-pill">
+        <a class="contact-pill-link" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener">
           <span class="contact-pill-label">Contact in WhatsApp</span>
           <span class="contact-pill-sub">+94 77 453 9865</span>
-        </div>
-        <span class="contact-pill-arrow">↗</span>
-      </a>
+        </a>
+        <button class="copy-btn" type="button" data-copy="+94774539865">Copy</button>
+      </div>
 
-      <a class="contact-pill" href="mailto:nezuustatus@gmail.com">
-        <div class="contact-pill-left">
+      <div class="contact-pill">
+        <a class="contact-pill-link" href="mailto:nezuustatus@gmail.com">
           <span class="contact-pill-label">Contact in Mail</span>
           <span class="contact-pill-sub">nezuustatus@gmail.com</span>
-        </div>
-        <span class="contact-pill-arrow">↗</span>
-      </a>
+        </a>
+        <button class="copy-btn" type="button" data-copy="nezuustatus@gmail.com">Copy</button>
+      </div>
 
-      <a class="contact-pill" href="https://t.me/NoraaZz0" target="_blank" rel="noopener">
-        <div class="contact-pill-left">
+      <div class="contact-pill">
+        <a class="contact-pill-link" href="https://t.me/NoraaZz0" target="_blank" rel="noopener">
           <span class="contact-pill-label">Contact in Telegram</span>
           <span class="contact-pill-sub">t.me/NoraaZz0</span>
-        </div>
-        <span class="contact-pill-arrow">↗</span>
-      </a>
+        </a>
+        <button class="copy-btn" type="button" data-copy="https://t.me/NoraaZz0">Copy</button>
+      </div>
     </div>
   </section>
 
@@ -1108,6 +1327,36 @@
       </article>
     </div>
   </section>
+
+  <!-- Backgrounds Group Intro + Links + Admins Modal -->
+  <div class="bg-modal" id="bgModal" role="dialog" aria-modal="true" aria-labelledby="bgModalTitle">
+    <div class="bg-modal-card">
+      <div class="bg-modal-head">
+        <h3 id="bgModalTitle">Backgrounds Hub 🎐</h3>
+        <button class="close-modal-btn" id="closeBgModalBtn" type="button">✕ Close</button>
+      </div>
+      <p class="bg-intro">
+        Sri Lanka admin support &amp; creative backgrounds space — page backups, edit packs,
+        roster coordination, and direct support from the admin team.
+      </p>
+
+      <div class="bg-links">
+        <a class="bg-link-btn" href="https://chat.whatsapp.com/LYxG8jN7E5N2nd5aWKRDiJ?s=cl&p=a&iam=2" target="_blank" rel="noopener">
+          <span>Srilanka No 1 Admin support wp group 🎐</span>
+          <span>Join ↗</span>
+        </a>
+        <a class="bg-link-btn" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener">
+          <span>Srilanka No 1 Admin support wp channel 🎐</span>
+          <span>Follow ↗</span>
+        </a>
+      </div>
+
+      <div class="admins-title">Group Admins</div>
+      <div class="admin-list" id="adminList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied ✓</div>
 
   <script>
     const domainGate = document.getElementById("domainGate");
@@ -1168,15 +1417,20 @@
       snowBtn.textContent = isOff ? "❄ Snow Off" : "❄ Snow On";
     });
 
-    document.querySelectorAll(".archive-video").forEach((v) => {
+    const archiveVideos = Array.from(document.querySelectorAll(".archive-video"));
+    archiveVideos.forEach((v) => {
       v.muted = true;
       v.volume = 0;
       v.play().catch(() => {});
     });
 
+    // Archive sorting + filter + search
     const accountsGrid = document.getElementById("accountsGrid");
     const accCards = Array.from(accountsGrid.querySelectorAll(".acc-card"));
     const filterBtns = document.querySelectorAll(".filter-btn");
+    const pageSearch = document.getElementById("pageSearch");
+    const resultCount = document.getElementById("resultCount");
+    let activeFilter = "all";
 
     accCards
       .sort((a, b) => Number(b.dataset.likes) - Number(a.dataset.likes))
@@ -1186,16 +1440,96 @@
         accountsGrid.appendChild(card);
       });
 
+    function applyArchiveFilters() {
+      const query = pageSearch.value.trim().toLowerCase();
+      let visible = 0;
+      accCards.forEach((card) => {
+        const statusMatch = activeFilter === "all" || card.dataset.status === activeFilter;
+        const textMatch = !query || card.textContent.toLowerCase().includes(query);
+        const show = statusMatch && textMatch;
+        card.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
+      resultCount.textContent = `Showing ${visible} of ${accCards.length}`;
+    }
+
     filterBtns.forEach((fBtn) => {
       fBtn.addEventListener("click", () => {
         filterBtns.forEach((b) => b.classList.remove("active"));
         fBtn.classList.add("active");
-        const mode = fBtn.dataset.filter;
-        accCards.forEach((card) => {
-          const show = mode === "all" || card.dataset.status === mode;
-          card.style.display = show ? "" : "none";
-        });
+        activeFilter = fBtn.dataset.filter;
+        applyArchiveFilters();
       });
+    });
+
+    pageSearch.addEventListener("input", applyArchiveFilters);
+
+    // One-tap Copy + Toast
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1700);
+    }
+
+    document.querySelectorAll(".copy-btn").forEach((cBtn) => {
+      cBtn.addEventListener("click", async () => {
+        const value = cBtn.dataset.copy || "";
+        try {
+          await navigator.clipboard.writeText(value);
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = value;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        const prev = cBtn.textContent;
+        cBtn.textContent = "Copied ✓";
+        cBtn.classList.add("copied");
+        showToast("Copied ✓");
+        setTimeout(() => {
+          cBtn.textContent = prev;
+          cBtn.classList.remove("copied");
+        }, 1400);
+      });
+    });
+
+    // Backgrounds Modal + Admins Roster
+    const bgModal = document.getElementById("bgModal");
+    const openBgGroupBtn = document.getElementById("openBgGroupBtn");
+    const openBgHeroBtn = document.getElementById("openBgHeroBtn");
+    const closeBgModalBtn = document.getElementById("closeBgModalBtn");
+    const adminList = document.getElementById("adminList");
+
+    const adminsData = [
+      { name: "ARA LK (savii)", role: "Founder & Lead Admin", note: "Main hub, edits, and Backgrounds support." },
+      { name: "Janiru", role: "Quotes & Page Admin", note: "ARA Quotes management and community updates." },
+      { name: "Q Squad Core", role: "Support & Moderation", note: "Roster protection and backup coordination." }
+    ];
+
+    adminList.innerHTML = adminsData
+      .map((a) => `
+        <div class="admin-item">
+          <strong>${a.name}</strong>
+          <span>${a.role}</span>
+          <p>${a.note}</p>
+        </div>
+      `)
+      .join("");
+
+    function openBgModal() { bgModal.classList.add("open"); }
+    function closeBgModal() { bgModal.classList.remove("open"); }
+
+    openBgGroupBtn.addEventListener("click", openBgModal);
+    openBgHeroBtn.addEventListener("click", openBgModal);
+    closeBgModalBtn.addEventListener("click", closeBgModal);
+    bgModal.addEventListener("click", (e) => {
+      if (e.target === bgModal) closeBgModal();
     });
   </script>
 </body>
