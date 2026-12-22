@@ -136,7 +136,7 @@
       color: var(--muted);
     }
 
-    /* Post-START Intro Transition Overlay (intropic.jpg backdrop, no crop) */
+    /* Post-START Intro Transition Overlay (sharp intropic.jpg backdrop, no crop) */
     .intro-transition {
       position: fixed;
       inset: 0;
@@ -153,10 +153,10 @@
     .intro-transition::before {
       content: "";
       position: absolute;
-      inset: -24px;
+      inset: 0;
       background: url("intropic.jpg") center / cover no-repeat;
-      filter: blur(22px) saturate(1.25) brightness(0.38);
-      transform: scale(1.08);
+      filter: none;
+      transform: none;
       z-index: 0;
       pointer-events: none;
     }
@@ -165,7 +165,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(2, 5, 12, 0.25) 0%, rgba(2, 5, 12, 0.78) 100%);
+      background: linear-gradient(180deg, rgba(2, 5, 12, 0.28) 0%, rgba(2, 5, 12, 0.12) 50%, rgba(2, 5, 12, 0.36) 100%);
       z-index: 1;
       pointer-events: none;
     }
