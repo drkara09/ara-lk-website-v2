@@ -136,6 +136,43 @@
       color: var(--muted);
     }
 
+    /* Post-START Intro Transition Overlay */
+    .intro-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #02050c;
+    }
+
+    .intro-transition.active { display: flex; }
+
+    .intro-transition video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .skip-intro-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 96;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(4, 8, 17, 0.8);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
     /* Full-page fixed background video */
     .bg-video-wrap {
       position: fixed;
@@ -428,11 +465,7 @@
       margin-bottom: 14px;
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .filter-btn {
       background: var(--panel-solid);
@@ -573,6 +606,8 @@
     }
 
     .hub-option {
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -587,6 +622,31 @@
       transition: transform 0.16s ease, border-color 0.16s ease;
       cursor: pointer;
       text-align: left;
+    }
+
+    .hub-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hub-option::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4, 8, 17, 0.45) 0%, rgba(4, 8, 17, 0.86) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hub-option > *:not(.hub-bg-video) {
+      position: relative;
+      z-index: 2;
     }
 
     .hub-option:hover {
@@ -719,7 +779,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
-      padding-bottom: 48px;
+      padding-bottom: 16px;
     }
 
     .archive-card {
@@ -757,17 +817,8 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        90deg,
-        rgba(4, 8, 17, 0.86) 0%,
-        rgba(4, 8, 17, 0.56) 58%,
-        rgba(4, 8, 17, 0.25) 100%
-      ),
-      linear-gradient(
-        180deg,
-        rgba(4, 8, 17, 0.08) 0%,
-        rgba(4, 8, 17, 0.84) 100%
-      );
+      background: linear-gradient(90deg, rgba(4, 8, 17, 0.86) 0%, rgba(4, 8, 17, 0.56) 58%, rgba(4, 8, 17, 0.25) 100%),
+        linear-gradient(180deg, rgba(4, 8, 17, 0.08) 0%, rgba(4, 8, 17, 0.84) 100%);
       pointer-events: none;
     }
 
@@ -790,7 +841,6 @@
       z-index: 2;
       max-width: 540px;
       padding: 16px 18px;
-      background: transparent;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -824,6 +874,60 @@
       color: var(--cyan);
       text-decoration: none;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Bottom Custom Background Video Box */
+    .footer-video-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 200px;
+      max-height: 300px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(6, 13, 27, 0.82);
+      display: flex;
+      align-items: flex-end;
+      margin-bottom: 48px;
+    }
+
+    .footer-video-card video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 0;
+    }
+
+    .footer-video-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(4, 8, 17, 0.14) 0%, rgba(4, 8, 17, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .footer-video-overlay {
+      position: relative;
+      z-index: 2;
+      padding: 16px 18px;
+    }
+
+    .footer-video-overlay strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .footer-video-overlay span {
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     /* Backgrounds Modal */
@@ -989,7 +1093,15 @@
       <span class="start-btn-overlay"></span>
       <span class="start-btn-text">START</span>
     </button>
-    <div class="gate-hint">Tap to open site</div>
+    <div class="gate-hint">Tap to play intro &amp; open site</div>
+  </div>
+
+  <!-- Transition Video Played After START -->
+  <div class="intro-transition" id="introTransition" aria-hidden="true">
+    <video id="introVideo" playsinline preload="none">
+      <source src="weblord.mp4" type="video/mp4" />
+    </video>
+    <button class="skip-intro-btn" id="skipIntroBtn" type="button">Skip ▸</button>
   </div>
 
   <!-- Full-page fixed background video -->
@@ -1010,9 +1122,9 @@
       <a href="#hero">Edits</a>
       <a href="#accounts">Pages</a>
       <a href="#telemetry">Telemetry</a>
-      <a href="#contact-hub">Sewzz</a>
+      <a href="#contact-hub">Hub</a>
       <a href="#quick-contact">Contact</a>
-      <a href="#archive">Video</a>
+      <a href="#archive">Archive</a>
     </nav>
   </header>
 
@@ -1035,7 +1147,7 @@
         <a class="btn primary" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer">Enter TikTok ↗</a>
         <button class="btn" id="openBgHeroBtn" type="button">Backgrounds 🎐</button>
         <a class="btn" href="#quick-contact">Contact Me</a>
-        <a class="btn" href="#archive">Video Archive</a>
+        <a class="btn" href="#archive">Project Archive</a>
       </div>
       <div class="scroll-hint">Scroll to explore<br />↓</div>
     </div>
@@ -1047,22 +1159,10 @@
       <p>Archive Snapshot</p>
     </div>
     <div class="telemetry-grid">
-      <div class="metric">
-        <strong>11</strong>
-        <span>Tracked Pages</span>
-      </div>
-      <div class="metric">
-        <strong>7 / 4</strong>
-        <span>Active / Banned</span>
-      </div>
-      <div class="metric">
-        <strong>34.1K+</strong>
-        <span>Total Followers</span>
-      </div>
-      <div class="metric">
-        <strong>2.5M+</strong>
-        <span>Combined Likes</span>
-      </div>
+      <div class="metric"><strong>11</strong><span>Tracked Pages</span></div>
+      <div class="metric"><strong>7 / 4</strong><span>Active / Banned</span></div>
+      <div class="metric"><strong>34.1K+</strong><span>Total Followers</span></div>
+      <div class="metric"><strong>2.5M+</strong><span>Combined Likes</span></div>
     </div>
   </section>
 
@@ -1078,7 +1178,6 @@
         <button class="filter-btn" data-filter="active" type="button">Active (7)</button>
         <button class="filter-btn" data-filter="banned" type="button">Banned (4)</button>
       </div>
-
       <div class="search-wrap">
         <input class="search-input" id="pageSearch" type="search" placeholder="Search page or admin..." aria-label="Search TikTok pages" />
         <span class="result-count" id="resultCount">Showing 11 of 11</span>
@@ -1087,100 +1186,57 @@
 
     <div class="accounts-grid" id="accountsGrid">
       <article class="acc-card" data-status="banned" data-likes="236800" data-followers="8715">
-        <div class="acc-top">
-          <span class="acc-handle"><span class="acc-rank">#1</span>ARA</span>
-          <span class="badge banned-acc">Banned</span>
-        </div>
+        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#1</span>ARA</span><span class="badge banned-acc">Banned</span></div>
         <div class="acc-meta">8,715 Followers • 236.8K Likes</div>
         <p class="acc-note">Legacy high-reach page — no longer available on TikTok.</p>
       </article>
-
       <article class="acc-card" data-status="active" data-likes="184300" data-followers="6603">
-        <div class="acc-top">
-          <span class="acc-handle"><span class="acc-rank">#2</span>ARAZZ</span>
-          <span class="badge active-acc">Active</span>
-        </div>
+        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#2</span>ARAZZ</span><span class="badge active-acc">Active</span></div>
         <div class="acc-meta">6,603 Followers • 184.3K Likes</div>
         <p class="acc-note">ARA STATUS • Gampaha • "WHERE FEELINGS BECOME WORDS"</p>
       </article>
-
       <article class="acc-card" data-status="active" data-likes="134600" data-followers="3087">
-        <div class="acc-top">
-          <span class="acc-handle"><span class="acc-rank">#3</span>The Ara</span>
-          <span class="badge active-acc">Active</span>
-        </div>
+        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#3</span>The Ara</span><span class="badge active-acc">Active</span></div>
         <div class="acc-meta">3,087 Followers • 134.6K Likes</div>
         <p class="acc-note">Road to 200K • Romantic &amp; quote edit archive.</p>
       </article>
-
       <article class="acc-card" data-status="active" data-likes="100200" data-followers="6648">
-        <div class="acc-top">
-          <span class="acc-handle"><span class="acc-rank">#4</span>ARAZz 🖤</span>
-          <span class="badge active-acc">Active</span>
-        </div>
+        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#4</span>ARAZz 🖤</span><span class="badge active-acc">Active</span></div>
         <div class="acc-meta">6,648 Followers • 100.2K Likes</div>
         <p class="acc-note">Secondary edit vault • "ERASE ALL YOUR FACKING MEMORIES".</p>
       </article>
-
       <article class="acc-card" data-status="active" data-likes="77500" data-followers="1542">
-        <div class="acc-top">
-          <span class="acc-handle"><span class="acc-rank">#5</span>ARA</span>
-          <span class="badge active-acc">Active</span>
-        </div>
+        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#5</span>ARA</span><span class="badge active-acc">Active</span></div>
         <div class="acc-meta">1,542 Followers • 77.5K Likes</div>
         <p class="acc-note">Primary current hub • ARA STATUS • Gampaha.</p>
       </article>
-
       <article class="acc-card" data-status="active" data-likes="55100" data-followers="1568">
-        <div class="acc-top">
-          <span class="acc-handle"><span class="acc-rank">#6</span>SEVII - Q</span>
-          <span class="badge active-acc">Active</span>
-        </div>
+        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#6</span>SEVII - Q</span><span class="badge active-acc">Active</span></div>
         <div class="acc-meta">1,568 Followers • 55.1K Likes</div>
         <p class="acc-note">High-engagement clip showcase (473.9K top clip view).</p>
       </article>
-
       <article class="acc-card" data-status="active" data-likes="54300" data-followers="1575">
-        <div class="acc-top">
-          <span class="acc-handle"><span class="acc-rank">#7</span>SEVII - Q</span>
-          <span class="badge active-acc">Active</span>
-        </div>
+        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#7</span>SEVII - Q</span><span class="badge active-acc">Active</span></div>
         <div class="acc-meta">1,575 Followers • 54.3K Likes</div>
         <p class="acc-note">Backup status &amp; roster page.</p>
       </article>
-
       <article class="acc-card" data-status="banned" data-likes="50400" data-followers="2602">
-        <div class="acc-top">
-          <span class="acc-handle"><span class="acc-rank">#8</span>Methuz LK</span>
-          <span class="badge banned-acc">Banned</span>
-        </div>
+        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#8</span>Methuz LK</span><span class="badge banned-acc">Banned</span></div>
         <div class="acc-meta">2,602 Followers • 50.4K Likes</div>
         <p class="acc-note">Page banned — archived in history log.</p>
       </article>
-
       <article class="acc-card" data-status="banned" data-likes="49000" data-followers="1035">
-        <div class="acc-top">
-          <span class="acc-handle"><span class="acc-rank">#9</span>Nora Status</span>
-          <span class="badge banned-acc">Banned</span>
-        </div>
+        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#9</span>Nora Status</span><span class="badge banned-acc">Banned</span></div>
         <div class="acc-meta">1,035 Followers • 49K Likes</div>
         <p class="acc-note">Page banned during past moderation waves.</p>
       </article>
-
       <article class="acc-card" data-status="banned" data-likes="14500" data-followers="458">
-        <div class="acc-top">
-          <span class="acc-handle"><span class="acc-rank">#10</span>Thinu Page</span>
-          <span class="badge banned-acc">Banned</span>
-        </div>
+        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#10</span>Thinu Page</span><span class="badge banned-acc">Banned</span></div>
         <div class="acc-meta">458 Followers • 14.5K Likes</div>
         <p class="acc-note">Page banned — no longer available.</p>
       </article>
-
       <article class="acc-card" data-status="active" data-likes="12800" data-followers="284">
-        <div class="acc-top">
-          <span class="acc-handle"><span class="acc-rank">#11</span>ARA Quotes</span>
-          <span class="badge active-acc">Active</span>
-        </div>
+        <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#11</span>ARA Quotes</span><span class="badge active-acc">Active</span></div>
         <div class="acc-meta">284 Followers • 12.8K Likes</div>
         <p class="acc-note">Admin: Janiru • "WRITING MY OWN UNFINISHED STORY"</p>
       </article>
@@ -1189,46 +1245,38 @@
 
   <section id="contact-hub" class="wrap">
     <div class="sec-head">
-      <h2>Sewzz Hub</h2>
+      <h2>Hub Options</h2>
       <p>Direct DM • Bots • Backgrounds</p>
     </div>
 
     <div class="contact-hub-grid">
       <a class="hub-option" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener noreferrer">
-        <div class="hub-top">
-          <span class="hub-chip">Direct DM</span>
-          <span class="hub-chip alt">WhatsApp</span>
-        </div>
+        <video class="hub-bg-video" autoplay muted loop playsinline preload="metadata"><source src="backvd.mp4" type="video/mp4" /></video>
+        <div class="hub-top"><span class="hub-chip">Direct DM</span><span class="hub-chip alt">WhatsApp</span></div>
         <h3>WhatsApp Direct</h3>
         <p>Direct message for edits, collabs, and private inquiries via WhatsApp.</p>
         <span class="hub-action">Message Now ↗</span>
       </a>
 
       <a class="hub-option" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener noreferrer">
-        <div class="hub-top">
-          <span class="hub-chip">Fast Tools</span>
-          <span class="hub-chip alt">Telegram Bot</span>
-        </div>
+        <video class="hub-bg-video" autoplay muted loop playsinline preload="metadata"><source src="backvd.mp4" type="video/mp4" /></video>
+        <div class="hub-top"><span class="hub-chip">Fast Tools</span><span class="hub-chip alt">Telegram Bot</span></div>
         <h3>Aяa TεsT Bo† 🖤</h3>
         <p>Media &amp; MP3 downloader with fast modes and smart replies.</p>
         <span class="hub-action">Launch Bot ↗</span>
       </a>
 
       <button class="hub-option" id="openBgGroupBtn" type="button">
-        <div class="hub-top">
-          <span class="hub-chip">Srilanka No 1 Admin support wp group 🎐</span>
-          <span class="hub-chip alt">Group &amp; Admins</span>
-        </div>
+        <video class="hub-bg-video" autoplay muted loop playsinline preload="metadata"><source src="backvd.mp4" type="video/mp4" /></video>
+        <div class="hub-top"><span class="hub-chip">Srilanka No 1 Admin support wp group 🎐</span><span class="hub-chip alt">Group &amp; Admins</span></div>
         <h3>Backgrounds Group</h3>
         <p>Tap to view intro, Group &amp; Channel links, and the Admins list.</p>
         <span class="hub-action">Open Hub &amp; Admins ↗</span>
       </button>
 
       <a class="hub-option" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener noreferrer">
-        <div class="hub-top">
-          <span class="hub-chip">Srilanka No 1 Admin support wp channel 🎐</span>
-          <span class="hub-chip alt">Channel</span>
-        </div>
+        <video class="hub-bg-video" autoplay muted loop playsinline preload="metadata"><source src="backvd.mp4" type="video/mp4" /></video>
+        <div class="hub-top"><span class="hub-chip">Srilanka No 1 Admin support wp channel 🎐</span><span class="hub-chip alt">Channel</span></div>
         <h3>Backgrounds Channel</h3>
         <p>Curated wallpapers, edit backgrounds, and audio drops straight to your feed.</p>
         <span class="hub-action">Follow Channel ↗</span>
@@ -1245,32 +1293,25 @@
     <div class="quick-contact-grid">
       <div class="contact-pill">
         <a class="contact-pill-link" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer">
-          <span class="contact-pill-label">Contact in TikTok</span>
-          <span class="contact-pill-sub">@ara.lk</span>
+          <span class="contact-pill-label">Contact in TikTok</span><span class="contact-pill-sub">@ara.lk</span>
         </a>
         <button class="copy-btn" type="button" data-copy="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq">Copy</button>
       </div>
-
       <div class="contact-pill">
         <a class="contact-pill-link" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener noreferrer">
-          <span class="contact-pill-label">Contact in WhatsApp</span>
-          <span class="contact-pill-sub">+94 77 453 9865</span>
+          <span class="contact-pill-label">Contact in WhatsApp</span><span class="contact-pill-sub">+94 77 453 9865</span>
         </a>
         <button class="copy-btn" type="button" data-copy="+94774539865">Copy</button>
       </div>
-
       <div class="contact-pill">
         <a class="contact-pill-link" href="mailto:nezuustatus@gmail.com">
-          <span class="contact-pill-label">Contact in Mail</span>
-          <span class="contact-pill-sub">nezuustatus@gmail.com</span>
+          <span class="contact-pill-label">Contact in Mail</span><span class="contact-pill-sub">nezuustatus@gmail.com</span>
         </a>
         <button class="copy-btn" type="button" data-copy="nezuustatus@gmail.com">Copy</button>
       </div>
-
       <div class="contact-pill">
         <a class="contact-pill-link" href="https://t.me/NoraaZz0" target="_blank" rel="noopener noreferrer">
-          <span class="contact-pill-label">Contact in Telegram</span>
-          <span class="contact-pill-sub">t.me/NoraaZz0</span>
+          <span class="contact-pill-label">Contact in Telegram</span><span class="contact-pill-sub">t.me/NoraaZz0</span>
         </a>
         <button class="copy-btn" type="button" data-copy="https://t.me/NoraaZz0">Copy</button>
       </div>
@@ -1279,17 +1320,13 @@
 
   <section id="archive" class="wrap">
     <div class="sec-head">
-      <h2>Video Archive</h2>
+      <h2>The Project Archive</h2>
       <p>Edits • Quotes • Tools</p>
     </div>
 
     <div class="archive-grid">
       <article class="archive-card">
-        <div class="archive-thumb">
-          <video class="archive-video" autoplay muted loop playsinline preload="metadata">
-            <source src="gojo.v1.mp4" type="video/mp4" />
-          </video>
-        </div>
+        <div class="archive-thumb"><video class="archive-video" autoplay muted loop playsinline preload="metadata"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
         <div class="archive-body">
           <span class="archive-tag-pill">01 / Motion VFX</span>
           <h3>Core Edits</h3>
@@ -1297,13 +1334,8 @@
           <a class="archive-link" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer">Watch Drops ↗</a>
         </div>
       </article>
-
       <article class="archive-card">
-        <div class="archive-thumb">
-          <video class="archive-video" autoplay muted loop playsinline preload="metadata">
-            <source src="gojo.v1.mp4" type="video/mp4" />
-          </video>
-        </div>
+        <div class="archive-thumb"><video class="archive-video" autoplay muted loop playsinline preload="metadata"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
         <div class="archive-body">
           <span class="archive-tag-pill">02 / Quote Vault</span>
           <h3>Sinhala // English</h3>
@@ -1311,13 +1343,8 @@
           <a class="archive-link" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener noreferrer">Open Page ↗</a>
         </div>
       </article>
-
       <article class="archive-card">
-        <div class="archive-thumb">
-          <video class="archive-video" autoplay muted loop playsinline preload="metadata">
-            <source src="gojo.v1.mp4" type="video/mp4" />
-          </video>
-        </div>
+        <div class="archive-thumb"><video class="archive-video" autoplay muted loop playsinline preload="metadata"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
         <div class="archive-body">
           <span class="archive-tag-pill">03 / Telegram Bot</span>
           <h3>Bot Hub</h3>
@@ -1325,6 +1352,16 @@
           <a class="archive-link" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener noreferrer">Open Bot ↗</a>
         </div>
       </article>
+    </div>
+
+    <div class="footer-video-card">
+      <video id="footerBgVideo" autoplay muted loop playsinline preload="metadata" poster="ara-creative-logo.jpg">
+        <source src="backvd.mp4" type="video/mp4" />
+      </video>
+      <div class="footer-video-overlay">
+        <strong>ARA LK • Creative Showcase</strong>
+        <span>Background clip: <code>backvd.mp4</code></span>
+      </div>
     </div>
   </section>
 
@@ -1339,18 +1376,14 @@
         Sri Lanka admin support &amp; creative backgrounds space — page backups, edit packs,
         roster coordination, and direct support from the admin team.
       </p>
-
       <div class="bg-links">
         <a class="bg-link-btn" href="https://chat.whatsapp.com/LYxG8jN7E5N2nd5aWKRDiJ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
-          <span>Srilanka No 1 Admin support wp group 🎐</span>
-          <span>Join ↗</span>
+          <span>Srilanka No 1 Admin support wp group 🎐</span><span>Join ↗</span>
         </a>
         <a class="bg-link-btn" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener noreferrer">
-          <span>Srilanka No 1 Admin support wp channel 🎐</span>
-          <span>Follow ↗</span>
+          <span>Srilanka No 1 Admin support wp channel 🎐</span><span>Follow ↗</span>
         </a>
       </div>
-
       <div class="admins-title">Group Admins</div>
       <div class="admin-list" id="adminList"></div>
     </div>
@@ -1364,6 +1397,10 @@
     const startDomainBtn = document.getElementById("startDomainBtn");
     const replayDomainBtn = document.getElementById("replayDomainBtn");
 
+    const introTransition = document.getElementById("introTransition");
+    const introVideo = document.getElementById("introVideo");
+    const skipIntroBtn = document.getElementById("skipIntroBtn");
+
     const heroVideo = document.getElementById("heroVideo");
     const btn = document.getElementById("musicBtn");
     const snowLayer = document.getElementById("snowLayer");
@@ -1374,12 +1411,24 @@
       btn.textContent = isMuted ? "♫ Music" : "❚❚ Mute";
     }
 
-    startDomainBtn.addEventListener("click", () => {
-      domainGate.classList.add("done");
+    function enterSite() {
+      introTransition.classList.remove("active");
+      introVideo.pause();
       document.body.classList.remove("gate-locked");
       heroVideo.play().catch(() => {});
       syncButton();
+    }
+
+    startDomainBtn.addEventListener("click", () => {
+      domainGate.classList.add("done");
+      introTransition.classList.add("active");
+      introVideo.currentTime = 0;
+      introVideo.play().catch(() => enterSite());
     });
+
+    introVideo.addEventListener("ended", enterSite);
+    introVideo.addEventListener("error", enterSite);
+    skipIntroBtn.addEventListener("click", enterSite);
 
     replayDomainBtn.addEventListener("click", () => {
       domainGate.classList.remove("done");
@@ -1417,14 +1466,12 @@
       snowBtn.textContent = isOff ? "❄ Snow Off" : "❄ Snow On";
     });
 
-    const archiveVideos = Array.from(document.querySelectorAll(".archive-video"));
-    archiveVideos.forEach((v) => {
+    document.querySelectorAll(".archive-video, #footerBgVideo, .hub-bg-video").forEach((v) => {
       v.muted = true;
       v.volume = 0;
       v.play().catch(() => {});
     });
 
-    // Archive sorting + filter + search
     const accountsGrid = document.getElementById("accountsGrid");
     const accCards = Array.from(accountsGrid.querySelectorAll(".acc-card"));
     const filterBtns = document.querySelectorAll(".filter-btn");
@@ -1464,7 +1511,6 @@
 
     pageSearch.addEventListener("input", applyArchiveFilters);
 
-    // One-tap Copy + Toast
     const toast = document.getElementById("toast");
     let toastTimer = null;
 
@@ -1499,7 +1545,6 @@
       });
     });
 
-    // Backgrounds Modal + Safe DOM Admins Roster
     const bgModal = document.getElementById("bgModal");
     const openBgGroupBtn = document.getElementById("openBgGroupBtn");
     const openBgHeroBtn = document.getElementById("openBgHeroBtn");
