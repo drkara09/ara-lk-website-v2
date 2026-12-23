@@ -3,320 +3,135 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARA LK — Creative Hub</title>
-
-  <!-- Preload Key Visuals -->
-  <link rel="preload" as="image" href="intropic.jpg" />
-  <link rel="preload" as="image" href="backsite.jpg" />
-
-  <!-- Open Graph / Social Preview Meta Tags -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="ARA LK — Creative Hub" />
-  <meta property="og:description" content="Official creator hub for ARA LK — 34.1K+ followers, 2.5M+ combined likes, TikTok archive, Telegram bot, and Backgrounds admin support." />
-  <meta property="og:image" content="ara.creative.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ARA LK — Creative Hub" />
-  <meta name="twitter:description" content="Viral edits, TikTok page archive, bot tools, and Backgrounds community." />
-  <meta name="twitter:image" content="ara.creative.jpg" />
-
+  <title>ARA LK • CREATIVE HUB</title>
   <style>
     :root {
-      --bg: #040811;
-      --panel: rgba(8, 15, 29, 0.56);
-      --panel-solid: rgba(10, 18, 34, 0.72);
-      --border: rgba(120, 205, 255, 0.24);
-      --text: #f3f8ff;
-      --muted: #a6bddc;
-      --cyan: #24c6ff;
-      --blue: #1677ff;
+      --bg: #070b12;
+      --panel: rgba(13, 22, 36, 0.82);
+      --border: rgba(120, 190, 255, 0.24);
+      --text: #eef6ff;
+      --muted: #9fb3c8;
+      --accent: #18a9ff;
+      --glow: rgba(24, 169, 255, 0.35);
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      overflow-x: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    body.gate-locked,
-    body.modal-open {
-      overflow: hidden;
-      height: 100vh;
-    }
-
-    /* Entry Gate with 60fps.mp4 playing inside the START button */
-    .domain-gate {
+    /* Snow Canvas */
+    #snowCanvas {
       position: fixed;
       inset: 0;
-      z-index: 90;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Change 3 & 4: Square normal-size START button, no video intro */
+    #introScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: radial-gradient(circle at center, #0e1e36 0%, #05080f 75%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 16px;
       padding: 20px;
-      background:
-        radial-gradient(circle at center, rgba(22, 119, 255, 0.14) 0%, rgba(2, 5, 12, 0.96) 72%),
-        #02050c;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
 
-    .domain-gate.done {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .gate-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.24em;
+    .intro-brand {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #6bc4ff;
       text-transform: uppercase;
-      color: var(--cyan);
-      font-weight: 800;
-      text-align: center;
+      font-weight: 700;
     }
 
-    .start-video-btn {
-      position: relative;
-      width: min(320px, 86vw);
-      height: 112px;
-      border: 1.5px solid rgba(36, 198, 255, 0.65);
-      border-radius: 16px;
-      padding: 0;
-      overflow: hidden;
-      cursor: pointer;
-      background: #060d1b;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75), 0 0 28px rgba(36, 198, 255, 0.28);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-    }
-
-    .start-video-btn:hover {
-      transform: translateY(-2px) scale(1.01);
-      border-color: #bae6fd;
-    }
-
-    .start-btn-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      z-index: 0;
-    }
-
-    .start-btn-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(180deg, rgba(4, 8, 17, 0.22) 0%, rgba(4, 8, 17, 0.52) 100%);
-      pointer-events: none;
-    }
-
-    .start-btn-text {
-      position: relative;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      font-size: 1.25rem;
+    .start-square-btn {
+      width: 150px;
+      height: 150px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(56, 189, 248, 0.8);
+      background: linear-gradient(145deg, rgba(24, 169, 255, 0.25), rgba(7, 13, 24, 0.92));
+      color: #ffffff;
+      font-size: 18px;
       font-weight: 900;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: #fff;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95), 0 0 18px rgba(36, 198, 255, 0.7);
+      letter-spacing: 2.5px;
+      cursor: pointer;
+      box-shadow: 0 0 28px var(--glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .gate-hint {
-      font-size: 0.7rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+    .start-square-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 36px rgba(24, 169, 255, 0.55);
+    }
+
+    .intro-hint {
+      font-size: 11px;
+      letter-spacing: 2px;
       color: var(--muted);
+      text-transform: uppercase;
     }
 
-    /* Post-START Intro Transition Overlay (sharp intropic.jpg backdrop, no crop) */
-    .intro-transition {
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: #02050c;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-
-    .intro-transition::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: url("intropic.jpg") center / cover no-repeat;
-      filter: none;
-      transform: none;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .intro-transition::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(2, 5, 12, 0.28) 0%, rgba(2, 5, 12, 0.12) 50%, rgba(2, 5, 12, 0.36) 100%);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .intro-transition.active {
-      display: flex;
-      opacity: 1;
-    }
-
-    .intro-transition.fading {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .intro-transition video {
+    /* Main Wrapper */
+    #mainApp {
       position: relative;
       z-index: 2;
-      width: 100%;
-      height: 100%;
-      max-width: 100vw;
-      max-height: 100vh;
-      object-fit: contain;
-      display: block;
+      display: none;
+      min-height: 100vh;
     }
 
-    .skip-intro-btn {
-      position: fixed;
-      right: 16px;
-      bottom: 20px;
-      z-index: 96;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(4, 8, 17, 0.8);
-      color: var(--text);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    /* Full-page fixed background photo + video */
-    .bg-video-wrap {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      background: url("backsite.jpg") center / cover no-repeat var(--bg);
-    }
-
-    .bg-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      z-index: 0;
-      filter: brightness(0.65) saturate(1.1);
-    }
-
-    .bg-video {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 55%;
-      display: block;
-    }
-
-    .bg-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg, rgba(4, 8, 17, 0.88) 0%, rgba(4, 8, 17, 0.58) 55%, rgba(4, 8, 17, 0.42) 100%),
-        linear-gradient(180deg, rgba(4, 8, 17, 0.45) 0%, rgba(4, 8, 17, 0.78) 65%, rgba(4, 8, 17, 0.92) 100%);
-    }
-
-    .snow-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 25;
-      overflow: hidden;
-    }
-
-    .snow-layer.off { display: none; }
-
-    .snowflake {
-      position: absolute;
-      top: -12px;
-      border-radius: 999px;
-      background: radial-gradient(circle, #ffffff 0%, rgba(186, 230, 253, 0.85) 65%, transparent 100%);
-      box-shadow: 0 0 8px rgba(36, 198, 255, 0.55);
-      animation: snowFall linear infinite;
-    }
-
-    @keyframes snowFall {
-      0% { transform: translate3d(0, -16px, 0); }
-      50% { transform: translate3d(var(--drift, 18px), 50vh, 0); }
-      100% { transform: translate3d(calc(var(--drift, 18px) * -0.4), 108vh, 0); }
-    }
-
-    /* Topbar + Glassy Hamburger Menu */
-    .topbar {
+    /* Change 5: Swapped header (icons left, ARA brand right) */
+    header {
       position: sticky;
       top: 0;
-      z-index: 45;
+      z-index: 50;
       display: flex;
+      flex-direction: row-reverse;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      background: rgba(4, 8, 17, 0.76);
-      backdrop-filter: blur(14px);
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(7, 11, 18, 0.88);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       font-weight: 800;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
+      font-size: 13px;
+      letter-spacing: 1px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand img {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--border);
-      background: #040811;
     }
 
-    .topbar-controls {
+    .header-actions {
       display: flex;
-      align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -324,1991 +139,405 @@
       height: 40px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: rgba(12, 22, 42, 0.78);
+      background: var(--panel);
       color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
-    .icon-btn:hover,
-    .icon-btn[aria-expanded="true"] {
-      border-color: var(--cyan);
-      background: rgba(36, 198, 255, 0.18);
-      box-shadow: 0 0 18px rgba(36, 198, 255, 0.22);
+    .icon-btn.active {
+      background: rgba(24, 169, 255, 0.24);
+      border-color: var(--accent);
+      color: #ffffff;
     }
 
-    .menu-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 42;
+    /* Slide-down menu */
+    #navMenu {
       display: none;
-      background: rgba(2, 5, 12, 0.58);
-      backdrop-filter: blur(6px);
-    }
-
-    .menu-backdrop.open { display: block; }
-
-    .nav-drawer {
       position: fixed;
       top: 66px;
-      right: 14px;
-      width: min(300px, calc(100vw - 28px));
-      z-index: 46;
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-      padding: 12px;
-      border-radius: 16px;
-      background: rgba(7, 15, 30, 0.94);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(36, 198, 255, 0.36);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      left: 16px;
+      width: 220px;
+      background: rgba(10, 17, 28, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      z-index: 60;
+      backdrop-filter: blur(12px);
     }
 
-    .nav-drawer.open { display: flex; }
+    #navMenu.open { display: flex; flex-direction: column; gap: 6px; }
 
-    .nav-drawer a,
-    .drawer-action {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    #navMenu a, #navMenu button {
       width: 100%;
-      padding: 11px 13px;
+      text-align: left;
+      padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid transparent;
+      border: none;
       background: transparent;
       color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
       text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
       cursor: pointer;
-      text-align: left;
     }
 
-    .nav-drawer a:hover,
-    .drawer-action:hover {
-      border-color: rgba(36, 198, 255, 0.45);
-      background: rgba(36, 198, 255, 0.14);
-      color: #fff;
+    #navMenu a:hover, #navMenu button:hover {
+      background: rgba(24, 169, 255, 0.16);
     }
 
-    .drawer-divider {
-      height: 1px;
-      background: rgba(120, 205, 255, 0.18);
-      margin: 6px 0;
-    }
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
 
-    .music-pill {
-      color: var(--text);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 7px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: rgba(36, 198, 255, 0.14);
-      backdrop-filter: blur(8px);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
+    /* Hero */
     .hero {
-      position: relative;
-      min-height: 82vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 20px 16px 28px;
-    }
-
-    .hero-top {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 8px;
-      max-width: 780px;
-      width: 100%;
+      max-width: 760px;
       margin: 0 auto;
+      padding: 46px 20px 32px;
     }
 
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 780px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .kicker {
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 10px;
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      color: #6bc4ff;
+      margin-bottom: 12px;
       font-weight: 700;
     }
 
     h1 {
-      margin: 0;
-      font-size: clamp(2.1rem, 8.5vw, 3.8rem);
-      line-height: 0.98;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+      font-size: clamp(32px, 8.5vw, 54px);
+      line-height: 1.06;
+      font-weight: 900;
     }
 
-    h1 span { display: block; color: var(--cyan); }
+    h1 span { color: var(--accent); display: block; }
 
-    .creator-sub {
-      margin: 10px 0 12px;
-      font-size: 0.82rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #d6e7ff;
-      font-weight: 700;
-    }
-
-    .lead {
-      margin: 0 0 20px;
-      color: #c5d7ef;
-      font-size: 0.94rem;
-      line-height: 1.55;
+    .subtitle {
+      margin-top: 14px;
+      color: var(--muted);
+      line-height: 1.6;
       max-width: 560px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+      font-size: 15px;
     }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    /* Change 1: Duplicate START / SNOW ON / MUSIC pill row removed */
+    .hero-actions {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .btn, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 12.5px;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
 
     .btn {
+      background: var(--accent);
+      color: #03111c;
+    }
+
+    .btn-outline {
+      border-color: var(--border);
+      background: var(--panel);
+      color: var(--text);
+    }
+
+    .section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .section h2 {
+      font-size: 22px;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    /* Change 2: Separate Contact Admin View */
+    .contact-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .back-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      margin-bottom: 20px;
       padding: 10px 14px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--panel);
-      color: var(--text);
-      backdrop-filter: blur(10px);
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }
-
-    .btn:hover { transform: translateY(-1px); border-color: var(--cyan); }
-
-    .btn.primary {
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      color: #03101d;
-      border: none;
-    }
-
-    .scroll-hint {
-      margin-top: 26px;
-      text-align: center;
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 2;
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 26px 16px;
-    }
-
-    .sec-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .sec-head h2 {
-      margin: 0;
-      font-size: 1.35rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
-    }
-
-    .sec-head p {
-      margin: 0;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .telemetry-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .telemetry-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-
-    .metric {
-      background: var(--panel-solid);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .metric strong {
-      display: block;
-      font-size: 1.45rem;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .metric span {
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .status-bar {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    @media (max-width: 600px) {
-      .status-bar { grid-template-columns: 1fr; }
-    }
-
-    .status-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--panel-solid);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.78rem;
-    }
-
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-
-    .status-dot.green { background: #22c55e; box-shadow: 0 0 10px #22c55e; }
-    .status-dot.red { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
-
-    .status-pill strong { color: #fff; }
-    .status-pill span { color: var(--muted); }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .filter-btn {
-      background: var(--panel-solid);
-      backdrop-filter: blur(10px);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 0.72rem;
+      color: #6bc4ff;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: 13px;
       cursor: pointer;
     }
 
-    .filter-btn.active {
-      color: #03101d;
-      background: var(--cyan);
-      border-color: var(--cyan);
-    }
-
-    .search-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1 1 220px;
-      max-width: 320px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 8px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel-solid);
-      backdrop-filter: blur(10px);
-      color: var(--text);
-      font-size: 0.78rem;
-      outline: none;
-    }
-
-    .search-input::placeholder { color: var(--muted); }
-    .search-input:focus { border-color: var(--cyan); }
-
-    .result-count {
-      font-size: 0.7rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .accounts-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .accounts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    .acc-card {
-      background: var(--panel-solid);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      transition: border-color 0.16s ease, transform 0.16s ease;
-    }
-
-    .acc-card:hover {
-      border-color: rgba(36, 198, 255, 0.55);
-      transform: translateY(-1px);
-    }
-
-    .acc-top {
+    .contact-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-
-    .acc-rank {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 700;
-      margin-right: 6px;
-    }
-
-    .acc-handle {
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: #fff;
-      word-break: break-word;
-    }
-
-    .badge {
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .badge.active-acc {
-      color: #bbf7d0;
-      background: rgba(34, 197, 94, 0.2);
-      border: 1px solid rgba(34, 197, 94, 0.48);
-    }
-
-    .badge.banned-acc {
-      color: #fecaca;
-      background: rgba(239, 68, 68, 0.22);
-      border: 1px solid rgba(239, 68, 68, 0.52);
-    }
-
-    .acc-meta {
-      font-size: 0.78rem;
-      color: var(--cyan);
-      font-weight: 600;
-    }
-
-    .acc-note {
-      margin: 0;
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .acc-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 6px;
-      border-top: 1px solid rgba(120, 205, 255, 0.14);
-    }
-
-    .acc-links {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .acc-log-tag {
-      font-size: 0.66rem;
-      color: #cbd5e1;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .bot-panel {
-      background: var(--panel-solid);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      gap: 12px;
       padding: 16px;
-      margin-top: 14px;
-    }
-
-    .bot-panel-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
       margin-bottom: 12px;
-    }
-
-    .bot-panel-head h3 {
-      margin: 0;
-      font-size: 1rem;
-      color: #fff;
-      letter-spacing: 0.04em;
-    }
-
-    .cmd-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    @media (max-width: 600px) {
-      .cmd-grid { grid-template-columns: 1fr; }
-    }
-
-    .cmd-item {
-      background: rgba(6, 13, 27, 0.72);
-      border: 1px solid rgba(36, 198, 255, 0.22);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .cmd-item code {
-      color: var(--cyan);
-      font-weight: 800;
-      font-size: 0.78rem;
-    }
-
-    .cmd-item span {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .contact-hub-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 640px) {
-      .contact-hub-grid { grid-template-columns: 1fr; }
-    }
-
-    .hub-option {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      text-decoration: none;
-      color: inherit;
-      background: rgba(6, 13, 27, 0.72);
-      backdrop-filter: blur(10px);
+      border-radius: 14px;
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-      cursor: pointer;
-      text-align: left;
     }
 
-    .hub-bg-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 48%;
-      opacity: 0.92;
-      filter: contrast(1.06) saturate(1.12);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .hub-option::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(4, 8, 17, 0.84) 0%, rgba(4, 8, 17, 0.52) 60%, rgba(4, 8, 17, 0.22) 100%),
-        linear-gradient(180deg, rgba(4, 8, 17, 0.12) 0%, rgba(4, 8, 17, 0.82) 100%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .hub-option > *:not(.hub-bg-video) {
-      position: relative;
-      z-index: 2;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
-    }
-
-    .hub-option:hover {
-      transform: translateY(-2px);
-      border-color: var(--cyan);
-    }
-
-    .hub-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .hub-chip {
-      font-size: 0.64rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #03101d;
-      background: var(--cyan);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .hub-chip.alt {
-      color: #bae6fd;
-      background: rgba(22, 119, 255, 0.28);
-      border: 1px solid rgba(36, 198, 255, 0.38);
-    }
-
-    .hub-option h3 {
-      margin: 0;
-      font-size: 1rem;
-      color: #fff;
-      letter-spacing: 0.03em;
-    }
-
-    .hub-option p {
-      margin: 0;
-      font-size: 0.8rem;
+    .contact-label {
+      font-size: 11px;
+      letter-spacing: 1.2px;
       color: var(--muted);
-      line-height: 1.45;
+      font-weight: 700;
     }
 
-    .hub-action {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--cyan);
-    }
-
-    .quick-contact-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 640px) {
-      .quick-contact-grid { grid-template-columns: 1fr; }
-    }
-
-    .contact-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--panel-solid);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px 15px;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-
-    .contact-pill:hover {
-      transform: translateY(-2px);
-      border-color: var(--cyan);
-    }
-
-    .contact-pill-link {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      text-decoration: none;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .contact-pill-label {
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #fff;
-    }
-
-    .contact-pill-sub {
-      font-size: 0.74rem;
-      color: var(--muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .contact-val {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-top: 4px;
+      word-break: break-all;
     }
 
     .copy-btn {
-      padding: 6px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: rgba(36, 198, 255, 0.14);
-      color: var(--cyan);
-      font-size: 0.68rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      background: rgba(24, 169, 255, 0.16);
+      color: var(--text);
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
       cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .copy-btn.copied {
-      background: rgba(34, 197, 94, 0.22);
-      border-color: rgba(34, 197, 94, 0.55);
-      color: #bbf7d0;
-    }
-
-    .archive-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .archive-card {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      min-height: 185px;
-      max-height: 280px;
-      background: rgba(6, 13, 27, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-
-    .archive-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--cyan);
-    }
-
-    .archive-thumb {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-    }
-
-    .archive-thumb video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 42%;
-      display: block;
-    }
-
-    .archive-thumb::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(4, 8, 17, 0.86) 0%, rgba(4, 8, 17, 0.56) 58%, rgba(4, 8, 17, 0.25) 100%),
-        linear-gradient(180deg, rgba(4, 8, 17, 0.08) 0%, rgba(4, 8, 17, 0.84) 100%);
-      pointer-events: none;
-    }
-
-    .archive-tag-pill {
-      position: relative;
-      z-index: 2;
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 0.64rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      font-weight: 800;
-      margin-bottom: 4px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
-    }
-
-    .archive-body {
-      position: relative;
-      z-index: 2;
-      max-width: 540px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      gap: 4px;
-    }
-
-    .archive-body h3 {
-      margin: 0;
-      font-size: 1.06rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #fff;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
-    }
-
-    .archive-body p {
-      margin: 0;
-      font-size: 0.82rem;
-      line-height: 1.4;
-      color: #e0f2fe;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
-    }
-
-    .archive-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 6px;
-    }
-
-    .archive-link {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      text-decoration: none;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
-    }
-
-    /* Creator Identity Card */
-    .creator-card {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: rgba(8, 16, 32, 0.78);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(36, 198, 255, 0.34);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
-    }
-
-    .creator-avatar {
-      width: 74px;
-      height: 74px;
-      border-radius: 14px;
-      object-fit: cover;
-      border: 1px solid rgba(120, 205, 255, 0.35);
       flex-shrink: 0;
-      background: #040811;
     }
 
-    .creator-info h3 {
-      margin: 0;
-      font-size: 1.05rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #fff;
-    }
-
-    .creator-role {
-      margin-top: 3px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cyan);
-    }
-
-    /* Bottom Private Lock Section */
-    .creator-lock-wrap {
-      padding-bottom: 56px;
-    }
-
-    .creator-lock-btn {
-      width: 100%;
-      justify-content: center;
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      letter-spacing: 0.1em;
-      text-transform: none;
-    }
-
-    .pin-box {
-      background: var(--panel-solid);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 10px;
-    }
-
-    .pin-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .pin-input {
-      flex: 1 1 160px;
-      max-width: 240px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: rgba(4, 8, 17, 0.85);
-      color: var(--text);
-      font-size: 0.9rem;
-      letter-spacing: 0.22em;
-      outline: none;
-    }
-
-    .pin-input:focus { border-color: var(--cyan); }
-
-    .pin-err {
-      margin: 8px 0 0;
-      font-size: 0.76rem;
-      color: #fca5a5;
-      min-height: 1.1em;
-    }
-
-    .pin-box[hidden] { display: none; }
-
-    .bg-modal,
-    .video-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 75;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: rgba(2, 5, 12, 0.86);
-      backdrop-filter: blur(12px);
-    }
-
-    .bg-modal.open,
-    .video-modal.open { display: flex; }
-
-    .bg-modal-card,
-    .video-modal-card {
-      width: 100%;
-      max-width: 580px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: rgba(8, 16, 32, 0.96);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
-    }
-
-    .video-modal-player {
-      width: 100%;
-      max-height: 56vh;
-      border-radius: 12px;
-      background: #02050c;
-      border: 1px solid var(--border);
-      object-fit: contain;
-      display: block;
-      margin-bottom: 12px;
-    }
-
-    .video-modal-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .bg-modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .bg-modal-head h3 {
-      margin: 0;
-      font-size: 1.05rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .close-modal-btn {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .bg-intro {
-      margin: 0 0 14px;
-      font-size: 0.84rem;
+    .scroll-hint {
+      text-align: center;
+      margin-top: 34px;
+      font-size: 11px;
+      letter-spacing: 2px;
       color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .bg-links {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .bg-link-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      text-decoration: none;
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 700;
-      border: 1px solid rgba(36, 198, 255, 0.35);
-      background: rgba(22, 119, 255, 0.16);
-    }
-
-    .bg-link-btn:hover { border-color: var(--cyan); }
-
-    .admins-title {
-      margin: 0 0 10px;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      font-weight: 800;
-    }
-
-    .admin-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    .admin-item {
-      padding: 11px 13px;
-      border-radius: 10px;
-      background: rgba(12, 24, 46, 0.85);
-      border: 1px solid var(--border);
-    }
-
-    .admin-item strong {
-      display: block;
-      font-size: 0.88rem;
-      color: #fff;
-      margin-bottom: 2px;
-    }
-
-    .admin-item span {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--cyan);
-      margin-bottom: 3px;
-    }
-
-    .admin-item p {
-      margin: 0;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 22px;
-      transform: translate(-50%, 16px);
-      z-index: 95;
-      padding: 9px 15px;
-      border-radius: 999px;
-      background: rgba(8, 18, 36, 0.94);
-      border: 1px solid var(--cyan);
-      color: #e0f2fe;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
     }
   </style>
 </head>
-<body class="gate-locked">
-  <!-- Entry Gate with 60fps.mp4 playing inside the START button -->
-  <div class="domain-gate" id="domainGate" role="dialog" aria-modal="true" aria-label="Enter ARA LK Hub">
-    <div class="gate-label">ARA LK • CREATIVE HUB</div>
-    <button class="start-video-btn" id="startDomainBtn" type="button" aria-label="Start and enter site">
-      <video id="gateBtnVideo" class="start-btn-video" autoplay muted loop playsinline preload="auto">
-        <source src="60fps.mp4" type="video/mp4" />
-      </video>
-      <span class="start-btn-overlay"></span>
-      <span class="start-btn-text">START</span>
-    </button>
-    <div class="gate-hint">Tap to play intro &amp; open site</div>
+<body>
+
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- Intro Screen: Square START button, NO animation video -->
+  <div id="introScreen">
+    <div class="intro-brand">ARA LK • CREATIVE HUB</div>
+    <button id="startBtn" class="start-square-btn" type="button">START</button>
+    <div class="intro-hint">Tap to open site</div>
   </div>
 
-  <!-- Transition Video Played After START -->
-  <div class="intro-transition" id="introTransition" aria-hidden="true">
-    <video id="introVideo" playsinline preload="auto">
-      <source src="weblord.mp4" type="video/mp4" />
-    </video>
-    <button class="skip-intro-btn" id="skipIntroBtn" type="button">Skip ▸</button>
+  <!-- Main App -->
+  <div id="mainApp">
+    <!-- Header (Swapped: icons LEFT, brand RIGHT) -->
+    <header>
+      <div class="brand">
+        <img src="ara.creative.jpg" alt="ARA Logo" onerror="this.style.display='none'" />
+        <span>ARA LK • CREATIVE HUB</span>
+      </div>
+      <div class="header-actions">
+        <button id="snowToggle" class="icon-btn active" type="button" title="Toggle Snow">❄</button>
+        <button id="musicToggle" class="icon-btn" type="button" title="Toggle Music">♫</button>
+        <button id="menuToggle" class="icon-btn" type="button" title="Menu">☰</button>
+      </div>
+    </header>
+
+    <!-- Dropdown Menu -->
+    <nav id="navMenu">
+      <button type="button" onclick="openView('homeView')">Home</button>
+      <a href="#archive" onclick="openView('homeView')">Project Archive</a>
+      <button type="button" onclick="openView('contactView')">Contact Admin</button>
+    </nav>
+
+    <!-- HOME VIEW (Contact Me section removed) -->
+    <main id="homeView" class="view active">
+      <section class="hero">
+        <div class="eyebrow">— OFFICIAL CREATOR SITE</div>
+        <h1>ARA LK <span>EDITS &amp; CLIPS</span></h1>
+        <p class="subtitle">
+          The official creative space for ARA LK — bringing viral edits, TikTok page history, community telemetry, bots, direct official apps, and Backgrounds spaces together.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn" href="https://www.tiktok.com/@ara.lk" target="_blank" rel="noopener">ENTER TIKTOK ↗</a>
+          <a class="btn-outline" href="#backgrounds">BACKGROUNDS</a>
+          <a class="btn-outline" href="#admin-apps">ADMIN APPS</a>
+          <button class="btn-outline" type="button" onclick="openView('contactView')">CONTACT ADMIN</button>
+        </div>
+
+        <div class="scroll-hint">SCROLL TO EXPLORE<br />↓</div>
+      </section>
+
+      <section id="archive" class="section">
+        <h2>THE PROJECT ARCHIVE</h2>
+        <p class="subtitle">Tap any card for live preview.</p>
+      </section>
+    </main>
+
+    <!-- CONTACT ADMIN VIEW (Separate screen inside index.html) -->
+    <section id="contactView" class="view">
+      <div class="contact-wrap">
+        <button class="back-btn" type="button" onclick="openView('homeView')">← Back to Hub</button>
+        <h1>CONTACT <span>ADMIN</span></h1>
+        <p class="subtitle" style="margin-bottom: 22px;">ONE-TAP COPY • DIRECT LINKS</p>
+
+        <div class="contact-card">
+          <div>
+            <div class="contact-label">CONTACT IN TIKTOK</div>
+            <div class="contact-val">@ara.lk</div>
+          </div>
+          <button class="copy-btn" type="button" onclick="copyText('@ara.lk', this)">COPY</button>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <div class="contact-label">CONTACT IN WHATSAPP</div>
+            <div class="contact-val">+94 77 453 9865</div>
+          </div>
+          <button class="copy-btn" type="button" onclick="copyText('+94 77 453 9865', this)">COPY</button>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <div class="contact-label">CONTACT IN MAIL</div>
+            <div class="contact-val">nezuustatus@gmail.com</div>
+          </div>
+          <button class="copy-btn" type="button" onclick="copyText('nezuustatus@gmail.com', this)">COPY</button>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <div class="contact-label">CONTACT IN TELEGRAM</div>
+            <div class="contact-val">t.me/NoraaZz0</div>
+          </div>
+          <button class="copy-btn" type="button" onclick="copyText('t.me/NoraaZz0', this)">COPY</button>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <!-- Full-page fixed background photo + video -->
-  <div class="bg-video-wrap" aria-hidden="true">
-    <img src="backsite.jpg" alt="" class="bg-photo" />
-    <video id="heroVideo" class="bg-video" autoplay muted loop playsinline poster="backsite.jpg">
-      <source src="hero.mp4" type="video/mp4" />
-    </video>
-  </div>
-  <div class="bg-overlay" aria-hidden="true"></div>
-  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
-
-  <header class="topbar">
-    <div class="brand">
-      <img src="ara.creative.jpg" alt="ARA LK Logo" />
-      <span>ARA LK • CREATIVE HUB</span>
-    </div>
-
-    <div class="topbar-controls">
-      <button class="icon-btn" id="topSnowBtn" type="button" aria-label="Toggle snow" title="Snow">❄</button>
-      <button class="icon-btn" id="topMusicBtn" type="button" aria-label="Toggle music" title="Music">♫</button>
-      <button class="icon-btn" id="menuToggleBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">☰</button>
-    </div>
-  </header>
-
-  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
-  <nav class="nav-drawer" id="navDrawer" aria-label="Site navigation">
-    <a href="#hero">Edits <span>↗</span></a>
-    <a href="#telemetry">Telemetry <span>↗</span></a>
-    <a href="#accounts">Pages <span>↗</span></a>
-    <a href="#apps">Admin Apps <span>↗</span></a>
-    <a href="#contact-hub">Hub Options <span>↗</span></a>
-    <a href="#quick-contact">Contact <span>↗</span></a>
-    <a href="#archive">Project Archive <span>↗</span></a>
-    <a href="#creator-card">Creator <span>↗</span></a>
-    <div class="drawer-divider"></div>
-    <button class="drawer-action" id="openBgDrawerBtn" type="button">Backgrounds Hub <span>🎐</span></button>
-    <button class="drawer-action" id="drawerReplayBtn" type="button">Replay Start Gate <span>↻</span></button>
-  </nav>
-
-  <section id="hero" class="hero">
-    <div class="hero-top">
-      <button class="music-pill" id="replayDomainBtn" type="button">↻ Start</button>
-      <button class="music-pill" id="snowBtn" type="button">❄ Snow On</button>
-      <button class="music-pill" id="musicBtn" type="button">♫ Music</button>
-    </div>
-
-    <div class="hero-inner">
-      <div class="kicker">— Official Creator Site</div>
-      <h1>ARA LK <span>EDITS &amp; CLIPS</span></h1>
-      <div class="creator-sub">ARA STATUS • CREATIVE</div>
-      <p class="lead">
-        The official creative space for ARA LK — bringing viral edits, TikTok page history,
-        community telemetry, bots, direct official apps, and Backgrounds spaces together.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer">Enter TikTok ↗</a>
-        <button class="btn" id="openBgHeroBtn" type="button">Backgrounds 🎐</button>
-        <a class="btn" href="#apps">Admin Apps</a>
-        <a class="btn" href="#archive">Project Archive</a>
-      </div>
-      <div class="scroll-hint">Scroll to explore<br />↓</div>
-    </div>
-  </section>
-
-  <section id="telemetry" class="wrap">
-    <div class="sec-head">
-      <h2>Creator Telemetry</h2>
-      <p>Archive Snapshot</p>
-    </div>
-    <div class="telemetry-grid">
-      <div class="metric"><strong>11</strong><span>Tracked Pages</span></div>
-      <div class="metric"><strong>7 / 4</strong><span>Active / Banned</span></div>
-      <div class="metric"><strong>34.1K+</strong><span>Total Followers</span></div>
-      <div class="metric"><strong>2.5M+</strong><span>Combined Likes</span></div>
-    </div>
-    <div class="status-bar">
-      <div class="status-pill">
-        <span class="status-dot green"></span>
-        <div><strong>Active Main Hub:</strong> <span>@ara.lk &amp; ARAZZ (184.3K likes)</span></div>
-      </div>
-      <div class="status-pill">
-        <span class="status-dot red"></span>
-        <div><strong>Archive Log:</strong> <span>4 Banned pages tracked (appeal/history)</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="accounts" class="wrap">
-    <div class="sec-head">
-      <h2>TikTok Pages Archive</h2>
-      <p>Sorted High → Low Likes</p>
-    </div>
-
-    <div class="toolbar">
-      <div class="filters">
-        <button class="filter-btn active" data-filter="all" type="button">All (11)</button>
-        <button class="filter-btn" data-filter="active" type="button">Active (7)</button>
-        <button class="filter-btn" data-filter="banned" type="button">Banned (4)</button>
-      </div>
-      <div class="search-wrap">
-        <input class="search-input" id="pageSearch" type="search" placeholder="Search page or admin..." aria-label="Search TikTok pages" />
-        <span class="result-count" id="resultCount">Showing 11 of 11</span>
-      </div>
-    </div>
-
-    <div class="accounts-grid" id="accountsGrid">
-      <article class="acc-card" data-status="banned" data-likes="236800" data-followers="8715">
-        <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#1</span>ARA</span><span class="badge banned-acc">Banned</span></div>
-          <div class="acc-meta">8,715 Followers • 236.8K Likes</div>
-          <p class="acc-note">Legacy high-reach page — no longer available on TikTok.</p>
-        </div>
-        <div class="acc-footer"><span class="acc-log-tag">Legacy Archive</span><button class="copy-btn" type="button" data-copy="ARA (Banned - 236.8K Likes)">Copy</button></div>
-      </article>
-
-      <article class="acc-card" data-status="active" data-likes="184300" data-followers="6603">
-        <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#2</span>ARAZZ</span><span class="badge active-acc">Active</span></div>
-          <div class="acc-meta">6,603 Followers • 184.3K Likes</div>
-          <p class="acc-note">ARA STATUS • Gampaha • "WHERE FEELINGS BECOME WORDS"</p>
-        </div>
-        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="ARAZZ">Copy</button></div>
-      </article>
-
-      <article class="acc-card" data-status="active" data-likes="134600" data-followers="3087">
-        <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#3</span>The Ara</span><span class="badge active-acc">Active</span></div>
-          <div class="acc-meta">3,087 Followers • 134.6K Likes</div>
-          <p class="acc-note">Road to 200K • Romantic &amp; quote edit archive.</p>
-        </div>
-        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="The Ara">Copy</button></div>
-      </article>
-
-      <article class="acc-card" data-status="active" data-likes="100200" data-followers="6648">
-        <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#4</span>ARAZz 🖤</span><span class="badge active-acc">Active</span></div>
-          <div class="acc-meta">6,648 Followers • 100.2K Likes</div>
-          <p class="acc-note">Secondary edit vault • "ERASE ALL YOUR FACKING MEMORIES".</p>
-        </div>
-        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="ARAZz">Copy</button></div>
-      </article>
-
-      <article class="acc-card" data-status="active" data-likes="77500" data-followers="1542">
-        <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#5</span>ARA</span><span class="badge active-acc">Active</span></div>
-          <div class="acc-meta">1,542 Followers • 77.5K Likes</div>
-          <p class="acc-note">Primary current hub • ARA STATUS • Gampaha.</p>
-        </div>
-        <div class="acc-footer"><span class="acc-log-tag">Main Hub</span><button class="copy-btn" type="button" data-copy="@ara.lk">Copy</button></div>
-      </article>
-
-      <article class="acc-card" data-status="active" data-likes="55100" data-followers="1568">
-        <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#6</span>SEVII - Q</span><span class="badge active-acc">Active</span></div>
-          <div class="acc-meta">1,568 Followers • 55.1K Likes</div>
-          <p class="acc-note">High-engagement clip showcase (473.9K top clip view).</p>
-        </div>
-        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="SEVII - Q">Copy</button></div>
-      </article>
-
-      <article class="acc-card" data-status="active" data-likes="54300" data-followers="1575">
-        <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#7</span>SEVII - Q</span><span class="badge active-acc">Active</span></div>
-          <div class="acc-meta">1,575 Followers • 54.3K Likes</div>
-          <p class="acc-note">Backup status &amp; roster page.</p>
-        </div>
-        <div class="acc-footer"><span class="acc-log-tag">Backup</span><button class="copy-btn" type="button" data-copy="SEVII - Q Backup">Copy</button></div>
-      </article>
-
-      <article class="acc-card" data-status="banned" data-likes="50400" data-followers="2602">
-        <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#8</span>Methuz LK</span><span class="badge banned-acc">Banned</span></div>
-          <div class="acc-meta">2,602 Followers • 50.4K Likes</div>
-          <p class="acc-note">Page banned — archived in history log.</p>
-        </div>
-        <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="methuz.lk">Copy</button></div>
-      </article>
-
-      <article class="acc-card" data-status="banned" data-likes="49000" data-followers="1035">
-        <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#9</span>Nora Status</span><span class="badge banned-acc">Banned</span></div>
-          <div class="acc-meta">1,035 Followers • 49K Likes</div>
-          <p class="acc-note">Page banned during past moderation waves.</p>
-        </div>
-        <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="Nora Status">Copy</button></div>
-      </article>
-
-      <article class="acc-card" data-status="banned" data-likes="14500" data-followers="458">
-        <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#10</span>Thinu Page</span><span class="badge banned-acc">Banned</span></div>
-          <div class="acc-meta">458 Followers • 14.5K Likes</div>
-          <p class="acc-note">Page banned — no longer available.</p>
-        </div>
-        <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="@_thinu_page_">Copy</button></div>
-      </article>
-
-      <article class="acc-card" data-status="active" data-likes="12800" data-followers="284">
-        <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#11</span>ARA Quotes</span><span class="badge active-acc">Active</span></div>
-          <div class="acc-meta">284 Followers • 12.8K Likes</div>
-          <p class="acc-note">Admin: Janiru • "WRITING MY OWN UNFINISHED STORY"</p>
-        </div>
-        <div class="acc-footer"><span class="acc-log-tag">Admin: Janiru</span><button class="copy-btn" type="button" data-copy="ARA Quotes">Copy</button></div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Direct Official Admin Apps Vault -->
-  <section id="apps" class="wrap">
-    <div class="sec-head">
-      <h2>Admin Apps Vault</h2>
-      <p>Direct Official Links • No Mods</p>
-    </div>
-
-    <div class="toolbar">
-      <div class="filters" id="appFilters">
-        <button class="filter-btn active" data-app-cat="all" type="button">All</button>
-        <button class="filter-btn" data-app-cat="edit" type="button">Editing</button>
-        <button class="filter-btn" data-app-cat="util" type="button">Utilities</button>
-      </div>
-      <button class="btn" id="requestAppBtn" type="button">+ Request App</button>
-    </div>
-
-    <div class="accounts-grid" id="appsGrid">
-      <article class="acc-card" data-cat="edit">
-        <div>
-          <div class="acc-top"><span class="acc-handle">VN Video Editor</span><span class="badge active-acc">Editing</span></div>
-          <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
-          <p class="acc-note">Multi-track timeline, keyframes, and up to 4K 60fps export.</p>
-        </div>
-        <div class="acc-footer">
-          <div class="acc-links">
-            <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.frontrow.vlog" target="_blank" rel="noopener noreferrer">Android ↗</a>
-            <a class="archive-link" href="https://apps.apple.com/us/app/vn-photo-video-editor/id1343581380" target="_blank" rel="noopener noreferrer">iOS ↗</a>
-          </div>
-          <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.frontrow.vlog">Copy Android</button>
-        </div>
-      </article>
-
-      <article class="acc-card" data-cat="edit">
-        <div>
-          <div class="acc-top"><span class="acc-handle">InShot</span><span class="badge active-acc">Editing</span></div>
-          <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
-          <p class="acc-note">Canvas ratios, text overlays, and quick audio sync for reels.</p>
-        </div>
-        <div class="acc-footer">
-          <div class="acc-links">
-            <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.camerasideas.instashot" target="_blank" rel="noopener noreferrer">Android ↗</a>
-            <a class="archive-link" href="https://apps.apple.com/us/app/inshot-video-editor/id997362197" target="_blank" rel="noopener noreferrer">iOS ↗</a>
-          </div>
-          <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.camerasideas.instashot">Copy Android</button>
-        </div>
-      </article>
-
-      <article class="acc-card" data-cat="util">
-        <div>
-          <div class="acc-top"><span class="acc-handle">Telegram Messenger</span><span class="badge active-acc">Utilities</span></div>
-          <div class="acc-meta">Android (Official) • iOS (Search Store)</div>
-          <p class="acc-note">Bot testing, media transfers, and admin coordination.</p>
-        </div>
-        <div class="acc-footer">
-          <div class="acc-links">
-            <a class="archive-link" href="https://telegram.org/android" target="_blank" rel="noopener noreferrer">Android ↗</a>
-            <a class="archive-link" href="https://telegram.org/dl" target="_blank" rel="noopener noreferrer">All Platforms ↗</a>
-          </div>
-          <button class="copy-btn" type="button" data-copy="https://telegram.org/android">Copy Link</button>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="contact-hub" class="wrap">
-    <div class="sec-head">
-      <h2>Hub Options</h2>
-      <p>Direct DM • Bots • Backgrounds</p>
-    </div>
-
-    <div class="contact-hub-grid">
-      <a class="hub-option" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener noreferrer">
-        <video class="hub-bg-video" autoplay muted loop playsinline preload="metadata"><source src="backvd.mp4" type="video/mp4" /></video>
-        <div class="hub-top"><span class="hub-chip">Direct DM</span><span class="hub-chip alt">WhatsApp</span></div>
-        <h3>WhatsApp Direct</h3>
-        <p>Direct message for edits, collabs, and private inquiries via WhatsApp.</p>
-        <span class="hub-action">Message Now ↗</span>
-      </a>
-
-      <a class="hub-option" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener noreferrer">
-        <video class="hub-bg-video" autoplay muted loop playsinline preload="metadata"><source src="backvd.mp4" type="video/mp4" /></video>
-        <div class="hub-top"><span class="hub-chip">Fast Tools</span><span class="hub-chip alt">Telegram Bot</span></div>
-        <h3>Aяa TεsT Bo† 🖤</h3>
-        <p>Media &amp; MP3 downloader with fast modes and smart replies.</p>
-        <span class="hub-action">Launch Bot ↗</span>
-      </a>
-
-      <button class="hub-option" id="openBgGroupBtn" type="button">
-        <video class="hub-bg-video" autoplay muted loop playsinline preload="metadata"><source src="backvd.mp4" type="video/mp4" /></video>
-        <div class="hub-top"><span class="hub-chip">Srilanka No 1 Admin support wp group 🎐</span><span class="hub-chip alt">Group &amp; Admins</span></div>
-        <h3>Backgrounds Group</h3>
-        <p>Tap to view intro, Group &amp; Channel links, and the Admins list.</p>
-        <span class="hub-action">Open Hub &amp; Admins ↗</span>
-      </button>
-
-      <a class="hub-option" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener noreferrer">
-        <video class="hub-bg-video" autoplay muted loop playsinline preload="metadata"><source src="backvd.mp4" type="video/mp4" /></video>
-        <div class="hub-top"><span class="hub-chip">Srilanka No 1 Admin support wp channel 🎐</span><span class="hub-chip alt">Channel</span></div>
-        <h3>Backgrounds Channel</h3>
-        <p>Curated wallpapers, edit backgrounds, and audio drops straight to your feed.</p>
-        <span class="hub-action">Follow Channel ↗</span>
-      </a>
-    </div>
-
-    <div class="bot-panel">
-      <div class="bot-panel-head">
-        <h3>Bot Quick-Panel • Aяa TεsT Bo† 🖤</h3>
-        <a class="btn primary" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener noreferrer">Open Bot ↗</a>
-      </div>
-      <div class="cmd-grid">
-        <div class="cmd-item">
-          <div><code>/start</code><span>Open main inline menu &amp; start banner</span></div>
-          <button class="copy-btn" type="button" data-copy="/start">Copy</button>
-        </div>
-        <div class="cmd-item">
-          <div><code>TikTok / Reels Link</code><span>Download watermark-free MP4 or MP3</span></div>
-          <button class="copy-btn" type="button" data-copy="https://t.me/Arazz_bot_01_bot">Copy</button>
-        </div>
-        <div class="cmd-item">
-          <div><code>Pinterest / Threads</code><span>Fast media grab directly in chat</span></div>
-          <button class="copy-btn" type="button" data-copy="https://t.me/Arazz_bot_01_bot">Copy</button>
-        </div>
-        <div class="cmd-item">
-          <div><code>Song Title / AI Chat</code><span>Search audio by name &amp; smart replies</span></div>
-          <button class="copy-btn" type="button" data-copy="https://t.me/Arazz_bot_01_bot">Copy</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="quick-contact" class="wrap">
-    <div class="sec-head">
-      <h2>Contact Me</h2>
-      <p>One-Tap Copy • Direct Links</p>
-    </div>
-
-    <div class="quick-contact-grid">
-      <div class="contact-pill">
-        <a class="contact-pill-link" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer">
-          <span class="contact-pill-label">Contact in TikTok</span><span class="contact-pill-sub">@ara.lk</span>
-        </a>
-        <button class="copy-btn" type="button" data-copy="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq">Copy</button>
-      </div>
-      <div class="contact-pill">
-        <a class="contact-pill-link" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener noreferrer">
-          <span class="contact-pill-label">Contact in WhatsApp</span><span class="contact-pill-sub">+94 77 453 9865</span>
-        </a>
-        <button class="copy-btn" type="button" data-copy="+94774539865">Copy</button>
-      </div>
-      <div class="contact-pill">
-        <a class="contact-pill-link" href="mailto:nezuustatus@gmail.com">
-          <span class="contact-pill-label">Contact in Mail</span><span class="contact-pill-sub">nezuustatus@gmail.com</span>
-        </a>
-        <button class="copy-btn" type="button" data-copy="nezuustatus@gmail.com">Copy</button>
-      </div>
-      <div class="contact-pill">
-        <a class="contact-pill-link" href="https://t.me/NoraaZz0" target="_blank" rel="noopener noreferrer">
-          <span class="contact-pill-label">Contact in Telegram</span><span class="contact-pill-sub">t.me/NoraaZz0</span>
-        </a>
-        <button class="copy-btn" type="button" data-copy="https://t.me/NoraaZz0">Copy</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="archive" class="wrap">
-    <div class="sec-head">
-      <h2>The Project Archive</h2>
-      <p>Tap Any Card For Live Preview</p>
-    </div>
-
-    <div class="archive-grid">
-      <article class="archive-card" data-preview-src="gojo.v1.mp4" data-preview-title="01 / Core Edits" data-preview-url="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq">
-        <div class="archive-thumb"><video class="archive-video" autoplay muted loop playsinline preload="metadata"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
-        <div class="archive-body">
-          <span class="archive-tag-pill">01 / Motion VFX</span>
-          <h3>Core Edits</h3>
-          <p>Pushing frames with 120 FPS anime edits and custom audio sync.</p>
-          <div class="archive-actions">
-            <span class="archive-link">▶ Preview</span>
-            <a class="archive-link" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Watch Drops ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="archive-card" data-preview-src="gojo.v1.mp4" data-preview-title="02 / Quote Vault" data-preview-url="https://www.facebook.com/share/14xpvWH64PC/">
-        <div class="archive-thumb"><video class="archive-video" autoplay muted loop playsinline preload="metadata"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
-        <div class="archive-body">
-          <span class="archive-tag-pill">02 / Quote Vault</span>
-          <h3>Sinhala // English</h3>
-          <p>Viral status lines, breakup quotes, and aesthetic reel overlays.</p>
-          <div class="archive-actions">
-            <span class="archive-link">▶ Preview</span>
-            <a class="archive-link" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Open Page ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="archive-card" data-preview-src="gojo.v1.mp4" data-preview-title="03 / Telegram Bot" data-preview-url="https://t.me/Arazz_bot_01_bot">
-        <div class="archive-thumb"><video class="archive-video" autoplay muted loop playsinline preload="metadata"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
-        <div class="archive-body">
-          <span class="archive-tag-pill">03 / Telegram Bot</span>
-          <h3>Bot Hub</h3>
-          <p>Direct media downloader, smart replies, and Backgrounds community tools.</p>
-          <div class="archive-actions">
-            <span class="archive-link">▶ Preview</span>
-            <a class="archive-link" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Open Bot ↗</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Creator Identity Card (location link removed) -->
-  <section id="creator-card" class="wrap">
-    <div class="sec-head">
-      <h2>Creator Identity</h2>
-      <p>Lead • Creative Hub</p>
-    </div>
-
-    <article class="creator-card">
-      <img class="creator-avatar" src="ara.creative.jpg" alt="ARA LK Creator" />
-      <div class="creator-info">
-        <h3>ARA LK</h3>
-        <div class="creator-role">CREATOR • DEVELOPER</div>
-      </div>
-    </article>
-  </section>
-
-  <!-- Bottom Private Lock Section (redirects to vault.html on valid PIN) -->
-  <section id="private-vault" class="wrap creator-lock-wrap">
-    <button class="btn creator-lock-btn" id="lockedByCreatorBtn" type="button" aria-expanded="false" aria-controls="pinGateCard">
-      Locked by creator 💭
-    </button>
-
-    <div class="pin-box" id="pinGateCard" hidden>
-      <p class="acc-note">Enter creator PIN to open private page.</p>
-      <form class="pin-row" id="pinForm">
-        <input
-          class="pin-input"
-          id="pinInput"
-          type="password"
-          inputmode="numeric"
-          maxlength="12"
-          placeholder="••••••••"
-          autocomplete="off"
-          aria-label="Enter PIN"
-        />
-        <button class="btn primary" type="submit">Enter</button>
-      </form>
-      <p class="pin-err" id="pinError" role="alert"></p>
-    </div>
-  </section>
-
-  <!-- Live Video Preview Modal -->
-  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
-    <div class="video-modal-card">
-      <div class="bg-modal-head">
-        <h3 id="videoModalTitle">Edit Preview</h3>
-        <button class="close-modal-btn" id="closeVideoModalBtn" type="button">✕ Close</button>
-      </div>
-      <video id="previewModalPlayer" class="video-modal-player" controls playsinline loop></video>
-      <div class="video-modal-controls">
-        <div style="display:flex; gap:8px;">
-          <button class="btn" id="previewMuteBtn" type="button">♫ Unmute</button>
-          <button class="btn" id="previewCopyBtn" type="button">Copy Link</button>
-        </div>
-        <a class="btn primary" id="previewOpenLink" href="#" target="_blank" rel="noopener noreferrer">Open Source ↗</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Backgrounds Group Intro + Links + Admins Modal -->
-  <div class="bg-modal" id="bgModal" role="dialog" aria-modal="true" aria-labelledby="bgModalTitle">
-    <div class="bg-modal-card">
-      <div class="bg-modal-head">
-        <h3 id="bgModalTitle">Backgrounds Hub 🎐</h3>
-        <button class="close-modal-btn" id="closeBgModalBtn" type="button">✕ Close</button>
-      </div>
-      <p class="bg-intro">
-        Sri Lanka admin support &amp; creative backgrounds space — page backups, edit packs,
-        roster coordination, and direct support from the admin team.
-      </p>
-      <div class="bg-links">
-        <a class="bg-link-btn" href="https://chat.whatsapp.com/LYxG8jN7E5N2nd5aWKRDiJ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
-          <span>Srilanka No 1 Admin support wp group 🎐</span><span>Join ↗</span>
-        </a>
-        <a class="bg-link-btn" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener noreferrer">
-          <span>Srilanka No 1 Admin support wp channel 🎐</span><span>Follow ↗</span>
-        </a>
-      </div>
-      <div class="admins-title">Group Admins</div>
-      <div class="admin-list" id="adminList"></div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite">Copied ✓</div>
+  <!-- Optional Background Audio (replace src with your mp3 file if needed) -->
+  <audio id="bgMusic" loop>
+    <source src="" type="audio/mpeg" />
+  </audio>
 
   <script>
-    const domainGate = document.getElementById("domainGate");
-    const gateBtnVideo = document.getElementById("gateBtnVideo");
-    const startDomainBtn = document.getElementById("startDomainBtn");
-    const replayDomainBtn = document.getElementById("replayDomainBtn");
+    const introScreen = document.getElementById("introScreen");
+    const mainApp = document.getElementById("mainApp");
+    const startBtn = document.getElementById("startBtn");
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+    const snowToggle = document.getElementById("snowToggle");
+    const musicToggle = document.getElementById("musicToggle");
+    const bgMusic = document.getElementById("bgMusic");
 
-    const introTransition = document.getElementById("introTransition");
-    const introVideo = document.getElementById("introVideo");
-    const skipIntroBtn = document.getElementById("skipIntroBtn");
-
-    const heroVideo = document.getElementById("heroVideo");
-    const btn = document.getElementById("musicBtn");
-    const topMusicBtn = document.getElementById("topMusicBtn");
-    const snowLayer = document.getElementById("snowLayer");
-    const snowBtn = document.getElementById("snowBtn");
-    const topSnowBtn = document.getElementById("topSnowBtn");
-
-    const menuToggleBtn = document.getElementById("menuToggleBtn");
-    const menuBackdrop = document.getElementById("menuBackdrop");
-    const navDrawer = document.getElementById("navDrawer");
-    const openBgDrawerBtn = document.getElementById("openBgDrawerBtn");
-    const drawerReplayBtn = document.getElementById("drawerReplayBtn");
-
-    function syncButton() {
-      const isMuted = heroVideo.muted || heroVideo.volume === 0;
-      btn.textContent = isMuted ? "♫ Music" : "❚❚ Mute";
-      topMusicBtn.textContent = isMuted ? "♫" : "❚❚";
-    }
-
-    function syncSnowButtons() {
-      const isOff = snowLayer.classList.contains("off");
-      snowBtn.textContent = isOff ? "❄ Snow Off" : "❄ Snow On";
-      topSnowBtn.style.opacity = isOff ? "0.55" : "1";
-    }
-
-    const savedSnow = localStorage.getItem("ara_snow_off");
-    if (savedSnow === "1") snowLayer.classList.add("off");
-    syncSnowButtons();
-
-    function openDrawer() {
-      navDrawer.classList.add("open");
-      menuBackdrop.classList.add("open");
-      menuToggleBtn.setAttribute("aria-expanded", "true");
-      menuToggleBtn.textContent = "✕";
-    }
-
-    function closeDrawer() {
-      navDrawer.classList.remove("open");
-      menuBackdrop.classList.remove("open");
-      menuToggleBtn.setAttribute("aria-expanded", "false");
-      menuToggleBtn.textContent = "☰";
-    }
-
-    menuToggleBtn.addEventListener("click", () => {
-      if (navDrawer.classList.contains("open")) closeDrawer();
-      else openDrawer();
+    // Change 4: START opens site directly with no animation video
+    startBtn.addEventListener("click", () => {
+      introScreen.style.display = "none";
+      mainApp.style.display = "block";
     });
 
-    menuBackdrop.addEventListener("click", closeDrawer);
-    navDrawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeDrawer));
-
-    function openStartGate() {
-      closeDrawer();
-      domainGate.classList.remove("done");
-      document.body.classList.add("gate-locked");
-      gateBtnVideo.play().catch(() => {});
+    // View switcher (Home <-> Contact Admin)
+    function openView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById(id);
+      if (target) target.classList.add("active");
+      navMenu.classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function enterSite() {
-      introTransition.classList.add("fading");
-      introVideo.pause();
-      document.body.classList.remove("gate-locked");
-      heroVideo.play().catch(() => {});
-      syncButton();
-      setTimeout(() => {
-        introTransition.classList.remove("active", "fading");
-      }, 360);
-    }
-
-    startDomainBtn.addEventListener("click", () => {
-      domainGate.classList.add("done");
-      introTransition.classList.remove("fading");
-      introTransition.classList.add("active");
-      introVideo.currentTime = 0;
-      introVideo.play().catch(() => enterSite());
+    // Menu toggle
+    menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("open");
     });
 
-    introVideo.addEventListener("ended", enterSite);
-    introVideo.addEventListener("error", enterSite);
-    skipIntroBtn.addEventListener("click", enterSite);
+    // Copy helper
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "COPIED";
+        setTimeout(() => (btn.textContent = prev), 1200);
+      });
+    }
 
-    replayDomainBtn.addEventListener("click", openStartGate);
-    drawerReplayBtn.addEventListener("click", openStartGate);
-
-    async function toggleMusic() {
-      heroVideo.muted = !heroVideo.muted;
-      localStorage.setItem("ara_music_on", heroVideo.muted ? "0" : "1");
-      if (!heroVideo.muted) {
-        try { await heroVideo.play(); } catch (e) {}
+    // Music toggle
+    let musicOn = false;
+    musicToggle.addEventListener("click", () => {
+      musicOn = !musicOn;
+      musicToggle.classList.toggle("active", musicOn);
+      if (bgMusic.querySelector("source").getAttribute("src")) {
+        musicOn ? bgMusic.play().catch(() => {}) : bgMusic.pause();
       }
-      syncButton();
-    }
-
-    btn.addEventListener("click", toggleMusic);
-    topMusicBtn.addEventListener("click", toggleMusic);
-    syncButton();
-
-    const flakeCount = window.innerWidth < 600 ? 28 : 48;
-    for (let i = 0; i < flakeCount; i++) {
-      const flake = document.createElement("span");
-      flake.className = "snowflake";
-      const size = (Math.random() * 4.5 + 2).toFixed(1);
-      flake.style.width = `${size}px`;
-      flake.style.height = `${size}px`;
-      flake.style.left = `${(Math.random() * 100).toFixed(2)}%`;
-      flake.style.opacity = (Math.random() * 0.55 + 0.25).toFixed(2);
-      flake.style.setProperty("--drift", `${(Math.random() * 44 - 22).toFixed(0)}px`);
-      const duration = (Math.random() * 7 + 7).toFixed(2);
-      flake.style.animationDuration = `${duration}s`;
-      flake.style.animationDelay = `-${(Math.random() * duration).toFixed(2)}s`;
-      snowLayer.appendChild(flake);
-    }
-
-    function toggleSnow() {
-      const isOff = snowLayer.classList.toggle("off");
-      localStorage.setItem("ara_snow_off", isOff ? "1" : "0");
-      syncSnowButtons();
-    }
-
-    snowBtn.addEventListener("click", toggleSnow);
-    topSnowBtn.addEventListener("click", toggleSnow);
-
-    document.querySelectorAll(".archive-video, .hub-bg-video").forEach((v) => {
-      v.muted = true;
-      v.volume = 0;
-      v.play().catch(() => {});
     });
 
-    const accountsGrid = document.getElementById("accountsGrid");
-    const accCards = Array.from(accountsGrid.querySelectorAll(".acc-card"));
-    const filterBtns = document.querySelectorAll(".filter-btn[data-filter]");
-    const pageSearch = document.getElementById("pageSearch");
-    const resultCount = document.getElementById("resultCount");
-    let activeFilter = "all";
+    // Snow effect
+    const canvas = document.getElementById("snowCanvas");
+    const ctx = canvas.getContext("2d");
+    let snowOn = true;
+    let flakes = [];
 
-    accCards
-      .sort((a, b) => Number(b.dataset.likes) - Number(a.dataset.likes))
-      .forEach((card, idx) => {
-        const rankEl = card.querySelector(".acc-rank");
-        if (rankEl) rankEl.textContent = `#${idx + 1}`;
-        accountsGrid.appendChild(card);
-      });
-
-    function applyArchiveFilters() {
-      const query = pageSearch.value.trim().toLowerCase();
-      let visible = 0;
-      accCards.forEach((card) => {
-        const statusMatch = activeFilter === "all" || card.dataset.status === activeFilter;
-        const textMatch = !query || card.textContent.toLowerCase().includes(query);
-        const show = statusMatch && textMatch;
-        card.style.display = show ? "" : "none";
-        if (show) visible++;
-      });
-      resultCount.textContent = `Showing ${visible} of ${accCards.length}`;
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      flakes = Array.from({ length: 45 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.2 + 0.8,
+        d: Math.random() * 0.9 + 0.4
+      }));
     }
 
-    filterBtns.forEach((fBtn) => {
-      fBtn.addEventListener("click", () => {
-        filterBtns.forEach((b) => b.classList.remove("active"));
-        fBtn.classList.add("active");
-        activeFilter = fBtn.dataset.filter;
-        applyArchiveFilters();
-      });
-    });
-
-    pageSearch.addEventListener("input", applyArchiveFilters);
-
-    const appFilterBtns = document.querySelectorAll("#appFilters .filter-btn");
-    const appCards = Array.from(document.querySelectorAll("#appsGrid .acc-card"));
-    const requestAppBtn = document.getElementById("requestAppBtn");
-
-    appFilterBtns.forEach((b) => {
-      b.addEventListener("click", () => {
-        appFilterBtns.forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        const cat = b.dataset.appCat;
-        appCards.forEach((card) => {
-          card.style.display = cat === "all" || card.dataset.cat === cat ? "" : "none";
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (snowOn) {
+        ctx.fillStyle = "rgba(210, 235, 255, 0.72)";
+        ctx.beginPath();
+        flakes.forEach(f => {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.d;
+          f.x += Math.sin(f.y * 0.01) * 0.3;
+          if (f.y > canvas.height) {
+            f.y = -5;
+            f.x = Math.random() * canvas.width;
+          }
         });
-      });
-    });
-
-    requestAppBtn.addEventListener("click", () => {
-      const subject = encodeURIComponent("ARA LK Admin App Request");
-      const body = encodeURIComponent("App name:\nPlatform (Android/iOS):\nNotes:");
-      window.open(`mailto:nezuustatus@gmail.com?subject=${subject}&body=${body}`, "_blank", "noopener,noreferrer");
-    });
-
-    const toast = document.getElementById("toast");
-    let toastTimer = null;
-
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 1700);
-    }
-
-    async function copyText(value) {
-      try {
-        await navigator.clipboard.writeText(value);
-      } catch (e) {
-        const ta = document.createElement("textarea");
-        ta.value = value;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
+        ctx.fill();
       }
-      showToast("Copied ✓");
+      requestAnimationFrame(drawSnow);
     }
 
-    document.querySelectorAll(".copy-btn").forEach((cBtn) => {
-      cBtn.addEventListener("click", async () => {
-        const value = cBtn.dataset.copy || "";
-        if (!value) return;
-        await copyText(value);
-        const prev = cBtn.textContent;
-        cBtn.textContent = "Copied ✓";
-        cBtn.classList.add("copied");
-        setTimeout(() => {
-          cBtn.textContent = prev;
-          cBtn.classList.remove("copied");
-        }, 1400);
-      });
+    snowToggle.addEventListener("click", () => {
+      snowOn = !snowOn;
+      snowToggle.classList.toggle("active", snowOn);
     });
 
-    const videoModal = document.getElementById("videoModal");
-    const videoModalTitle = document.getElementById("videoModalTitle");
-    const previewModalPlayer = document.getElementById("previewModalPlayer");
-    const previewMuteBtn = document.getElementById("previewMuteBtn");
-    const previewCopyBtn = document.getElementById("previewCopyBtn");
-    const previewOpenLink = document.getElementById("previewOpenLink");
-    const closeVideoModalBtn = document.getElementById("closeVideoModalBtn");
-    let currentPreviewUrl = "";
-
-    function openVideoPreview(card) {
-      const src = card.dataset.previewSrc || "gojo.v1.mp4";
-      const title = card.dataset.previewTitle || "Edit Preview";
-      currentPreviewUrl = card.dataset.previewUrl || window.location.href;
-      videoModalTitle.textContent = title;
-      previewOpenLink.href = currentPreviewUrl;
-      previewModalPlayer.src = src;
-      previewModalPlayer.muted = true;
-      previewMuteBtn.textContent = "♫ Unmute";
-      videoModal.classList.add("open");
-      document.body.classList.add("modal-open");
-      previewModalPlayer.play().catch(() => {});
-    }
-
-    function closeVideoPreview() {
-      previewModalPlayer.pause();
-      previewModalPlayer.removeAttribute("src");
-      videoModal.classList.remove("open");
-      document.body.classList.remove("modal-open");
-    }
-
-    document.querySelectorAll(".archive-card").forEach((card) => {
-      card.addEventListener("click", () => openVideoPreview(card));
-    });
-
-    previewMuteBtn.addEventListener("click", () => {
-      previewModalPlayer.muted = !previewModalPlayer.muted;
-      previewMuteBtn.textContent = previewModalPlayer.muted ? "♫ Unmute" : "❚❚ Mute";
-    });
-
-    previewCopyBtn.addEventListener("click", () => copyText(currentPreviewUrl));
-    closeVideoModalBtn.addEventListener("click", closeVideoPreview);
-    videoModal.addEventListener("click", (e) => {
-      if (e.target === videoModal) closeVideoPreview();
-    });
-
-    const bgModal = document.getElementById("bgModal");
-    const openBgGroupBtn = document.getElementById("openBgGroupBtn");
-    const openBgHeroBtn = document.getElementById("openBgHeroBtn");
-    const closeBgModalBtn = document.getElementById("closeBgModalBtn");
-    const adminList = document.getElementById("adminList");
-
-    const adminsData = [
-      { name: "ARA LK", role: "Founder & Lead Admin", note: "Main hub, edits, and Backgrounds support." }
-    ];
-
-    adminList.replaceChildren(
-      ...adminsData.map((a) => {
-        const item = document.createElement("div");
-        item.className = "admin-item";
-        const strong = document.createElement("strong");
-        strong.textContent = a.name;
-        const span = document.createElement("span");
-        span.textContent = a.role;
-        const p = document.createElement("p");
-        p.textContent = a.note;
-        item.append(strong, span, p);
-        return item;
-      })
-    );
-
-    function openBgModal() {
-      closeDrawer();
-      bgModal.classList.add("open");
-      document.body.classList.add("modal-open");
-    }
-    function closeBgModal() {
-      bgModal.classList.remove("open");
-      document.body.classList.remove("modal-open");
-    }
-
-    openBgGroupBtn.addEventListener("click", openBgModal);
-    openBgHeroBtn.addEventListener("click", openBgModal);
-    openBgDrawerBtn.addEventListener("click", openBgModal);
-    closeBgModalBtn.addEventListener("click", closeBgModal);
-    bgModal.addEventListener("click", (e) => {
-      if (e.target === bgModal) closeBgModal();
-    });
-
-    /* Bottom Private Lock -> Redirect to vault.html (UI gate only) */
-    const PRIVATE_PIN = "20160530";
-    const VAULT_PAGE = "vault.html";
-    const VAULT_AUTH_KEY = "ara_vault_auth";
-
-    const lockedByCreatorBtn = document.getElementById("lockedByCreatorBtn");
-    const pinForm = document.getElementById("pinForm");
-    const pinInput = document.getElementById("pinInput");
-    const pinError = document.getElementById("pinError");
-    const pinGateCard = document.getElementById("pinGateCard");
-
-    lockedByCreatorBtn.addEventListener("click", () => {
-      const nextOpen = pinGateCard.hidden;
-      pinGateCard.hidden = !nextOpen;
-      lockedByCreatorBtn.setAttribute("aria-expanded", String(nextOpen));
-      if (nextOpen) pinInput.focus();
-    });
-
-    pinForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (pinInput.value.trim() === PRIVATE_PIN) {
-        pinError.textContent = "";
-        pinInput.value = "";
-        sessionStorage.setItem(VAULT_AUTH_KEY, "1");
-        showToast("Opening Vault ✓");
-        window.location.href = VAULT_PAGE;
-      } else {
-        pinError.textContent = "Wrong PIN.";
-        pinInput.select();
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeDrawer();
-        closeBgModal();
-        closeVideoPreview();
-      }
-    });
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    drawSnow();
   </script>
 </body>
 </html>
