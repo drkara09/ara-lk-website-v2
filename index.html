@@ -8,6 +8,7 @@
   <!-- Preload Key Visuals -->
   <link rel="preload" as="image" href="intropic.jpg" />
   <link rel="preload" as="image" href="backsite.jpg" />
+  <link rel="preload" as="image" href="Background.jpg" />
 
   <!-- Open Graph / Social Preview Meta Tags -->
   <meta property="og:type" content="website" />
@@ -805,6 +806,33 @@
       text-transform: uppercase;
     }
 
+    /* Compact Admin Apps Launcher Card */
+    .apps-launcher-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--panel-solid);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+    }
+
+    .apps-launcher-card h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .apps-launcher-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     .bot-panel {
       background: var(--panel-solid);
       backdrop-filter: blur(12px);
@@ -1124,6 +1152,8 @@
 
     .bg-modal-card,
     .video-modal-card {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       max-width: 580px;
       max-height: 88vh;
@@ -1133,6 +1163,26 @@
       border-radius: 16px;
       padding: 18px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Backgrounds Hub Wallpaper (Background.jpg) */
+    .bg-modal-card.has-wallpaper {
+      background:
+        linear-gradient(180deg, rgba(4, 8, 17, 0.78) 0%, rgba(4, 8, 17, 0.88) 100%),
+        url("Background.jpg") center / cover no-repeat #071124;
+      color: #f3f8ff;
+      border-color: rgba(36, 198, 255, 0.42);
+    }
+
+    .bg-modal-card.has-wallpaper .bg-intro { color: #e0f2fe; }
+    .bg-modal-card.has-wallpaper .bg-link-btn {
+      background: rgba(8, 18, 36, 0.74);
+      backdrop-filter: blur(8px);
+      color: #f3f8ff;
+    }
+    .bg-modal-card.has-wallpaper .admin-item {
+      background: rgba(8, 18, 36, 0.74);
+      backdrop-filter: blur(8px);
     }
 
     .video-modal-player {
@@ -1271,7 +1321,7 @@
     <a href="#hero">Edits <span>↗</span></a>
     <a href="#telemetry">Telemetry <span>↗</span></a>
     <a href="#accounts">Pages <span>↗</span></a>
-    <a href="#apps">Admin Apps <span>↗</span></a>
+    <button class="drawer-action" id="openAppsDrawerBtn" type="button">Admin Apps <span>📲</span></button>
     <a href="#contact-hub">Hub Options <span>↗</span></a>
     <button class="drawer-action" id="openContactDrawerBtn" type="button">Contact Admin <span>✉</span></button>
     <a href="#archive">Project Archive <span>↗</span></a>
@@ -1302,7 +1352,7 @@
       <div class="actions">
         <a class="btn primary" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer">Enter TikTok ↗</a>
         <button class="btn" id="openBgHeroBtn" type="button">Backgrounds 🎐</button>
-        <a class="btn" href="#apps">Admin Apps</a>
+        <button class="btn" id="openAppsHeroBtn" type="button">Admin Apps 📲</button>
         <a class="btn" href="#archive">Project Archive</a>
         <button class="btn" id="openContactHeroBtn" type="button">Contact Admin</button>
       </div>
@@ -1453,141 +1503,19 @@
     </div>
   </section>
 
-  <!-- Direct Official Admin Apps Vault -->
+  <!-- Compact Admin Apps Vault Launcher (opens modal) -->
   <section id="apps" class="wrap">
     <div class="sec-head">
       <h2>Admin Apps Vault</h2>
       <p>Direct Official Links • No Mods</p>
     </div>
 
-    <div class="toolbar">
-      <div class="filters" id="appFilters">
-        <button class="filter-btn active" data-app-cat="all" type="button">All</button>
-        <button class="filter-btn" data-app-cat="edit" type="button">Editing</button>
-        <button class="filter-btn" data-app-cat="util" type="button">Utilities</button>
+    <div class="apps-launcher-card">
+      <div>
+        <h3>8 Official Creator &amp; Utility Apps</h3>
+        <p>VN, InShot, CapCut, Adobe Lightroom, PixelLab, Telegram, Pinterest &amp; Threads.</p>
       </div>
-      <button class="btn" id="requestAppBtn" type="button">+ Request App (Not Supported)</button>
-    </div>
-
-    <div class="accounts-grid" id="appsGrid">
-      <article class="acc-card" data-cat="edit">
-        <div>
-          <div class="acc-top"><span class="acc-handle">VN Video Editor</span><span class="badge active-acc">Editing</span></div>
-          <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
-          <p class="acc-note">Multi-track timeline, keyframes, and up to 4K 60fps export.</p>
-        </div>
-        <div class="acc-footer">
-          <div class="acc-links">
-            <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.frontrow.vlog" target="_blank" rel="noopener noreferrer">Android ↗</a>
-            <a class="archive-link" href="https://apps.apple.com/us/app/vn-photo-video-editor/id1343581380" target="_blank" rel="noopener noreferrer">iOS ↗</a>
-          </div>
-          <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.frontrow.vlog">Copy Android</button>
-        </div>
-      </article>
-
-      <article class="acc-card" data-cat="edit">
-        <div>
-          <div class="acc-top"><span class="acc-handle">InShot</span><span class="badge active-acc">Editing</span></div>
-          <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
-          <p class="acc-note">Canvas ratios, text overlays, and quick audio sync for reels.</p>
-        </div>
-        <div class="acc-footer">
-          <div class="acc-links">
-            <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.camerasideas.instashot" target="_blank" rel="noopener noreferrer">Android ↗</a>
-            <a class="archive-link" href="https://apps.apple.com/us/app/inshot-video-editor/id997362197" target="_blank" rel="noopener noreferrer">iOS ↗</a>
-          </div>
-          <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.camerasideas.instashot">Copy Android</button>
-        </div>
-      </article>
-
-      <article class="acc-card" data-cat="edit">
-        <div>
-          <div class="acc-top"><span class="acc-handle">CapCut</span><span class="badge active-acc">Editing</span></div>
-          <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
-          <p class="acc-note">Fast cuts, effects, captions, and short-form reel templates.</p>
-        </div>
-        <div class="acc-footer">
-          <div class="acc-links">
-            <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.lemonlv.lvoverseas" target="_blank" rel="noopener noreferrer">Android ↗</a>
-            <a class="archive-link" href="https://apps.apple.com/us/app/capcut-video-editor/id1500855883" target="_blank" rel="noopener noreferrer">iOS ↗</a>
-          </div>
-          <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.lemonlv.lvoverseas">Copy Android</button>
-        </div>
-      </article>
-
-      <article class="acc-card" data-cat="edit">
-        <div>
-          <div class="acc-top"><span class="acc-handle">Adobe Lightroom</span><span class="badge active-acc">Editing</span></div>
-          <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
-          <p class="acc-note">Color grading, presets, and RAW photo/thumbnail adjustments.</p>
-        </div>
-        <div class="acc-footer">
-          <div class="acc-links">
-            <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.adobe.lrmobile" target="_blank" rel="noopener noreferrer">Android ↗</a>
-            <a class="archive-link" href="https://apps.apple.com/us/app/adobe-lightroom-photo-editor/id878783582" target="_blank" rel="noopener noreferrer">iOS ↗</a>
-          </div>
-          <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.adobe.lrmobile">Copy Android</button>
-        </div>
-      </article>
-
-      <article class="acc-card" data-cat="edit">
-        <div>
-          <div class="acc-top"><span class="acc-handle">PixelLab</span><span class="badge active-acc">Editing</span></div>
-          <div class="acc-meta">Android (Google Play)</div>
-          <p class="acc-note">Custom typography, Sinhala/English quote cards, and 3D text overlays.</p>
-        </div>
-        <div class="acc-footer">
-          <div class="acc-links">
-            <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.imaginstudio.imagetools.pixellab" target="_blank" rel="noopener noreferrer">Android ↗</a>
-          </div>
-          <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.imaginstudio.imagetools.pixellab">Copy Android</button>
-        </div>
-      </article>
-
-      <article class="acc-card" data-cat="util">
-        <div>
-          <div class="acc-top"><span class="acc-handle">Telegram Messenger</span><span class="badge active-acc">Utilities</span></div>
-          <div class="acc-meta">Android (Official) • iOS (Search Store)</div>
-          <p class="acc-note">Bot testing, media transfers, and admin coordination.</p>
-        </div>
-        <div class="acc-footer">
-          <div class="acc-links">
-            <a class="archive-link" href="https://telegram.org/android" target="_blank" rel="noopener noreferrer">Android ↗</a>
-            <a class="archive-link" href="https://telegram.org/dl" target="_blank" rel="noopener noreferrer">All Platforms ↗</a>
-          </div>
-          <button class="copy-btn" type="button" data-copy="https://telegram.org/android">Copy Link</button>
-        </div>
-      </article>
-
-      <article class="acc-card" data-cat="util">
-        <div>
-          <div class="acc-top"><span class="acc-handle">Pinterest</span><span class="badge active-acc">Utilities</span></div>
-          <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
-          <p class="acc-note">Reference boards, anime backgrounds, and aesthetic mood hunting.</p>
-        </div>
-        <div class="acc-footer">
-          <div class="acc-links">
-            <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.pinterest" target="_blank" rel="noopener noreferrer">Android ↗</a>
-            <a class="archive-link" href="https://apps.apple.com/us/app/pinterest/id429047995" target="_blank" rel="noopener noreferrer">iOS ↗</a>
-          </div>
-          <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.pinterest">Copy Android</button>
-        </div>
-      </article>
-
-      <article class="acc-card" data-cat="util">
-        <div>
-          <div class="acc-top"><span class="acc-handle">Threads</span><span class="badge active-acc">Utilities</span></div>
-          <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
-          <p class="acc-note">Short text posts, community updates, and media link sharing.</p>
-        </div>
-        <div class="acc-footer">
-          <div class="acc-links">
-            <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.instagram.barcelona" target="_blank" rel="noopener noreferrer">Android ↗</a>
-            <a class="archive-link" href="https://apps.apple.com/us/app/threads/id6446901002" target="_blank" rel="noopener noreferrer">iOS ↗</a>
-          </div>
-          <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.instagram.barcelona">Copy Android</button>
-        </div>
-      </article>
+      <button class="btn primary" id="openAppsVaultBtn" type="button">Open Admin Apps ↗</button>
     </div>
   </section>
 
@@ -1746,6 +1674,146 @@
     </div>
   </section>
 
+  <!-- Admin Apps Vault Modal -->
+  <div class="bg-modal" id="appsModal" role="dialog" aria-modal="true" aria-labelledby="appsModalTitle">
+    <div class="bg-modal-card">
+      <div class="bg-modal-head">
+        <h3 id="appsModalTitle">Admin Apps Vault 📲</h3>
+        <button class="close-modal-btn" id="closeAppsModalBtn" type="button">✕ Close</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" id="appFilters">
+          <button class="filter-btn active" data-app-cat="all" type="button">All</button>
+          <button class="filter-btn" data-app-cat="edit" type="button">Editing</button>
+          <button class="filter-btn" data-app-cat="util" type="button">Utilities</button>
+        </div>
+        <button class="btn" id="requestAppBtn" type="button">+ Request App (Not Supported)</button>
+      </div>
+
+      <div class="accounts-grid" id="appsGrid">
+        <article class="acc-card" data-cat="edit">
+          <div>
+            <div class="acc-top"><span class="acc-handle">VN Video Editor</span><span class="badge active-acc">Editing</span></div>
+            <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
+            <p class="acc-note">Multi-track timeline, keyframes, and up to 4K 60fps export.</p>
+          </div>
+          <div class="acc-footer">
+            <div class="acc-links">
+              <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.frontrow.vlog" target="_blank" rel="noopener noreferrer">Android ↗</a>
+              <a class="archive-link" href="https://apps.apple.com/us/app/vn-photo-video-editor/id1343581380" target="_blank" rel="noopener noreferrer">iOS ↗</a>
+            </div>
+            <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.frontrow.vlog">Copy Android</button>
+          </div>
+        </article>
+
+        <article class="acc-card" data-cat="edit">
+          <div>
+            <div class="acc-top"><span class="acc-handle">InShot</span><span class="badge active-acc">Editing</span></div>
+            <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
+            <p class="acc-note">Canvas ratios, text overlays, and quick audio sync for reels.</p>
+          </div>
+          <div class="acc-footer">
+            <div class="acc-links">
+              <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.camerasideas.instashot" target="_blank" rel="noopener noreferrer">Android ↗</a>
+              <a class="archive-link" href="https://apps.apple.com/us/app/inshot-video-editor/id997362197" target="_blank" rel="noopener noreferrer">iOS ↗</a>
+            </div>
+            <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.camerasideas.instashot">Copy Android</button>
+          </div>
+        </article>
+
+        <article class="acc-card" data-cat="edit">
+          <div>
+            <div class="acc-top"><span class="acc-handle">CapCut</span><span class="badge active-acc">Editing</span></div>
+            <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
+            <p class="acc-note">Fast cuts, effects, captions, and short-form reel templates.</p>
+          </div>
+          <div class="acc-footer">
+            <div class="acc-links">
+              <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.lemonlv.lvoverseas" target="_blank" rel="noopener noreferrer">Android ↗</a>
+              <a class="archive-link" href="https://apps.apple.com/us/app/capcut-video-editor/id1500855883" target="_blank" rel="noopener noreferrer">iOS ↗</a>
+            </div>
+            <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.lemonlv.lvoverseas">Copy Android</button>
+          </div>
+        </article>
+
+        <article class="acc-card" data-cat="edit">
+          <div>
+            <div class="acc-top"><span class="acc-handle">Adobe Lightroom</span><span class="badge active-acc">Editing</span></div>
+            <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
+            <p class="acc-note">Color grading, presets, and RAW photo/thumbnail adjustments.</p>
+          </div>
+          <div class="acc-footer">
+            <div class="acc-links">
+              <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.adobe.lrmobile" target="_blank" rel="noopener noreferrer">Android ↗</a>
+              <a class="archive-link" href="https://apps.apple.com/us/app/adobe-lightroom-photo-editor/id878783582" target="_blank" rel="noopener noreferrer">iOS ↗</a>
+            </div>
+            <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.adobe.lrmobile">Copy Android</button>
+          </div>
+        </article>
+
+        <article class="acc-card" data-cat="edit">
+          <div>
+            <div class="acc-top"><span class="acc-handle">PixelLab</span><span class="badge active-acc">Editing</span></div>
+            <div class="acc-meta">Android (Google Play)</div>
+            <p class="acc-note">Custom typography, Sinhala/English quote cards, and 3D text overlays.</p>
+          </div>
+          <div class="acc-footer">
+            <div class="acc-links">
+              <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.imaginstudio.imagetools.pixellab" target="_blank" rel="noopener noreferrer">Android ↗</a>
+            </div>
+            <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.imaginstudio.imagetools.pixellab">Copy Android</button>
+          </div>
+        </article>
+
+        <article class="acc-card" data-cat="util">
+          <div>
+            <div class="acc-top"><span class="acc-handle">Telegram Messenger</span><span class="badge active-acc">Utilities</span></div>
+            <div class="acc-meta">Android (Official) • iOS (Search Store)</div>
+            <p class="acc-note">Bot testing, media transfers, and admin coordination.</p>
+          </div>
+          <div class="acc-footer">
+            <div class="acc-links">
+              <a class="archive-link" href="https://telegram.org/android" target="_blank" rel="noopener noreferrer">Android ↗</a>
+              <a class="archive-link" href="https://telegram.org/dl" target="_blank" rel="noopener noreferrer">All Platforms ↗</a>
+            </div>
+            <button class="copy-btn" type="button" data-copy="https://telegram.org/android">Copy Link</button>
+          </div>
+        </article>
+
+        <article class="acc-card" data-cat="util">
+          <div>
+            <div class="acc-top"><span class="acc-handle">Pinterest</span><span class="badge active-acc">Utilities</span></div>
+            <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
+            <p class="acc-note">Reference boards, anime backgrounds, and aesthetic mood hunting.</p>
+          </div>
+          <div class="acc-footer">
+            <div class="acc-links">
+              <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.pinterest" target="_blank" rel="noopener noreferrer">Android ↗</a>
+              <a class="archive-link" href="https://apps.apple.com/us/app/pinterest/id429047995" target="_blank" rel="noopener noreferrer">iOS ↗</a>
+            </div>
+            <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.pinterest">Copy Android</button>
+          </div>
+        </article>
+
+        <article class="acc-card" data-cat="util">
+          <div>
+            <div class="acc-top"><span class="acc-handle">Threads</span><span class="badge active-acc">Utilities</span></div>
+            <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
+            <p class="acc-note">Short text posts, community updates, and media link sharing.</p>
+          </div>
+          <div class="acc-footer">
+            <div class="acc-links">
+              <a class="archive-link" href="https://play.google.com/store/apps/details?id=com.instagram.barcelona" target="_blank" rel="noopener noreferrer">Android ↗</a>
+              <a class="archive-link" href="https://apps.apple.com/us/app/threads/id6446901002" target="_blank" rel="noopener noreferrer">iOS ↗</a>
+            </div>
+            <button class="copy-btn" type="button" data-copy="https://play.google.com/store/apps/details?id=com.instagram.barcelona">Copy Android</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
   <!-- Live Video Preview Modal -->
   <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
     <div class="video-modal-card">
@@ -1802,7 +1870,7 @@
 
   <!-- Backgrounds Group Intro + Links + Admins Modal -->
   <div class="bg-modal" id="bgModal" role="dialog" aria-modal="true" aria-labelledby="bgModalTitle">
-    <div class="bg-modal-card">
+    <div class="bg-modal-card has-wallpaper">
       <div class="bg-modal-head">
         <h3 id="bgModalTitle">Backgrounds Hub 🎐</h3>
         <button class="close-modal-btn" id="closeBgModalBtn" type="button">✕ Close</button>
@@ -1844,6 +1912,7 @@
     const menuBackdrop = document.getElementById("menuBackdrop");
     const navDrawer = document.getElementById("navDrawer");
     const openBgDrawerBtn = document.getElementById("openBgDrawerBtn");
+    const openAppsDrawerBtn = document.getElementById("openAppsDrawerBtn");
     const openContactDrawerBtn = document.getElementById("openContactDrawerBtn");
     const drawerReplayBtn = document.getElementById("drawerReplayBtn");
 
@@ -2103,6 +2172,30 @@
 
     pageSearch.addEventListener("input", applyArchiveFilters);
 
+    /* Admin Apps Modal Controls */
+    const appsModal = document.getElementById("appsModal");
+    const openAppsVaultBtn = document.getElementById("openAppsVaultBtn");
+    const openAppsHeroBtn = document.getElementById("openAppsHeroBtn");
+    const closeAppsModalBtn = document.getElementById("closeAppsModalBtn");
+
+    function openAppsModal() {
+      closeDrawer();
+      appsModal.classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+    function closeAppsModal() {
+      appsModal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    openAppsVaultBtn.addEventListener("click", openAppsModal);
+    openAppsHeroBtn.addEventListener("click", openAppsModal);
+    openAppsDrawerBtn.addEventListener("click", openAppsModal);
+    closeAppsModalBtn.addEventListener("click", closeAppsModal);
+    appsModal.addEventListener("click", (e) => {
+      if (e.target === appsModal) closeAppsModal();
+    });
+
     const appFilterBtns = document.querySelectorAll("#appFilters .filter-btn");
     const appCards = Array.from(document.querySelectorAll("#appsGrid .acc-card"));
     const requestAppBtn = document.getElementById("requestAppBtn");
@@ -2302,6 +2395,7 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeDrawer();
+        closeAppsModal();
         closeContactModal();
         closeBgModal();
         closeVideoPreview();
