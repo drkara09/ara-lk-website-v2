@@ -884,7 +884,7 @@
       gap: 10px;
       text-decoration: none;
       color: #f3f8ff;
-      background: url("backsite.jpg") center / cover no-repeat rgba(6, 13, 27, 0.72);
+      background: rgba(6, 13, 27, 0.72);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 15px;
@@ -985,7 +985,7 @@
       aspect-ratio: 16 / 9;
       min-height: 185px;
       max-height: 280px;
-      background: url("intropic.jpg") center / cover no-repeat rgba(6, 13, 27, 0.72);
+      background: rgba(6, 13, 27, 0.72);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
@@ -1249,7 +1249,6 @@
 
     <div class="topbar-controls">
       <button class="icon-btn" id="menuToggleBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">☰</button>
-      <button class="icon-btn" id="topBgVideoBtn" type="button" aria-label="Play or pause background video" aria-pressed="false" title="Background video">⏸</button>
       <button class="icon-btn" id="topMusicBtn" type="button" aria-label="Toggle music" title="Music">♫</button>
       <button class="icon-btn" id="topSnowBtn" type="button" aria-label="Toggle snow" title="Snow">❄</button>
     </div>
@@ -1271,6 +1270,7 @@
   </nav>
 
   <section id="hero" class="hero">
+    <!-- 3-Mode Theme Switcher in top empty space -->
     <div class="hero-theme-bar">
       <div class="theme-pill" id="themePill" data-pos="2" role="group" aria-label="Theme switcher">
         <span class="theme-thumb" aria-hidden="true"></span>
@@ -1748,7 +1748,6 @@
     const startDomainBtn = document.getElementById("startDomainBtn");
 
     const heroVideo = document.getElementById("heroVideo");
-    const topBgVideoBtn = document.getElementById("topBgVideoBtn");
     const topMusicBtn = document.getElementById("topMusicBtn");
     const snowLayer = document.getElementById("snowLayer");
     const topSnowBtn = document.getElementById("topSnowBtn");
@@ -1759,26 +1758,6 @@
     const openBgDrawerBtn = document.getElementById("openBgDrawerBtn");
     const openContactDrawerBtn = document.getElementById("openContactDrawerBtn");
     const drawerReplayBtn = document.getElementById("drawerReplayBtn");
-
-    function syncBgVideoButton() {
-      const paused = heroVideo.paused;
-      topBgVideoBtn.textContent = paused ? "▶" : "⏸";
-      topBgVideoBtn.setAttribute("aria-pressed", String(paused));
-      topBgVideoBtn.title = paused ? "Play background video" : "Pause background video";
-    }
-
-    function toggleBgVideo() {
-      if (heroVideo.paused) {
-        heroVideo.play().catch(() => {});
-      } else {
-        heroVideo.pause();
-      }
-      syncBgVideoButton();
-    }
-
-    topBgVideoBtn.addEventListener("click", toggleBgVideo);
-    heroVideo.addEventListener("play", syncBgVideoButton);
-    heroVideo.addEventListener("pause", syncBgVideoButton);
 
     function syncMusicButton() {
       const isMuted = heroVideo.muted || heroVideo.volume === 0;
@@ -1827,16 +1806,15 @@
       domainGate.classList.add("done");
       document.body.classList.remove("gate-locked");
       heroVideo.play().catch(() => {});
-      syncBgVideoButton();
       syncMusicButton();
     }
 
+    // Skip START gate on refresh if already entered once
     if (localStorage.getItem(GATE_KEY) === "1") {
       domainGate.classList.add("done");
       document.body.classList.remove("gate-locked");
       heroVideo.play().catch(() => {});
     }
-    syncBgVideoButton();
 
     startDomainBtn.addEventListener("click", enterSiteDirect);
     drawerReplayBtn.addEventListener("click", () => {
@@ -1882,7 +1860,6 @@
       if (!heroVideo.muted) {
         try { await heroVideo.play(); } catch (e) {}
       }
-      syncBgVideoButton();
       syncMusicButton();
     }
 
