@@ -8,7 +8,8 @@
   <!-- Preload Key Visuals -->
   <link rel="preload" as="image" href="intropic.jpg" />
   <link rel="preload" as="image" href="backsite.jpg" />
-  <link rel="preload" as="image" href="Background.jpg" />
+  <link rel="preload" as="image" href="background.jpg" />
+  <link rel="preload" as="image" href="adabackground.jpg" />
 
   <!-- Open Graph / Social Preview Meta Tags -->
   <meta property="og:type" content="website" />
@@ -1153,7 +1154,6 @@
     .bg-modal-card,
     .video-modal-card {
       position: relative;
-      overflow: hidden;
       width: 100%;
       max-width: 580px;
       max-height: 88vh;
@@ -1165,11 +1165,11 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
-    /* Backgrounds Hub Wallpaper (Background.jpg) */
+    /* Backgrounds Hub Wallpaper (background.jpg) */
     .bg-modal-card.has-wallpaper {
       background:
         linear-gradient(180deg, rgba(4, 8, 17, 0.78) 0%, rgba(4, 8, 17, 0.88) 100%),
-        url("Background.jpg") center / cover no-repeat #071124;
+        url("background.jpg") center / cover no-repeat #071124;
       color: #f3f8ff;
       border-color: rgba(36, 198, 255, 0.42);
     }
@@ -1182,6 +1182,20 @@
     }
     .bg-modal-card.has-wallpaper .admin-item {
       background: rgba(8, 18, 36, 0.74);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Admin Apps Vault Wallpaper (adabackground.jpg) */
+    .bg-modal-card.has-apps-wallpaper {
+      background:
+        linear-gradient(180deg, rgba(4, 8, 17, 0.82) 0%, rgba(4, 8, 17, 0.92) 100%),
+        url("adabackground.jpg") center / cover no-repeat #071124;
+      color: #f3f8ff;
+      border-color: rgba(36, 198, 255, 0.42);
+    }
+
+    .bg-modal-card.has-apps-wallpaper .acc-card {
+      background: rgba(8, 18, 36, 0.78);
       backdrop-filter: blur(8px);
     }
 
@@ -1676,7 +1690,7 @@
 
   <!-- Admin Apps Vault Modal -->
   <div class="bg-modal" id="appsModal" role="dialog" aria-modal="true" aria-labelledby="appsModalTitle">
-    <div class="bg-modal-card">
+    <div class="bg-modal-card has-apps-wallpaper">
       <div class="bg-modal-head">
         <h3 id="appsModalTitle">Admin Apps Vault 📲</h3>
         <button class="close-modal-btn" id="closeAppsModalBtn" type="button">✕ Close</button>
