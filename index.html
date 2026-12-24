@@ -1291,6 +1291,65 @@
     }
 
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Liquid Glass Icons & Buttons */
+    .icon-btn,
+    .btn,
+    .filter-btn,
+    .copy-btn,
+    .theme-pill {
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(16px) saturate(165%);
+      -webkit-backdrop-filter: blur(16px) saturate(165%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 0 14px rgba(36, 198, 255, 0.14),
+        0 10px 24px rgba(0, 0, 0, 0.36);
+    }
+
+    .icon-btn::before,
+    .btn::before,
+    .filter-btn::before,
+    .copy-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.34) 0%, transparent 58%),
+        linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.22) 48%, transparent 72%);
+      transform: translateX(-65%);
+      transition: transform 0.45s cubic-bezier(.22, 1, .36, 1);
+      pointer-events: none;
+    }
+
+    .icon-btn:hover::before,
+    .btn:hover::before,
+    .filter-btn:hover::before,
+    .copy-btn:hover::before {
+      transform: translateX(65%);
+    }
+
+    .btn.primary {
+      background:
+        radial-gradient(130% 90% at 25% 0%, rgba(255, 255, 255, 0.55) 0%, transparent 60%),
+        linear-gradient(135deg, rgba(22, 119, 255, 0.88), rgba(36, 198, 255, 0.92));
+      color: #03101d;
+      border: 1px solid rgba(224, 242, 254, 0.65);
+    }
+
+    body[data-theme="light"] .icon-btn,
+    body[data-theme="light"] .btn,
+    body[data-theme="light"] .filter-btn,
+    body[data-theme="light"] .copy-btn,
+    body[data-theme="light"] .theme-pill {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.12),
+        0 8px 20px rgba(15, 23, 42, 0.12);
+    }
   </style>
 </head>
 <body class="gate-locked" data-theme="dark">
