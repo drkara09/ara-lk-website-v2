@@ -164,7 +164,7 @@
       color: var(--muted);
     }
 
-    /* Full-page fixed background photo + toggleable video */
+    /* Full-page fixed background photo + video */
     .bg-video-wrap {
       position: fixed;
       inset: 0;
@@ -192,10 +192,6 @@
       height: 100%;
       object-fit: cover;
       object-position: center 55%;
-      display: none;
-    }
-
-    .bg-video.active {
       display: block;
     }
 
@@ -311,8 +307,7 @@
     }
 
     .icon-btn:hover,
-    .icon-btn[aria-expanded="true"],
-    .icon-btn[aria-pressed="true"] {
+    .icon-btn[aria-expanded="true"] {
       border-color: var(--cyan);
       background: rgba(36, 198, 255, 0.18);
       box-shadow: 0 0 18px rgba(36, 198, 255, 0.22);
@@ -1236,10 +1231,10 @@
     <div class="gate-hint">Tap to enter site</div>
   </div>
 
-  <!-- Full-page fixed background photo + toggleable video (default OFF) -->
+  <!-- Full-page fixed background photo + video -->
   <div class="bg-video-wrap" aria-hidden="true">
     <img src="backsite.jpg" alt="" class="bg-photo" />
-    <video id="heroVideo" class="bg-video" muted loop playsinline preload="none" poster="backsite.jpg">
+    <video id="heroVideo" class="bg-video" autoplay muted loop playsinline poster="backsite.jpg">
       <source src="hero.mp4" type="video/mp4" />
     </video>
   </div>
@@ -1254,7 +1249,7 @@
 
     <div class="topbar-controls">
       <button class="icon-btn" id="menuToggleBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">☰</button>
-      <button class="icon-btn" id="topBgVideoBtn" type="button" aria-label="Toggle background video" aria-pressed="false" title="Background video (OFF)">BG</button>
+      <button class="icon-btn" id="topBgVideoBtn" type="button" aria-label="Play or pause background video" aria-pressed="false" title="Background video">⏸</button>
       <button class="icon-btn" id="topMusicBtn" type="button" aria-label="Toggle music" title="Music">♫</button>
       <button class="icon-btn" id="topSnowBtn" type="button" aria-label="Toggle snow" title="Snow">❄</button>
     </div>
@@ -1276,7 +1271,6 @@
   </nav>
 
   <section id="hero" class="hero">
-    <!-- 3-Mode Theme Switcher in top empty space -->
     <div class="hero-theme-bar">
       <div class="theme-pill" id="themePill" data-pos="2" role="group" aria-label="Theme switcher">
         <span class="theme-thumb" aria-hidden="true"></span>
@@ -1520,7 +1514,7 @@
 
     <div class="contact-hub-grid">
       <a class="hub-option" href="#contact-hub" data-privacy-mask="WhatsApp number hidden (+94 78*******)">
-        <video class="hub-bg-video" muted loop playsinline preload="none"><source src="backvd.mp4" type="video/mp4" /></video>
+        <video class="hub-bg-video" autoplay muted loop playsinline preload="metadata"><source src="backvd.mp4" type="video/mp4" /></video>
         <div class="hub-top"><span class="hub-chip">Direct DM</span><span class="hub-chip alt">WhatsApp</span></div>
         <h3>WhatsApp Direct</h3>
         <p>Direct message for edits, collabs, and private inquiries via WhatsApp (+94 78*******).</p>
@@ -1528,7 +1522,7 @@
       </a>
 
       <a class="hub-option" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener noreferrer">
-        <video class="hub-bg-video" muted loop playsinline preload="none"><source src="backvd.mp4" type="video/mp4" /></video>
+        <video class="hub-bg-video" autoplay muted loop playsinline preload="metadata"><source src="backvd.mp4" type="video/mp4" /></video>
         <div class="hub-top"><span class="hub-chip">Fast Tools</span><span class="hub-chip alt">Telegram Bot</span></div>
         <h3>Aяa TεsT Bo† 🖤</h3>
         <p>Media &amp; MP3 downloader with fast modes and smart replies.</p>
@@ -1536,7 +1530,7 @@
       </a>
 
       <button class="hub-option" id="openBgGroupBtn" type="button">
-        <video class="hub-bg-video" muted loop playsinline preload="none"><source src="backvd.mp4" type="video/mp4" /></video>
+        <video class="hub-bg-video" autoplay muted loop playsinline preload="metadata"><source src="backvd.mp4" type="video/mp4" /></video>
         <div class="hub-top"><span class="hub-chip">Srilanka No 1 Admin support wp group 🎐</span><span class="hub-chip alt">Group &amp; Admins</span></div>
         <h3>Backgrounds Group</h3>
         <p>Tap to view intro, Group &amp; Channel links, and the Admins list.</p>
@@ -1544,7 +1538,7 @@
       </button>
 
       <a class="hub-option" href="https://whatsapp.com/channel/0029Vb8dXZH5kg71s4Trjl1a" target="_blank" rel="noopener noreferrer">
-        <video class="hub-bg-video" muted loop playsinline preload="none"><source src="backvd.mp4" type="video/mp4" /></video>
+        <video class="hub-bg-video" autoplay muted loop playsinline preload="metadata"><source src="backvd.mp4" type="video/mp4" /></video>
         <div class="hub-top"><span class="hub-chip">Srilanka No 1 Admin support wp channel 🎐</span><span class="hub-chip alt">Channel</span></div>
         <h3>Backgrounds Channel</h3>
         <p>Curated wallpapers, edit backgrounds, and audio drops straight to your feed.</p>
@@ -1586,7 +1580,7 @@
 
     <div class="archive-grid">
       <article class="archive-card" data-preview-src="gojo.v1.mp4" data-preview-title="01 / Core Edits" data-preview-url="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq">
-        <div class="archive-thumb"><video class="archive-video" muted loop playsinline preload="none"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
+        <div class="archive-thumb"><video class="archive-video" autoplay muted loop playsinline preload="metadata"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
         <div class="archive-body">
           <span class="archive-tag-pill">01 / Motion VFX</span>
           <h3>Core Edits</h3>
@@ -1599,7 +1593,7 @@
       </article>
 
       <article class="archive-card" data-preview-src="gojo.v1.mp4" data-preview-title="02 / Quote Vault" data-preview-url="https://www.facebook.com/share/14xpvWH64PC/">
-        <div class="archive-thumb"><video class="archive-video" muted loop playsinline preload="none"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
+        <div class="archive-thumb"><video class="archive-video" autoplay muted loop playsinline preload="metadata"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
         <div class="archive-body">
           <span class="archive-tag-pill">02 / Quote Vault</span>
           <h3>Sinhala // English</h3>
@@ -1612,7 +1606,7 @@
       </article>
 
       <article class="archive-card" data-preview-src="gojo.v1.mp4" data-preview-title="03 / Telegram Bot" data-preview-url="https://t.me/Arazz_bot_01_bot">
-        <div class="archive-thumb"><video class="archive-video" muted loop playsinline preload="none"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
+        <div class="archive-thumb"><video class="archive-video" autoplay muted loop playsinline preload="metadata"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
         <div class="archive-body">
           <span class="archive-tag-pill">03 / Telegram Bot</span>
           <h3>Bot Hub</h3>
@@ -1749,8 +1743,6 @@
 
   <script>
     const GATE_KEY = "ara_gate_entered";
-    const BG_VIDEO_KEY = "ara_bg_video_on";
-
     const domainGate = document.getElementById("domainGate");
     const gateBtnVideo = document.getElementById("gateBtnVideo");
     const startDomainBtn = document.getElementById("startDomainBtn");
@@ -1768,42 +1760,29 @@
     const openContactDrawerBtn = document.getElementById("openContactDrawerBtn");
     const drawerReplayBtn = document.getElementById("drawerReplayBtn");
 
-    function isBgVideoEnabled() {
-      return localStorage.getItem(BG_VIDEO_KEY) === "1";
-    }
-
     function syncBgVideoButton() {
-      const enabled = isBgVideoEnabled();
-      topBgVideoBtn.setAttribute("aria-pressed", String(enabled));
-      topBgVideoBtn.textContent = enabled ? "BG✓" : "BG";
-      topBgVideoBtn.title = enabled ? "Background video (ON)" : "Background video (OFF)";
+      const paused = heroVideo.paused;
+      topBgVideoBtn.textContent = paused ? "▶" : "⏸";
+      topBgVideoBtn.setAttribute("aria-pressed", String(paused));
+      topBgVideoBtn.title = paused ? "Play background video" : "Pause background video";
     }
 
-    function syncMusicButton() {
-      const enabled = isBgVideoEnabled();
-      const isMuted = !enabled || heroVideo.muted || heroVideo.volume === 0;
-      topMusicBtn.textContent = isMuted ? "♫" : "❚❚";
-      topMusicBtn.style.opacity = enabled ? "1" : "0.6";
-    }
-
-    function applyBgVideoState(enabled, withSound = false) {
-      localStorage.setItem(BG_VIDEO_KEY, enabled ? "1" : "0");
-      if (enabled) {
-        heroVideo.classList.add("active");
-        if (!heroVideo.getAttribute("data-loaded")) {
-          heroVideo.preload = "auto";
-          heroVideo.load();
-          heroVideo.setAttribute("data-loaded", "1");
-        }
-        heroVideo.muted = !withSound;
+    function toggleBgVideo() {
+      if (heroVideo.paused) {
         heroVideo.play().catch(() => {});
       } else {
         heroVideo.pause();
-        heroVideo.muted = true;
-        heroVideo.classList.remove("active");
       }
       syncBgVideoButton();
-      syncMusicButton();
+    }
+
+    topBgVideoBtn.addEventListener("click", toggleBgVideo);
+    heroVideo.addEventListener("play", syncBgVideoButton);
+    heroVideo.addEventListener("pause", syncBgVideoButton);
+
+    function syncMusicButton() {
+      const isMuted = heroVideo.muted || heroVideo.volume === 0;
+      topMusicBtn.textContent = isMuted ? "♫" : "❚❚";
     }
 
     function syncSnowButton() {
@@ -1847,30 +1826,22 @@
       localStorage.setItem(GATE_KEY, "1");
       domainGate.classList.add("done");
       document.body.classList.remove("gate-locked");
-      if (isBgVideoEnabled()) {
-        applyBgVideoState(true, false);
-      }
+      heroVideo.play().catch(() => {});
+      syncBgVideoButton();
+      syncMusicButton();
     }
 
-    // Skip START gate on refresh if already entered once
     if (localStorage.getItem(GATE_KEY) === "1") {
       domainGate.classList.add("done");
       document.body.classList.remove("gate-locked");
+      heroVideo.play().catch(() => {});
     }
-
-    // Default OFF on load unless user explicitly turned it ON
-    applyBgVideoState(isBgVideoEnabled(), false);
+    syncBgVideoButton();
 
     startDomainBtn.addEventListener("click", enterSiteDirect);
     drawerReplayBtn.addEventListener("click", () => {
       localStorage.removeItem(GATE_KEY);
       openStartGate();
-    });
-
-    topBgVideoBtn.addEventListener("click", () => {
-      const next = !isBgVideoEnabled();
-      applyBgVideoState(next, false);
-      showToast(next ? "Background video ON" : "Background video OFF");
     });
 
     /* 3-Mode Theme Switcher (White / Evening / Dark) */
@@ -1906,16 +1877,12 @@
     setTheme(localStorage.getItem("ara_theme") || "dark", false);
 
     async function toggleMusic() {
-      if (!isBgVideoEnabled()) {
-        applyBgVideoState(true, true);
-        showToast("Background video ON with sound");
-        return;
-      }
       heroVideo.muted = !heroVideo.muted;
       localStorage.setItem("ara_music_on", heroVideo.muted ? "0" : "1");
       if (!heroVideo.muted) {
         try { await heroVideo.play(); } catch (e) {}
       }
+      syncBgVideoButton();
       syncMusicButton();
     }
 
@@ -1946,25 +1913,10 @@
 
     topSnowBtn.addEventListener("click", toggleSnow);
 
-    // Keep card videos paused by default; load and play only on hover/pointer-enter
     document.querySelectorAll(".archive-video, .hub-bg-video").forEach((v) => {
       v.muted = true;
       v.volume = 0;
-      v.pause();
-    });
-
-    document.querySelectorAll(".hub-option, .archive-card").forEach((card) => {
-      const vid = card.querySelector("video");
-      if (!vid) return;
-      card.addEventListener("pointerenter", () => {
-        if (!vid.getAttribute("data-loaded")) {
-          vid.preload = "metadata";
-          vid.load();
-          vid.setAttribute("data-loaded", "1");
-        }
-        vid.play().catch(() => {});
-      }, { passive: true });
-      card.addEventListener("pointerleave", () => vid.pause(), { passive: true });
+      v.play().catch(() => {});
     });
 
     const accountsGrid = document.getElementById("accountsGrid");
