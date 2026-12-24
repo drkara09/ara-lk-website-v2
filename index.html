@@ -893,6 +893,11 @@
       text-align: left;
     }
 
+    .hub-option.not-supported {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
     .hub-bg-video {
       position: absolute;
       inset: 0;
@@ -975,6 +980,11 @@
       background: rgba(34, 197, 94, 0.22);
       border-color: rgba(34, 197, 94, 0.55);
       color: #16a34a;
+    }
+
+    .copy-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     .archive-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -1183,6 +1193,8 @@
       margin-bottom: 8px;
     }
 
+    .contact-pill.not-supported { opacity: 0.65; }
+
     .contact-pill-link { display: flex; flex-direction: column; gap: 2px; text-decoration: none; flex: 1; min-width: 0; }
     .contact-pill-label { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text); }
     .contact-pill-sub { font-size: 0.74rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1270,7 +1282,6 @@
   </nav>
 
   <section id="hero" class="hero">
-    <!-- 3-Mode Theme Switcher in top empty space -->
     <div class="hero-theme-bar">
       <div class="theme-pill" id="themePill" data-pos="2" role="group" aria-label="Theme switcher">
         <span class="theme-thumb" aria-hidden="true"></span>
@@ -1354,7 +1365,7 @@
         <div>
           <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#2</span>ARAZZ</span><span class="badge active-acc">Active</span></div>
           <div class="acc-meta">6,603 Followers • 184.3K Likes</div>
-          <p class="acc-note">ARA STATUS • Gampaha • "WHERE FEELINGS BECOME WORDS"</p>
+          <p class="acc-note">ARA STATUS • Location: Not Supported • "WHERE FEELINGS BECOME WORDS"</p>
         </div>
         <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="ARAZZ">Copy</button></div>
       </article>
@@ -1381,7 +1392,7 @@
         <div>
           <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#5</span>ARA</span><span class="badge active-acc">Active</span></div>
           <div class="acc-meta">1,542 Followers • 77.5K Likes</div>
-          <p class="acc-note">Primary current hub • ARA STATUS • Gampaha.</p>
+          <p class="acc-note">Primary current hub • ARA STATUS • Location: Not Supported.</p>
         </div>
         <div class="acc-footer"><span class="acc-log-tag">Main Hub</span><button class="copy-btn" type="button" data-copy="@ara.lk">Copy</button></div>
       </article>
@@ -1435,9 +1446,9 @@
         <div>
           <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#11</span>ARA Quotes</span><span class="badge active-acc">Active</span></div>
           <div class="acc-meta">284 Followers • 12.8K Likes</div>
-          <p class="acc-note">Admin: Janiru • "WRITING MY OWN UNFINISHED STORY"</p>
+          <p class="acc-note">Admin: Not Supported • "WRITING MY OWN UNFINISHED STORY"</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Admin: Janiru</span><button class="copy-btn" type="button" data-copy="ARA Quotes">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Admin: Not Supported</span><button class="copy-btn" type="button" data-copy="ARA Quotes">Copy</button></div>
       </article>
     </div>
   </section>
@@ -1455,7 +1466,7 @@
         <button class="filter-btn" data-app-cat="edit" type="button">Editing</button>
         <button class="filter-btn" data-app-cat="util" type="button">Utilities</button>
       </div>
-      <button class="btn" id="requestAppBtn" type="button">+ Request App</button>
+      <button class="btn" id="requestAppBtn" type="button">+ Request App (Not Supported)</button>
     </div>
 
     <div class="accounts-grid" id="appsGrid">
@@ -1513,12 +1524,12 @@
     </div>
 
     <div class="contact-hub-grid">
-      <a class="hub-option" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener noreferrer">
+      <a class="hub-option not-supported" id="whatsappHubCard" href="#contact-hub" aria-disabled="true" data-real-href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" data-real-desc="Direct message for edits, collabs, and private inquiries via WhatsApp.">
         <video class="hub-bg-video" autoplay muted loop playsinline preload="metadata"><source src="backvd.mp4" type="video/mp4" /></video>
-        <div class="hub-top"><span class="hub-chip">Direct DM</span><span class="hub-chip alt">WhatsApp</span></div>
+        <div class="hub-top"><span class="hub-chip">Not Supported</span><span class="hub-chip alt">WhatsApp</span></div>
         <h3>WhatsApp Direct</h3>
-        <p>Direct message for edits, collabs, and private inquiries via WhatsApp.</p>
-        <span class="hub-action">Message Now ↗</span>
+        <p>Temporarily not supported (personal number hidden).</p>
+        <span class="hub-action">Not Supported</span>
       </a>
 
       <a class="hub-option" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener noreferrer">
@@ -1686,7 +1697,7 @@
         <h3 id="contactModalTitle">Contact Admin ✉</h3>
         <button class="close-modal-btn" id="closeContactModalBtn" type="button">✕ Close</button>
       </div>
-      <p class="bg-intro">One-tap copy &amp; direct links for ARA LK.</p>
+      <p class="bg-intro">Some personal contact channels are temporarily marked Not Supported.</p>
 
       <div class="contact-pill">
         <a class="contact-pill-link" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer">
@@ -1694,23 +1705,23 @@
         </a>
         <button class="copy-btn" type="button" data-copy="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq">Copy</button>
       </div>
-      <div class="contact-pill">
-        <a class="contact-pill-link" href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" target="_blank" rel="noopener noreferrer">
-          <span class="contact-pill-label">Contact in WhatsApp</span><span class="contact-pill-sub">+94 77 453 9865</span>
+      <div class="contact-pill not-supported" data-personal-contact="whatsapp" data-real-href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" data-real-sub="+94 77 453 9865" data-real-copy="+94774539865">
+        <a class="contact-pill-link" href="#contactModal" aria-disabled="true">
+          <span class="contact-pill-label">Contact in WhatsApp</span><span class="contact-pill-sub">Not Supported</span>
         </a>
-        <button class="copy-btn" type="button" data-copy="+94774539865">Copy</button>
+        <button class="copy-btn" type="button" disabled>Not Supported</button>
       </div>
-      <div class="contact-pill">
-        <a class="contact-pill-link" href="mailto:nezuustatus@gmail.com">
-          <span class="contact-pill-label">Contact in Mail</span><span class="contact-pill-sub">nezuustatus@gmail.com</span>
+      <div class="contact-pill not-supported" data-personal-contact="mail" data-real-href="mailto:nezuustatus@gmail.com" data-real-sub="nezuustatus@gmail.com" data-real-copy="nezuustatus@gmail.com">
+        <a class="contact-pill-link" href="#contactModal" aria-disabled="true">
+          <span class="contact-pill-label">Contact in Mail</span><span class="contact-pill-sub">Not Supported</span>
         </a>
-        <button class="copy-btn" type="button" data-copy="nezuustatus@gmail.com">Copy</button>
+        <button class="copy-btn" type="button" disabled>Not Supported</button>
       </div>
-      <div class="contact-pill">
-        <a class="contact-pill-link" href="https://t.me/NoraaZz0" target="_blank" rel="noopener noreferrer">
-          <span class="contact-pill-label">Contact in Telegram</span><span class="contact-pill-sub">t.me/NoraaZz0</span>
+      <div class="contact-pill not-supported" data-personal-contact="telegram" data-real-href="https://t.me/NoraaZz0" data-real-sub="t.me/NoraaZz0" data-real-copy="https://t.me/NoraaZz0">
+        <a class="contact-pill-link" href="#contactModal" aria-disabled="true">
+          <span class="contact-pill-label">Contact in Telegram</span><span class="contact-pill-sub">Not Supported</span>
         </a>
-        <button class="copy-btn" type="button" data-copy="https://t.me/NoraaZz0">Copy</button>
+        <button class="copy-btn" type="button" disabled>Not Supported</button>
       </div>
     </div>
   </div>
@@ -1742,6 +1753,9 @@
   <div class="toast" id="toast" role="status" aria-live="polite">Copied ✓</div>
 
   <script>
+    // true = Personal details temporarily marked "Not Supported" (set false to restore)
+    const PERSONAL_DATA_NOT_SUPPORTED = true;
+
     const GATE_KEY = "ara_gate_entered";
     const domainGate = document.getElementById("domainGate");
     const gateBtnVideo = document.getElementById("gateBtnVideo");
@@ -1758,6 +1772,86 @@
     const openBgDrawerBtn = document.getElementById("openBgDrawerBtn");
     const openContactDrawerBtn = document.getElementById("openContactDrawerBtn");
     const drawerReplayBtn = document.getElementById("drawerReplayBtn");
+
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1700);
+    }
+
+    function applyPersonalDataState() {
+      const waCard = document.getElementById("whatsappHubCard");
+      if (waCard) {
+        if (PERSONAL_DATA_NOT_SUPPORTED) {
+          waCard.classList.add("not-supported");
+          waCard.href = "#contact-hub";
+          waCard.removeAttribute("target");
+          waCard.removeAttribute("rel");
+          waCard.setAttribute("aria-disabled", "true");
+          waCard.querySelector(".hub-chip").textContent = "Not Supported";
+          waCard.querySelector("p").textContent = "Temporarily not supported (personal number hidden).";
+          waCard.querySelector(".hub-action").textContent = "Not Supported";
+        } else {
+          waCard.classList.remove("not-supported");
+          waCard.href = waCard.dataset.realHref;
+          waCard.target = "_blank";
+          waCard.rel = "noopener noreferrer";
+          waCard.removeAttribute("aria-disabled");
+          waCard.querySelector(".hub-chip").textContent = "Direct DM";
+          waCard.querySelector("p").textContent = waCard.dataset.realDesc;
+          waCard.querySelector(".hub-action").textContent = "Message Now ↗";
+        }
+      }
+
+      document.querySelectorAll(".contact-pill[data-personal-contact]").forEach((pill) => {
+        const link = pill.querySelector(".contact-pill-link");
+        const sub = pill.querySelector(".contact-pill-sub");
+        const btn = pill.querySelector(".copy-btn");
+        if (PERSONAL_DATA_NOT_SUPPORTED) {
+          pill.classList.add("not-supported");
+          link.href = "#contactModal";
+          link.removeAttribute("target");
+          link.removeAttribute("rel");
+          link.setAttribute("aria-disabled", "true");
+          sub.textContent = "Not Supported";
+          btn.disabled = true;
+          btn.textContent = "Not Supported";
+          delete btn.dataset.copy;
+        } else {
+          pill.classList.remove("not-supported");
+          link.href = pill.dataset.realHref;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.removeAttribute("aria-disabled");
+          sub.textContent = pill.dataset.realSub;
+          btn.disabled = false;
+          btn.textContent = "Copy";
+          btn.dataset.copy = pill.dataset.realCopy;
+        }
+      });
+    }
+
+    applyPersonalDataState();
+
+    document.getElementById("whatsappHubCard")?.addEventListener("click", (e) => {
+      if (PERSONAL_DATA_NOT_SUPPORTED) {
+        e.preventDefault();
+        showToast("WhatsApp direct is temporarily Not Supported");
+      }
+    });
+
+    document.querySelectorAll(".contact-pill[data-personal-contact] .contact-pill-link").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (PERSONAL_DATA_NOT_SUPPORTED) {
+          e.preventDefault();
+          showToast("This contact option is temporarily Not Supported");
+        }
+      });
+    });
 
     function syncMusicButton() {
       const isMuted = heroVideo.muted || heroVideo.volume === 0;
@@ -1951,20 +2045,14 @@
     });
 
     requestAppBtn.addEventListener("click", () => {
+      if (PERSONAL_DATA_NOT_SUPPORTED) {
+        showToast("Request App is temporarily Not Supported");
+        return;
+      }
       const subject = encodeURIComponent("ARA LK Admin App Request");
       const body = encodeURIComponent("App name:\nPlatform (Android/iOS):\nNotes:");
       window.open(`mailto:nezuustatus@gmail.com?subject=${subject}&body=${body}`, "_blank", "noopener,noreferrer");
     });
-
-    const toast = document.getElementById("toast");
-    let toastTimer = null;
-
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 1700);
-    }
 
     async function copyText(value) {
       try {
@@ -1982,6 +2070,7 @@
 
     document.querySelectorAll(".copy-btn").forEach((cBtn) => {
       cBtn.addEventListener("click", async () => {
+        if (cBtn.disabled) return;
         const value = cBtn.dataset.copy || "";
         if (!value) return;
         await copyText(value);
