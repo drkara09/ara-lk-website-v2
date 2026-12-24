@@ -72,7 +72,7 @@
       height: 100vh;
     }
 
-    /* Entry Gate with square 60fps.mp4 START button */
+    /* Entry Gates (Email-Only Gate + Square 60fps.mp4 START button) */
     .domain-gate {
       position: fixed;
       inset: 0;
@@ -89,6 +89,10 @@
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
+    .domain-gate.email-gate {
+      z-index: 96;
+    }
+
     .domain-gate.done {
       opacity: 0;
       visibility: hidden;
@@ -103,6 +107,33 @@
       font-weight: 800;
       text-align: center;
     }
+
+    .email-gate-form {
+      width: min(360px, 92vw);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--panel-solid);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.65);
+    }
+
+    .email-gate-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(4, 8, 17, 0.72);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .email-gate-input::placeholder { color: var(--muted); }
+    .email-gate-input:focus { border-color: var(--cyan); }
 
     .start-video-btn {
       position: relative;
@@ -162,6 +193,7 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--muted);
+      text-align: center;
     }
 
     /* Full-page fixed background photo + video */
@@ -1218,8 +1250,28 @@
   </style>
 </head>
 <body class="gate-locked" data-theme="dark">
-  <!-- Square Entry Gate -->
-  <div class="domain-gate" id="domainGate" role="dialog" aria-modal="true" aria-label="Enter ARA LK Hub">
+  <!-- Step 1: Email-Only Gate -->
+  <div class="domain-gate email-gate" id="emailGate" role="dialog" aria-modal="true" aria-label="ARA LK Email Gate">
+    <div class="gate-label">ARA LK • EMAIL ACCESS</div>
+    <form class="email-gate-form" id="emailGateForm">
+      <input
+        class="email-gate-input"
+        id="emailGateInput"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="Enter your email"
+        aria-label="Enter your email"
+      />
+      <button class="btn primary" type="submit" style="justify-content:center; padding:12px 14px;">
+        Continue to START →
+      </button>
+    </form>
+    <div class="gate-hint">Email only • No password required</div>
+  </div>
+
+  <!-- Step 2: Square Entry Gate -->
+  <div class="domain-gate done" id="domainGate" role="dialog" aria-modal="true" aria-label="Enter ARA LK Hub">
     <div class="gate-label">ARA LK • CREATIVE HUB</div>
     <button class="start-video-btn" id="startDomainBtn" type="button" aria-label="Start and enter site">
       <video id="gateBtnVideo" class="start-btn-video" autoplay muted loop playsinline preload="auto">
@@ -1743,6 +1795,12 @@
 
   <script>
     const GATE_KEY = "ara_gate_entered";
+    const EMAIL_KEY = "ara_lk_email";
+
+    const emailGate = document.getElementById("emailGate");
+    const emailGateForm = document.getElementById("emailGateForm");
+    const emailGateInput = document.getElementById("emailGateInput");
+
     const domainGate = document.getElementById("domainGate");
     const gateBtnVideo = document.getElementById("gateBtnVideo");
     const startDomainBtn = document.getElementById("startDomainBtn");
@@ -1794,33 +1852,56 @@
     menuBackdrop.addEventListener("click", closeDrawer);
     navDrawer.querySelectorAll("a[href^='#']").forEach((a) => a.addEventListener("click", closeDrawer));
 
-    function openStartGate() {
-      closeDrawer();
-      domainGate.classList.remove("done");
-      document.body.classList.add("gate-locked");
-      gateBtnVideo.play().catch(() => {});
+    function syncAccessFlow() {
+      const savedEmail = (localStorage.getItem(EMAIL_KEY) || "").trim();
+      const enteredStart = localStorage.getItem(GATE_KEY) === "1";
+
+      if (savedEmail && enteredStart) {
+        emailGate.classList.add("done");
+        domainGate.classList.add("done");
+        document.body.classList.remove("gate-locked");
+        heroVideo.play().catch(() => {});
+        syncMusicButton();
+        return;
+      }
+
+      if (savedEmail) {
+        emailGate.classList.add("done");
+        domainGate.classList.remove("done");
+        document.body.classList.add("gate-locked");
+        gateBtnVideo.play().catch(() => {});
+      } else {
+        emailGate.classList.remove("done");
+        domainGate.classList.add("done");
+        document.body.classList.add("gate-locked");
+      }
     }
 
     function enterSiteDirect() {
       localStorage.setItem(GATE_KEY, "1");
-      domainGate.classList.add("done");
-      document.body.classList.remove("gate-locked");
-      heroVideo.play().catch(() => {});
-      syncMusicButton();
+      syncAccessFlow();
     }
 
-    // Skip START gate on refresh if already entered once
-    if (localStorage.getItem(GATE_KEY) === "1") {
-      domainGate.classList.add("done");
-      document.body.classList.remove("gate-locked");
-      heroVideo.play().catch(() => {});
-    }
+    emailGateForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = emailGateInput.value.trim().toLowerCase();
+      if (!email) return;
+      localStorage.setItem(EMAIL_KEY, email);
+      syncAccessFlow();
+      showToast("Email saved ✓");
+    });
 
     startDomainBtn.addEventListener("click", enterSiteDirect);
+
     drawerReplayBtn.addEventListener("click", () => {
+      closeDrawer();
       localStorage.removeItem(GATE_KEY);
-      openStartGate();
+      localStorage.removeItem(EMAIL_KEY);
+      emailGateInput.value = "";
+      syncAccessFlow();
     });
+
+    syncAccessFlow();
 
     /* 3-Mode Theme Switcher (White / Evening / Dark) */
     const themePill = document.getElementById("themePill");
