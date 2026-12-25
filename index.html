@@ -20,7 +20,7 @@
   <!-- Open Graph / Social Preview Meta Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ARA LK — Creative Hub" />
-  <meta property="og:description" content="Official creator hub for ARA LK — 34.1K+ followers, 2.5M+ combined likes, TikTok archive, Team Warriors, Telegram bot, and Backgrounds admin support." />
+  <meta property="og:description" content="Official creator hub for ARA LK — 57.8K+ followers, 2.5M+ combined likes, TikTok archive, Team Warriors recruitment, Telegram bot, and Backgrounds admin support." />
   <meta property="og:image" content="ara.creative.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ARA LK — Creative Hub" />
@@ -193,7 +193,7 @@
       color: var(--muted);
     }
 
-    /* Full-page fixed background photo + video (kept clear & visible) */
+    /* Full-page fixed background photo + video */
     .bg-video-wrap {
       position: fixed;
       inset: 0;
@@ -303,7 +303,7 @@
       z-index: 1;
     }
 
-    /* Topbar (swapped: controls on left, brand on right) */
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -868,6 +868,48 @@
 
     body:not([data-theme="light"]) .badge.active-acc { color: #bbf7d0; }
 
+    
+    .status-dot.amber { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; }
+
+    .badge.sold-acc {
+      color: #92400e;
+      background: rgba(245, 158, 11, 0.24);
+      border: 1px solid rgba(245, 158, 11, 0.58);
+    }
+
+    body:not([data-theme="light"]) .badge.sold-acc { color: #fde68a; }
+
+    .acc-card[data-status="sold"] {
+      border-color: rgba(251, 191, 36, 0.38);
+    }
+
+    .acc-card[data-status="banned"] {
+      border-color: rgba(248, 113, 113, 0.30);
+    }
+
+    .status-bar {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 720px) {
+      .status-bar { grid-template-columns: 1fr; }
+    }
+
+    .sec-head {
+      padding-left: 12px;
+      border-left: 3px solid var(--cyan);
+    }
+
+    .metric {
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .metric:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+    }
+
     .badge.banned-acc {
       color: #991b1b;
       background: rgba(239, 68, 68, 0.24);
@@ -1190,7 +1232,7 @@
     .archive-actions { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
     .archive-link { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--cyan); text-decoration: none; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
 
-    /* Team Warriors Recruitment Section */
+    /* Team Warriors Recruitment Card & Modal Form */
     .warriors-card {
       border-radius: 16px;
       padding: 18px;
@@ -1307,7 +1349,9 @@
     }
 
     @media (max-width: 600px) {
-      .warriors-head { flex-direction: column; }
+      .warriors-head {
+        flex-direction: column;
+      }
     }
 
     /* Creator Identity Card */
@@ -1414,6 +1458,7 @@
       transform: translateY(0) scale(1);
     }
 
+    /* Backgrounds Hub Wallpaper */
     .bg-modal-card.has-wallpaper {
       background: url("background.jpg") center / cover no-repeat #071124;
       color: #f3f8ff;
@@ -1438,6 +1483,7 @@
       backdrop-filter: blur(4px);
     }
 
+    /* Admin Apps Vault Wallpaper */
     .bg-modal-card.has-apps-wallpaper {
       background: url("adabackground.jpg") center / cover no-repeat #071124;
       color: #f3f8ff;
@@ -1715,7 +1761,7 @@
   <header class="topbar">
     <div class="brand">
       <img src="ara.creative.jpg" alt="ARA LK Logo" />
-      <span>ARA LK • ム HUB</span>
+      <span>ARA'S HUB</span>
     </div>
 
     <div class="topbar-controls">
@@ -1734,7 +1780,7 @@
     <a href="#contact-hub">Hub Options <span>↗</span></a>
     <button class="drawer-action" id="openContactDrawerBtn" type="button">Contact Admin <span>✉</span></button>
     <a href="#archive">Project Archive <span>↗</span></a>
-    <a href="#team-warriors">Team Warriors <span>⚔️</span></a>
+    <a href="#team-warriors">Team Warriors <span>⚔</span></a>
     <a href="#creator-card">Creator <span>↗</span></a>
     <div class="drawer-divider"></div>
     <button class="drawer-action" id="openBgDrawerBtn" type="button">Backgrounds Hub <span>🎐</span></button>
@@ -1752,16 +1798,16 @@
     </div>
 
     <div class="hero-inner">
-      <div class="kicker">ム // Official Creator Site</div>
+      <div class="kicker">ARA LK • // Official Creator Site</div>
       <h1>ARA LK <span>EDITS &amp; CLIPS</span></h1>
       <div class="creator-sub">ARA STATUS • CREATIVE</div>
       <p class="lead">
         The official creative space for ARA LK — bringing viral edits, TikTok page history,
-        community telemetry, Team Warriors recruitment, bots, direct official apps, and Backgrounds spaces together.
+        community telemetry, bots, direct official apps, Team Warriors recruitment, and Backgrounds spaces together.
       </p>
       <div class="actions">
         <a class="btn primary" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer">Enter TikTok ↗</a>
-        <a class="btn" href="#team-warriors">Join My Team ⚔️</a>
+        <a class="btn" href="#team-warriors">Join My Team ⚔</a>
         <button class="btn" id="openBgHeroBtn" type="button">Backgrounds 🎐</button>
         <button class="btn" id="openAppsHeroBtn" type="button">Admin Apps 📲</button>
         <a class="btn" href="#archive">Project Archive</a>
@@ -1774,22 +1820,26 @@
   <section id="telemetry" class="wrap">
     <div class="sec-head">
       <h2>Creator Telemetry</h2>
-      <p>01 // Bento Snapshot</p>
+      <p>01 // Archive Snapshot</p>
     </div>
     <div class="telemetry-grid">
       <div class="metric glass-clear featured"><strong>2.5M+</strong><span>Combined Likes Across Archive</span></div>
-      <div class="metric glass-clear"><strong>34.1K+</strong><span>Total Followers</span></div>
-      <div class="metric glass-clear"><strong>11</strong><span>Tracked Pages</span></div>
-      <div class="metric glass-clear"><strong>7 / 4</strong><span>Active / Banned</span></div>
+      <div class="metric glass-clear"><strong>57.8K</strong><span>Total Followers</span></div>
+      <div class="metric glass-clear"><strong>12</strong><span>Tracked Pages</span></div>
+      <div class="metric glass-clear"><strong>5 / 3 / 4</strong><span>Active / Sold / Banned</span></div>
     </div>
     <div class="status-bar">
       <div class="status-pill glass-clear">
         <span class="status-dot green"></span>
-        <div><strong>Active Main Hub:</strong> <span>@ara.lk &amp; ARAZZ (184.3K likes)</span></div>
+        <div><strong>Active Pages:</strong> <span>5 live creator accounts</span></div>
+      </div>
+      <div class="status-pill glass-clear">
+        <span class="status-dot amber"></span>
+        <div><strong>Sold Archive:</strong> <span>3 transferred pages</span></div>
       </div>
       <div class="status-pill glass-clear">
         <span class="status-dot red"></span>
-        <div><strong>Archive Log:</strong> <span>4 Banned pages tracked (appeal/history)</span></div>
+        <div><strong>Banned Log:</strong> <span>4 pages tracked (history)</span></div>
       </div>
     </div>
   </section>
@@ -1802,114 +1852,113 @@
 
     <div class="toolbar">
       <div class="filters">
-        <button class="filter-btn active" data-filter="all" type="button">All (11)</button>
-        <button class="filter-btn" data-filter="active" type="button">Active (7)</button>
+        <button class="filter-btn active" data-filter="all" type="button">All (12)</button>
+        <button class="filter-btn" data-filter="active" type="button">Active (5)</button>
+        <button class="filter-btn" data-filter="sold" type="button">Sold (3)</button>
         <button class="filter-btn" data-filter="banned" type="button">Banned (4)</button>
       </div>
       <div class="search-wrap">
-        <input class="search-input" id="pageSearch" type="search" placeholder="Search page or admin..." aria-label="Search TikTok pages" />
-        <span class="result-count" id="resultCount">Showing 11 of 11</span>
+        <input class="search-input" id="pageSearch" type="search" placeholder="Search account or status..." aria-label="Search TikTok pages" />
+        <span class="result-count" id="resultCount">Showing 12 of 12</span>
       </div>
     </div>
 
     <div class="accounts-grid" id="accountsGrid">
+      <article class="acc-card glass-clear" data-status="sold" data-likes="1528400" data-followers="23685">
+        <div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#1</span>Account 1</span><span class="badge sold-acc">Sold</span></div>
+          <div class="acc-meta">23,685 Followers • 1.53M Likes</div>
+          <p class="acc-note">High-reach archive page — transferred to new owner.</p>
+        </div>
+        <div class="acc-footer"><span class="acc-log-tag">Sold Archive</span><button class="copy-btn" type="button" data-copy="Account 1">Copy</button></div>
+      </article>
       <article class="acc-card glass-clear" data-status="banned" data-likes="236800" data-followers="8715">
         <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#1</span>ARA</span><span class="badge banned-acc">Banned</span></div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#2</span>Account 2</span><span class="badge banned-acc">Banned</span></div>
           <div class="acc-meta">8,715 Followers • 236.8K Likes</div>
           <p class="acc-note">Legacy high-reach page — no longer available on TikTok.</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Legacy Archive</span><button class="copy-btn" type="button" data-copy="ARA (Banned - 236.8K Likes)">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Legacy Archive</span><button class="copy-btn" type="button" data-copy="Account 2">Copy</button></div>
       </article>
-
       <article class="acc-card glass-clear" data-status="active" data-likes="184300" data-followers="6603">
         <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#2</span>ARAZZ</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#3</span>Account 3</span><span class="badge active-acc">Active</span></div>
           <div class="acc-meta">6,603 Followers • 184.3K Likes</div>
           <p class="acc-note">ARA STATUS • Location: Not Supported • "WHERE FEELINGS BECOME WORDS"</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="ARAZZ">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="Account 3">Copy</button></div>
       </article>
-
-      <article class="acc-card glass-clear" data-status="active" data-likes="134600" data-followers="3087">
+      <article class="acc-card glass-clear" data-status="sold" data-likes="134600" data-followers="3087">
         <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#3</span>The Ara</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#4</span>Account 4</span><span class="badge sold-acc">Sold</span></div>
           <div class="acc-meta">3,087 Followers • 134.6K Likes</div>
-          <p class="acc-note">Road to 200K • Romantic &amp; quote edit archive.</p>
+          <p class="acc-note">Road to 200K • Romantic & quote edit archive (transferred).</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="The Ara">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Sold Archive</span><button class="copy-btn" type="button" data-copy="Account 4">Copy</button></div>
       </article>
-
       <article class="acc-card glass-clear" data-status="active" data-likes="100200" data-followers="6648">
         <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#4</span>ARAZz 🖤</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#5</span>Account 5</span><span class="badge active-acc">Active</span></div>
           <div class="acc-meta">6,648 Followers • 100.2K Likes</div>
           <p class="acc-note">Secondary edit vault • "ERASE ALL YOUR FACKING MEMORIES".</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="ARAZz">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="Account 5">Copy</button></div>
       </article>
-
       <article class="acc-card glass-clear" data-status="active" data-likes="77500" data-followers="1542">
         <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#5</span>ARA</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#6</span>Account 6</span><span class="badge active-acc">Active</span></div>
           <div class="acc-meta">1,542 Followers • 77.5K Likes</div>
           <p class="acc-note">Primary current hub • ARA STATUS • Location: Not Supported.</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Main Hub</span><button class="copy-btn" type="button" data-copy="@ara.lk">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Main Hub</span><button class="copy-btn" type="button" data-copy="Account 6">Copy</button></div>
       </article>
-
-      <article class="acc-card glass-clear" data-status="active" data-likes="55100" data-followers="1568">
+      <article class="acc-card glass-clear" data-status="sold" data-likes="55100" data-followers="1568">
         <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#6</span>SEVII - Q</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#7</span>Account 7</span><span class="badge sold-acc">Sold</span></div>
           <div class="acc-meta">1,568 Followers • 55.1K Likes</div>
-          <p class="acc-note">High-engagement clip showcase (473.9K top clip view).</p>
+          <p class="acc-note">High-engagement clip showcase (473.9K top clip view) — sold.</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="SEVII - Q">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Sold Archive</span><button class="copy-btn" type="button" data-copy="Account 7">Copy</button></div>
       </article>
-
       <article class="acc-card glass-clear" data-status="active" data-likes="54300" data-followers="1575">
         <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#7</span>SEVII - Q</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#8</span>Account 8</span><span class="badge active-acc">Active</span></div>
           <div class="acc-meta">1,575 Followers • 54.3K Likes</div>
-          <p class="acc-note">Backup status &amp; roster page.</p>
+          <p class="acc-note">Backup status & roster page.</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Backup</span><button class="copy-btn" type="button" data-copy="SEVII - Q Backup">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Backup</span><button class="copy-btn" type="button" data-copy="Account 8">Copy</button></div>
       </article>
-
       <article class="acc-card glass-clear" data-status="banned" data-likes="50400" data-followers="2602">
         <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#8</span>Methuz LK</span><span class="badge banned-acc">Banned</span></div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#9</span>Account 9</span><span class="badge banned-acc">Banned</span></div>
           <div class="acc-meta">2,602 Followers • 50.4K Likes</div>
           <p class="acc-note">Page banned — archived in history log.</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="methuz.lk">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="Account 9">Copy</button></div>
       </article>
-
       <article class="acc-card glass-clear" data-status="banned" data-likes="49000" data-followers="1035">
         <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#9</span>Nora Status</span><span class="badge banned-acc">Banned</span></div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#10</span>Account 10</span><span class="badge banned-acc">Banned</span></div>
           <div class="acc-meta">1,035 Followers • 49K Likes</div>
           <p class="acc-note">Page banned during past moderation waves.</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="Nora Status">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="Account 10">Copy</button></div>
       </article>
-
       <article class="acc-card glass-clear" data-status="banned" data-likes="14500" data-followers="458">
         <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#10</span>Thinu Page</span><span class="badge banned-acc">Banned</span></div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#11</span>Account 11</span><span class="badge banned-acc">Banned</span></div>
           <div class="acc-meta">458 Followers • 14.5K Likes</div>
           <p class="acc-note">Page banned — no longer available.</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="@_thinu_page_">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="Account 11">Copy</button></div>
       </article>
-
       <article class="acc-card glass-clear" data-status="active" data-likes="12800" data-followers="284">
         <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#11</span>ARA Quotes</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#12</span>Account 12</span><span class="badge active-acc">Active</span></div>
           <div class="acc-meta">284 Followers • 12.8K Likes</div>
           <p class="acc-note">Admin: Not Supported • "WRITING MY OWN UNFINISHED STORY"</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Admin: Not Supported</span><button class="copy-btn" type="button" data-copy="ARA Quotes">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Admin: Not Supported</span><button class="copy-btn" type="button" data-copy="Account 12">Copy</button></div>
       </article>
     </div>
   </section>
@@ -2044,11 +2093,11 @@
     </div>
   </section>
 
-  <!-- Team Warriors Section -->
+  <!-- Team Warriors Recruitment Section -->
   <section id="team-warriors" class="wrap">
     <div class="sec-head">
       <h2>Team Warriors</h2>
-      <p>06 // Join My Team</p>
+      <p>05.5 // Join My Team</p>
     </div>
 
     <article class="warriors-card glass-clear">
@@ -2075,7 +2124,7 @@
   <section id="creator-card" class="wrap">
     <div class="sec-head">
       <h2>Creator Identity</h2>
-      <p>07 // ム Lead</p>
+      <p>06 // ム Lead</p>
     </div>
 
     <article class="creator-card glass-clear">
@@ -2120,8 +2169,7 @@
         <button class="close-modal-btn" id="closeWarriorsModalBtn" type="button">✕ Close</button>
       </div>
       <p class="bg-intro">
-        Details fill karala submit karanna — <strong>ADMIN AVII (AC LEADER OF TEAM WARRIORS)</strong> ge
-        WhatsApp ekata application message eka ready wela open wenawa.
+        Details fill karala submit karanna — <strong>ADMIN AVII (AC Leader of Team Warriors)</strong> ge WhatsApp ekata message eka ready wela open wenawa.
       </p>
 
       <form id="warriorsForm" class="warriors-form">
@@ -2146,7 +2194,7 @@
         </div>
 
         <div class="warriors-form-actions">
-          <button class="btn primary" type="submit">Submit to ADMIN AVII WhatsApp ↗</button>
+          <button class="btn primary" type="submit">Submit to ADMIN AVII ↗</button>
           <button class="btn" id="copyWarriorsMsgBtn" type="button">Copy Summary</button>
         </div>
       </form>
@@ -2683,63 +2731,6 @@
 
     pageSearch.addEventListener("input", applyArchiveFilters);
 
-    /* Team Warriors -> ADMIN AVII WhatsApp routing */
-    const WARRIOR_LEADER_WHATSAPP = "94760762468";
-    const WARRIOR_LEADER_NAME = "ADMIN AVII (AC LEADER OF TEAM WARRIORS)";
-
-    const warriorsModal = document.getElementById("warriorsModal");
-    const openJoinWarriorsBtn = document.getElementById("openJoinWarriorsBtn");
-    const closeWarriorsModalBtn = document.getElementById("closeWarriorsModalBtn");
-    const warriorsForm = document.getElementById("warriorsForm");
-    const copyWarriorsMsgBtn = document.getElementById("copyWarriorsMsgBtn");
-
-    function openWarriorsModal() {
-      closeDrawer();
-      warriorsModal.classList.add("open");
-      document.body.classList.add("modal-open");
-    }
-
-    function closeWarriorsModal() {
-      warriorsModal.classList.remove("open");
-      document.body.classList.remove("modal-open");
-    }
-
-    function buildWarriorsMessage() {
-      const name = document.getElementById("wName").value.trim();
-      const email = document.getElementById("wEmail").value.trim();
-      const phone = document.getElementById("wPhone").value.trim();
-      const desc = document.getElementById("wDesc").value.trim();
-
-      return [
-        "*TEAM WARRIORS — JOIN REQUEST*",
-        `• To: ${WARRIOR_LEADER_NAME}`,
-        `• Name: ${name || "-"}`,
-        `• Email: ${email || "-"}`,
-        `• Phone: ${phone || "-"}`,
-        `• Description / Details: ${desc || "-"}`
-      ].join("\n");
-    }
-
-    openJoinWarriorsBtn?.addEventListener("click", openWarriorsModal);
-    closeWarriorsModalBtn?.addEventListener("click", closeWarriorsModal);
-    warriorsModal?.addEventListener("click", (e) => {
-      if (e.target === warriorsModal) closeWarriorsModal();
-    });
-
-    copyWarriorsMsgBtn?.addEventListener("click", async () => {
-      await copyText(buildWarriorsMessage());
-    });
-
-    warriorsForm?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const cleanPhone = WARRIOR_LEADER_WHATSAPP.replace(/\D/g, "");
-      const text = encodeURIComponent(buildWarriorsMessage());
-      const url = `https://wa.me/${cleanPhone}?text=${text}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-      warriorsForm.reset();
-      closeWarriorsModal();
-    });
-
     const appsModal = document.getElementById("appsModal");
     const openAppsVaultBtn = document.getElementById("openAppsVaultBtn");
     const openAppsHeroBtn = document.getElementById("openAppsHeroBtn");
@@ -2891,7 +2882,8 @@
     const adminList = document.getElementById("adminList");
 
     const adminsData = [
-      { name: "ARA LK", role: "Founder & Lead Admin", note: "Main hub, edits, and Backgrounds support." }
+      { name: "ARA LK", role: "Founder & Lead Admin", note: "Main hub, edits, and Backgrounds support." },
+      { name: "ADMIN AVII", role: "AC Leader of Team Warriors", note: "Handles Team Warriors recruitment & applications." }
     ];
 
     adminList.replaceChildren(
@@ -2925,6 +2917,64 @@
     closeBgModalBtn.addEventListener("click", closeBgModal);
     bgModal.addEventListener("click", (e) => {
       if (e.target === bgModal) closeBgModal();
+    });
+
+    // Team Warriors -> ADMIN AVII (AC LEADER OF TEAM WARRIORS) WhatsApp routing
+    const WARRIOR_LEADER_WHATSAPP = "94760762468";
+    const WARRIOR_LEADER_NAME = "ADMIN AVII (AC LEADER OF TEAM WARRIORS)";
+
+    const warriorsModal = document.getElementById("warriorsModal");
+    const openJoinWarriorsBtn = document.getElementById("openJoinWarriorsBtn");
+    const closeWarriorsModalBtn = document.getElementById("closeWarriorsModalBtn");
+    const warriorsForm = document.getElementById("warriorsForm");
+    const copyWarriorsMsgBtn = document.getElementById("copyWarriorsMsgBtn");
+
+    function openWarriorsModal() {
+      closeDrawer();
+      warriorsModal.classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeWarriorsModal() {
+      warriorsModal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    function buildWarriorsMessage() {
+      const name = document.getElementById("wName").value.trim();
+      const email = document.getElementById("wEmail").value.trim();
+      const phone = document.getElementById("wPhone").value.trim();
+      const desc = document.getElementById("wDesc").value.trim();
+
+      return [
+        "*TEAM WARRIORS — JOIN REQUEST*",
+        `• To: ${WARRIOR_LEADER_NAME}`,
+        `• Name: ${name || "-"}`,
+        `• Email: ${email || "-"}`,
+        `• Phone: ${phone || "-"}`,
+        `• Description / Details: ${desc || "-"}`
+      ].join("\n");
+    }
+
+    openJoinWarriorsBtn?.addEventListener("click", openWarriorsModal);
+    closeWarriorsModalBtn?.addEventListener("click", closeWarriorsModal);
+    warriorsModal?.addEventListener("click", (e) => {
+      if (e.target === warriorsModal) closeWarriorsModal();
+    });
+
+    copyWarriorsMsgBtn?.addEventListener("click", async () => {
+      const msg = buildWarriorsMessage();
+      await copyText(msg);
+    });
+
+    warriorsForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cleanPhone = WARRIOR_LEADER_WHATSAPP.replace(/\D/g, "");
+      const text = encodeURIComponent(buildWarriorsMessage());
+      const url = `https://wa.me/${cleanPhone}?text=${text}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      warriorsForm.reset();
+      closeWarriorsModal();
     });
 
     const PRIVATE_PIN = "20160530";
@@ -2961,10 +3011,10 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeDrawer();
-        closeWarriorsModal();
         closeAppsModal();
         closeContactModal();
         closeBgModal();
+        closeWarriorsModal();
         closeVideoPreview();
       }
     });
