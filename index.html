@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ARA LK — Creative Hub</title>
 
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
   <!-- Preload Key Visuals -->
   <link rel="preload" as="image" href="intropic.jpg" />
   <link rel="preload" as="image" href="backsite.jpg" />
@@ -60,7 +65,7 @@
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       overflow-x: hidden;
@@ -68,10 +73,29 @@
       transition: background 0.3s ease, color 0.3s ease;
     }
 
+    h1, h2, h3, .brand {
+      font-family: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+
     body.gate-locked,
     body.modal-open {
       overflow: hidden;
       height: 100vh;
+    }
+
+    /* Scroll Progress Hairline */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 60;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--blue), var(--cyan), #bae6fd);
+      box-shadow: 0 0 10px rgba(36, 198, 255, 0.65);
+      pointer-events: none;
     }
 
     /* Entry Gate with square 60fps.mp4 START button */
@@ -319,12 +343,19 @@
       position: fixed;
       inset: 0;
       z-index: 42;
-      display: none;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
       background: rgba(2, 5, 12, 0.58);
       backdrop-filter: blur(6px);
+      transition: opacity 0.22s ease, visibility 0.22s ease;
     }
 
-    .menu-backdrop.open { display: block; }
+    .menu-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
 
     .nav-drawer {
       position: fixed;
@@ -332,7 +363,7 @@
       left: 14px;
       width: min(300px, calc(100vw - 28px));
       z-index: 46;
-      display: none;
+      display: flex;
       flex-direction: column;
       gap: 4px;
       padding: 12px;
@@ -341,9 +372,19 @@
       backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-8px) scale(0.98);
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(.22, 1, .36, 1), visibility 0.22s ease;
     }
 
-    .nav-drawer.open { display: flex; }
+    .nav-drawer.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
 
     .nav-drawer a,
     .drawer-action {
@@ -470,7 +511,7 @@
       margin: 0;
       font-size: clamp(2.1rem, 8.5vw, 3.8rem);
       line-height: 0.98;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
       text-transform: uppercase;
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
     }
@@ -548,12 +589,14 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 14px;
+      padding-left: 10px;
+      border-left: 2px solid var(--cyan);
     }
 
     .sec-head h2 {
       margin: 0;
       font-size: 1.35rem;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
@@ -565,6 +608,7 @@
       text-transform: uppercase;
     }
 
+    /* Bento Telemetry Grid */
     .telemetry-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -579,15 +623,28 @@
       background: var(--panel-solid);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .metric.featured {
+      grid-column: span 2;
+      background:
+        radial-gradient(120% 90% at 100% 0%, rgba(36, 198, 255, 0.18), transparent 60%),
+        var(--panel-solid);
+      border-color: rgba(36, 198, 255, 0.42);
     }
 
     .metric strong {
       display: block;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       color: var(--text);
       margin-bottom: 4px;
+    }
+
+    .metric.featured strong {
+      font-size: 1.9rem;
+      color: var(--cyan);
     }
 
     .metric span {
@@ -709,18 +766,23 @@
       background: var(--panel-solid);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      transition: border-color 0.16s ease, transform 0.16s ease;
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .acc-card[data-status="active"] {
+      border-color: rgba(34, 197, 94, 0.28);
     }
 
     .acc-card:hover {
       border-color: var(--cyan);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
     }
 
     .acc-top {
@@ -1037,7 +1099,15 @@
 
     .archive-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
     .archive-thumb { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
-    .archive-thumb video { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; }
+    .archive-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+      transition: transform 0.45s cubic-bezier(.22, 1, .36, 1);
+    }
+    .archive-card:hover .archive-thumb video { transform: scale(1.04); }
     .archive-thumb::after {
       content: "";
       position: absolute;
@@ -1140,16 +1210,24 @@
       position: fixed;
       inset: 0;
       z-index: 75;
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
       background: rgba(2, 5, 12, 0.86);
       backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
     }
 
     .bg-modal.open,
-    .video-modal.open { display: flex; }
+    .video-modal.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
 
     .bg-modal-card,
     .video-modal-card {
@@ -1163,6 +1241,13 @@
       border-radius: 16px;
       padding: 18px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      transform: translateY(10px) scale(0.985);
+      transition: transform 0.24s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .bg-modal.open .bg-modal-card,
+    .video-modal.open .video-modal-card {
+      transform: translateY(0) scale(1);
     }
 
     /* Backgrounds Hub Wallpaper (background.jpg - original brightness) */
@@ -1181,12 +1266,12 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
     .bg-modal-card.has-wallpaper .bg-link-btn {
-      background: rgba(8, 18, 36, 0.56);
+      background: rgba(8, 18, 36, 0.48);
       backdrop-filter: blur(6px);
       color: #f3f8ff;
     }
     .bg-modal-card.has-wallpaper .admin-item {
-      background: rgba(8, 18, 36, 0.56);
+      background: rgba(8, 18, 36, 0.48);
       backdrop-filter: blur(6px);
     }
 
@@ -1202,7 +1287,7 @@
     }
 
     .bg-modal-card.has-apps-wallpaper .acc-card {
-      background: rgba(6, 14, 28, 0.58);
+      background: rgba(6, 14, 28, 0.44);
       backdrop-filter: blur(6px);
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
@@ -1300,12 +1385,14 @@
 
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* Liquid Glass Icons & Buttons */
+    /* Pointer-Tracked Liquid Glass Icons & Buttons */
     .icon-btn,
     .btn,
     .filter-btn,
     .copy-btn,
     .theme-pill {
+      --mx: 50%;
+      --my: 0%;
       position: relative;
       overflow: hidden;
       backdrop-filter: blur(16px) saturate(165%);
@@ -1326,10 +1413,10 @@
       inset: 0;
       border-radius: inherit;
       background:
-        radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.34) 0%, transparent 58%),
-        linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.22) 48%, transparent 72%);
-      transform: translateX(-65%);
-      transition: transform 0.45s cubic-bezier(.22, 1, .36, 1);
+        radial-gradient(110px 75px at var(--mx) var(--my), rgba(255, 255, 255, 0.42) 0%, transparent 65%),
+        linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.18) 48%, transparent 72%);
+      opacity: 0.75;
+      transition: opacity 0.25s ease;
       pointer-events: none;
     }
 
@@ -1337,12 +1424,12 @@
     .btn:hover::before,
     .filter-btn:hover::before,
     .copy-btn:hover::before {
-      transform: translateX(65%);
+      opacity: 1;
     }
 
     .btn.primary {
       background:
-        radial-gradient(130% 90% at 25% 0%, rgba(255, 255, 255, 0.55) 0%, transparent 60%),
+        radial-gradient(130% 90% at var(--mx) var(--my), rgba(255, 255, 255, 0.55) 0%, transparent 60%),
         linear-gradient(135deg, rgba(22, 119, 255, 0.88), rgba(36, 198, 255, 0.92));
       color: #03101d;
       border: 1px solid rgba(224, 242, 254, 0.65);
@@ -1361,9 +1448,11 @@
   </style>
 </head>
 <body class="gate-locked" data-theme="dark">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- Square Entry Gate -->
   <div class="domain-gate" id="domainGate" role="dialog" aria-modal="true" aria-label="Enter ARA LK Hub">
-    <div class="gate-label">ARA LK • CREATIVE HUB</div>
+    <div class="gate-label">ARA LK • ム CREATIVE HUB</div>
     <button class="start-video-btn" id="startDomainBtn" type="button" aria-label="Start and enter site">
       <video id="gateBtnVideo" class="start-btn-video" autoplay muted loop playsinline preload="auto">
         <source src="60fps.mp4" type="video/mp4" />
@@ -1387,7 +1476,7 @@
   <header class="topbar">
     <div class="brand">
       <img src="ara.creative.jpg" alt="ARA LK Logo" />
-      <span>ARA LK • CREATIVE HUB</span>
+      <span>ARA LK • ム HUB</span>
     </div>
 
     <div class="topbar-controls">
@@ -1423,7 +1512,7 @@
     </div>
 
     <div class="hero-inner">
-      <div class="kicker">— Official Creator Site</div>
+      <div class="kicker">ム // Official Creator Site</div>
       <h1>ARA LK <span>EDITS &amp; CLIPS</span></h1>
       <div class="creator-sub">ARA STATUS • CREATIVE</div>
       <p class="lead">
@@ -1444,13 +1533,13 @@
   <section id="telemetry" class="wrap">
     <div class="sec-head">
       <h2>Creator Telemetry</h2>
-      <p>Archive Snapshot</p>
+      <p>01 // Bento Snapshot</p>
     </div>
     <div class="telemetry-grid">
+      <div class="metric featured"><strong>2.5M+</strong><span>Combined Likes Across Archive</span></div>
+      <div class="metric"><strong>34.1K+</strong><span>Total Followers</span></div>
       <div class="metric"><strong>11</strong><span>Tracked Pages</span></div>
       <div class="metric"><strong>7 / 4</strong><span>Active / Banned</span></div>
-      <div class="metric"><strong>34.1K+</strong><span>Total Followers</span></div>
-      <div class="metric"><strong>2.5M+</strong><span>Combined Likes</span></div>
     </div>
     <div class="status-bar">
       <div class="status-pill">
@@ -1467,7 +1556,7 @@
   <section id="accounts" class="wrap">
     <div class="sec-head">
       <h2>TikTok Pages Archive</h2>
-      <p>Sorted High → Low Likes</p>
+      <p>02 // High → Low Likes</p>
     </div>
 
     <div class="toolbar">
@@ -1588,7 +1677,7 @@
   <section id="apps" class="wrap">
     <div class="sec-head">
       <h2>Admin Apps Vault</h2>
-      <p>Direct Official Links • No Mods</p>
+      <p>03 // Official Links</p>
     </div>
 
     <div class="apps-launcher-card">
@@ -1603,7 +1692,7 @@
   <section id="contact-hub" class="wrap">
     <div class="sec-head">
       <h2>Hub Options</h2>
-      <p>Direct DM • Bots • Backgrounds</p>
+      <p>04 // DM • Bots • BG</p>
     </div>
 
     <div class="contact-hub-grid">
@@ -1669,7 +1758,7 @@
   <section id="archive" class="wrap">
     <div class="sec-head">
       <h2>The Project Archive</h2>
-      <p>Tap Any Card For Live Preview</p>
+      <p>05 // Live Preview</p>
     </div>
 
     <div class="archive-grid">
@@ -1718,7 +1807,7 @@
   <section id="creator-card" class="wrap">
     <div class="sec-head">
       <h2>Creator Identity</h2>
-      <p>Lead • Creative Hub</p>
+      <p>06 // ム Lead</p>
     </div>
 
     <article class="creator-card">
@@ -1997,6 +2086,7 @@
     const openContactDrawerBtn = document.getElementById("openContactDrawerBtn");
     const drawerReplayBtn = document.getElementById("drawerReplayBtn");
 
+    const scrollProgress = document.getElementById("scrollProgress");
     const toast = document.getElementById("toast");
     let toastTimer = null;
 
@@ -2006,6 +2096,28 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), 1700);
     }
+
+    function updateScrollProgress() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      scrollProgress.style.transform = `scaleX(${ratio})`;
+    }
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    updateScrollProgress();
+
+    // Pointer-tracked liquid glass sheen
+    document.querySelectorAll(".icon-btn, .btn, .filter-btn, .copy-btn").forEach((el) => {
+      const updateSpot = (e) => {
+        const rect = el.getBoundingClientRect();
+        const pt = e.touches?.[0] || e;
+        const x = ((pt.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+        const y = ((pt.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+        el.style.setProperty("--mx", `${x.toFixed(1)}%`);
+        el.style.setProperty("--my", `${y.toFixed(1)}%`);
+      };
+      el.addEventListener("pointermove", updateSpot, { passive: true });
+      el.addEventListener("touchstart", updateSpot, { passive: true });
+    });
 
     function applyPersonalDataState() {
       const waCard = document.getElementById("whatsappHubCard");
@@ -2127,7 +2239,6 @@
       syncMusicButton();
     }
 
-    // Skip START gate on refresh if already entered once
     if (localStorage.getItem(GATE_KEY) === "1") {
       domainGate.classList.add("done");
       document.body.classList.remove("gate-locked");
@@ -2208,11 +2319,25 @@
 
     topSnowBtn.addEventListener("click", toggleSnow);
 
-    document.querySelectorAll(".archive-video, .hub-bg-video").forEach((v) => {
+    // Pause offscreen card videos to save mobile/Termux decoding budget
+    const cardVideos = Array.from(document.querySelectorAll(".archive-video, .hub-bg-video"));
+    cardVideos.forEach((v) => {
       v.muted = true;
       v.volume = 0;
-      v.play().catch(() => {});
     });
+
+    if ("IntersectionObserver" in window) {
+      const vidObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const vid = entry.target;
+          if (entry.isIntersecting) vid.play().catch(() => {});
+          else vid.pause();
+        });
+      }, { threshold: 0.15 });
+      cardVideos.forEach((v) => vidObserver.observe(v));
+    } else {
+      cardVideos.forEach((v) => v.play().catch(() => {}));
+    }
 
     const accountsGrid = document.getElementById("accountsGrid");
     const accCards = Array.from(accountsGrid.querySelectorAll(".acc-card"));
