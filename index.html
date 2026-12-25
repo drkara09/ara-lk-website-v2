@@ -1,3 +1,5 @@
+හරි මචං, screenshot එකේ පේන විදිහට Gojo/anime background එක හොඳටම clear වෙන්න ඕන, ඒත් හැම card, metric, status-pill, bot-panel, creator-card, pin-box, search-input, cmd-item, modal, drawer, සහ buttons වලට Clear Liquid Glass effect එක (low blur 4px–7px, transparent tint, crisp rim/specular highlight + pointer sheen) තියෙන්න ඕන.
+මම CSS variables (--panel, --panel-solid) transparent කරලා, හැම container + card + input + modal එකටම clear glass sheen එක දාලා full index.html එක පහළින් දාලා තියෙනවා:
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,20 +31,20 @@
   <style>
     :root {
       --bg: #040811;
-      --panel: rgba(8, 15, 29, 0.56);
-      --panel-solid: rgba(10, 18, 34, 0.72);
-      --border: rgba(120, 205, 255, 0.24);
+      --panel: rgba(12, 24, 46, 0.14);
+      --panel-solid: rgba(12, 24, 46, 0.22);
+      --border: rgba(186, 230, 253, 0.28);
       --text: #f3f8ff;
-      --muted: #a6bddc;
+      --muted: #cfe2f7;
       --cyan: #24c6ff;
       --blue: #1677ff;
     }
 
     body[data-theme="evening"] {
       --bg: #140d1d;
-      --panel: rgba(34, 19, 44, 0.62);
-      --panel-solid: rgba(28, 17, 38, 0.82);
-      --border: rgba(251, 146, 60, 0.34);
+      --panel: rgba(42, 22, 54, 0.18);
+      --panel-solid: rgba(42, 22, 54, 0.28);
+      --border: rgba(254, 215, 170, 0.34);
       --text: #fff7ed;
       --muted: #fed7aa;
       --cyan: #fb923c;
@@ -51,11 +53,11 @@
 
     body[data-theme="light"] {
       --bg: #eaf2ff;
-      --panel: rgba(255, 255, 255, 0.74);
-      --panel-solid: rgba(255, 255, 255, 0.88);
-      --border: rgba(15, 23, 42, 0.16);
+      --panel: rgba(255, 255, 255, 0.26);
+      --panel-solid: rgba(255, 255, 255, 0.38);
+      --border: rgba(255, 255, 255, 0.65);
       --text: #0b1324;
-      --muted: #334155;
+      --muted: #1e293b;
       --cyan: #0284c7;
       --blue: #2563eb;
     }
@@ -110,7 +112,7 @@
       gap: 16px;
       padding: 20px;
       background:
-        radial-gradient(circle at center, rgba(22, 119, 255, 0.14) 0%, rgba(2, 5, 12, 0.96) 72%),
+        radial-gradient(circle at center, rgba(22, 119, 255, 0.14) 0%, rgba(2, 5, 12, 0.94) 72%),
         #02050c;
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
@@ -190,7 +192,7 @@
       color: var(--muted);
     }
 
-    /* Full-page fixed background photo + video */
+    /* Full-page fixed background photo + video (kept clear & visible) */
     .bg-video-wrap {
       position: fixed;
       inset: 0;
@@ -208,7 +210,7 @@
       object-position: center;
       display: block;
       z-index: 0;
-      filter: brightness(0.65) saturate(1.1);
+      filter: brightness(0.86) saturate(1.14);
     }
 
     .bg-video {
@@ -227,19 +229,19 @@
       z-index: -1;
       pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(4, 8, 17, 0.88) 0%, rgba(4, 8, 17, 0.58) 55%, rgba(4, 8, 17, 0.42) 100%),
-        linear-gradient(180deg, rgba(4, 8, 17, 0.45) 0%, rgba(4, 8, 17, 0.78) 65%, rgba(4, 8, 17, 0.92) 100%);
+        linear-gradient(90deg, rgba(4, 8, 17, 0.42) 0%, rgba(4, 8, 17, 0.16) 55%, rgba(4, 8, 17, 0.12) 100%),
+        linear-gradient(180deg, rgba(4, 8, 17, 0.14) 0%, rgba(4, 8, 17, 0.28) 65%, rgba(4, 8, 17, 0.52) 100%);
       transition: background 0.3s ease;
     }
 
     body[data-theme="evening"] .bg-overlay {
       background:
-        linear-gradient(90deg, rgba(20, 13, 29, 0.88) 0%, rgba(48, 22, 42, 0.56) 55%, rgba(251, 146, 60, 0.16) 100%),
-        linear-gradient(180deg, rgba(20, 13, 29, 0.45) 0%, rgba(20, 13, 29, 0.82) 70%, rgba(20, 13, 29, 0.94) 100%);
+        linear-gradient(90deg, rgba(20, 13, 29, 0.45) 0%, rgba(48, 22, 42, 0.2) 55%, rgba(251, 146, 60, 0.08) 100%),
+        linear-gradient(180deg, rgba(20, 13, 29, 0.16) 0%, rgba(20, 13, 29, 0.45) 100%);
     }
 
     body[data-theme="light"] .bg-overlay {
-      background: linear-gradient(180deg, rgba(234, 242, 255, 0.68) 0%, rgba(234, 242, 255, 0.88) 100%);
+      background: linear-gradient(180deg, rgba(234, 242, 255, 0.26) 0%, rgba(234, 242, 255, 0.45) 100%);
     }
 
     .snow-layer {
@@ -267,6 +269,39 @@
       100% { transform: translate3d(calc(var(--drift, 18px) * -0.4), 108vh, 0); }
     }
 
+    /* Universal Clear Glass Surface (low blur so background stays sharp) */
+    .glass-clear {
+      --mx: 50%;
+      --my: 0%;
+      position: relative;
+      overflow: hidden;
+      background: var(--panel-solid);
+      backdrop-filter: blur(5px) saturate(135%);
+      -webkit-backdrop-filter: blur(5px) saturate(135%);
+      border: 1px solid var(--border);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .glass-clear::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(140px 95px at var(--mx) var(--my), rgba(255, 255, 255, 0.24) 0%, transparent 68%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 38%, rgba(36, 198, 255, 0.08) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glass-clear > * {
+      position: relative;
+      z-index: 1;
+    }
+
     /* Topbar (swapped: controls on left, brand on right) */
     .topbar {
       position: sticky;
@@ -278,13 +313,14 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 14px;
-      background: rgba(4, 8, 17, 0.76);
-      backdrop-filter: blur(14px);
+      background: rgba(8, 16, 32, 0.28);
+      backdrop-filter: blur(6px) saturate(135%);
+      -webkit-backdrop-filter: blur(6px) saturate(135%);
       border-bottom: 1px solid var(--border);
     }
 
     body[data-theme="light"] .topbar {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.35);
     }
 
     .brand {
@@ -295,6 +331,7 @@
       font-size: 0.78rem;
       letter-spacing: 0.08em;
       white-space: nowrap;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
 
     .brand img {
@@ -317,7 +354,7 @@
       height: 40px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: rgba(12, 22, 42, 0.78);
+      background: rgba(12, 24, 46, 0.24);
       color: var(--text);
       display: inline-flex;
       align-items: center;
@@ -329,14 +366,14 @@
     }
 
     body[data-theme="light"] .icon-btn {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.35);
     }
 
     .icon-btn:hover,
     .icon-btn[aria-expanded="true"] {
       border-color: var(--cyan);
-      background: rgba(36, 198, 255, 0.18);
-      box-shadow: 0 0 18px rgba(36, 198, 255, 0.22);
+      background: rgba(36, 198, 255, 0.2);
+      box-shadow: 0 0 18px rgba(36, 198, 255, 0.25);
     }
 
     .menu-backdrop {
@@ -346,8 +383,8 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      background: rgba(2, 5, 12, 0.58);
-      backdrop-filter: blur(6px);
+      background: rgba(2, 5, 12, 0.28);
+      backdrop-filter: blur(3px);
       transition: opacity 0.22s ease, visibility 0.22s ease;
     }
 
@@ -368,10 +405,11 @@
       gap: 4px;
       padding: 12px;
       border-radius: 16px;
-      background: var(--panel-solid);
-      backdrop-filter: blur(18px);
+      background: rgba(10, 20, 38, 0.42);
+      backdrop-filter: blur(8px) saturate(140%);
+      -webkit-backdrop-filter: blur(8px) saturate(140%);
       border: 1px solid var(--border);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 20px 48px rgba(0, 0, 0, 0.42);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -404,17 +442,18 @@
       text-transform: uppercase;
       cursor: pointer;
       text-align: left;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
     }
 
     .nav-drawer a:hover,
     .drawer-action:hover {
       border-color: rgba(36, 198, 255, 0.45);
-      background: rgba(36, 198, 255, 0.14);
+      background: rgba(36, 198, 255, 0.16);
     }
 
     .drawer-divider {
       height: 1px;
-      background: rgba(120, 205, 255, 0.18);
+      background: rgba(186, 230, 253, 0.25);
       margin: 6px 0;
     }
 
@@ -448,8 +487,9 @@
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--panel-solid);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(6px) saturate(140%);
+      -webkit-backdrop-filter: blur(6px) saturate(140%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 24px rgba(0, 0, 0, 0.28);
     }
 
     .theme-thumb {
@@ -505,6 +545,7 @@
       color: var(--cyan);
       margin-bottom: 10px;
       font-weight: 700;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
 
     h1 {
@@ -513,7 +554,7 @@
       line-height: 0.98;
       letter-spacing: -0.03em;
       text-transform: uppercase;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.72);
     }
 
     h1 span { display: block; color: var(--cyan); }
@@ -524,8 +565,9 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--text);
-      opacity: 0.9;
+      opacity: 0.95;
       font-weight: 700;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
 
     .lead {
@@ -534,6 +576,7 @@
       font-size: 0.94rem;
       line-height: 1.55;
       max-width: 560px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
 
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -543,7 +586,7 @@
       align-items: center;
       gap: 6px;
       padding: 10px 14px;
-      border-radius: 8px;
+      border-radius: 10px;
       text-decoration: none;
       font-size: 0.76rem;
       font-weight: 800;
@@ -552,7 +595,6 @@
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--text);
-      backdrop-filter: blur(10px);
       cursor: pointer;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
@@ -560,9 +602,9 @@
     .btn:hover { transform: translateY(-1px); border-color: var(--cyan); }
 
     .btn.primary {
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      background: linear-gradient(135deg, rgba(22, 119, 255, 0.82), rgba(36, 198, 255, 0.88));
       color: #03101d;
-      border: none;
+      border: 1px solid rgba(224, 242, 254, 0.65);
     }
 
     .scroll-hint {
@@ -572,6 +614,7 @@
       letter-spacing: 0.2em;
       color: var(--muted);
       text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
     .wrap {
@@ -591,6 +634,7 @@
       margin-bottom: 14px;
       padding-left: 10px;
       border-left: 2px solid var(--cyan);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
 
     .sec-head h2 {
@@ -620,9 +664,6 @@
     }
 
     .metric {
-      background: var(--panel-solid);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 15px;
     }
@@ -630,9 +671,9 @@
     .metric.featured {
       grid-column: span 2;
       background:
-        radial-gradient(120% 90% at 100% 0%, rgba(36, 198, 255, 0.18), transparent 60%),
+        radial-gradient(120% 90% at 100% 0%, rgba(36, 198, 255, 0.22), transparent 60%),
         var(--panel-solid);
-      border-color: rgba(36, 198, 255, 0.42);
+      border-color: rgba(186, 230, 253, 0.45);
     }
 
     .metric strong {
@@ -640,6 +681,7 @@
       font-size: 1.5rem;
       color: var(--text);
       margin-bottom: 4px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
     }
 
     .metric.featured strong {
@@ -669,10 +711,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--panel-solid);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 11px 14px;
       font-size: 0.78rem;
     }
@@ -703,10 +742,9 @@
 
     .filter-btn {
       background: var(--panel-solid);
-      backdrop-filter: blur(10px);
       color: var(--muted);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 7px 12px;
       font-size: 0.72rem;
       font-weight: 700;
@@ -717,8 +755,8 @@
 
     .filter-btn.active {
       color: #03101d;
-      background: var(--cyan);
-      border-color: var(--cyan);
+      background: rgba(36, 198, 255, 0.92);
+      border-color: rgba(224, 242, 254, 0.75);
     }
 
     .search-wrap {
@@ -732,10 +770,11 @@
     .search-input {
       width: 100%;
       padding: 8px 11px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--panel-solid);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(5px) saturate(135%);
+      -webkit-backdrop-filter: blur(5px) saturate(135%);
       color: var(--text);
       font-size: 0.78rem;
       outline: none;
@@ -750,6 +789,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       white-space: nowrap;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
     }
 
     .accounts-grid {
@@ -763,9 +803,6 @@
     }
 
     .acc-card {
-      background: var(--panel-solid);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
       display: flex;
@@ -776,13 +813,13 @@
     }
 
     .acc-card[data-status="active"] {
-      border-color: rgba(34, 197, 94, 0.28);
+      border-color: rgba(74, 222, 128, 0.35);
     }
 
     .acc-card:hover {
       border-color: var(--cyan);
       transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
     }
 
     .acc-top {
@@ -804,6 +841,7 @@
       font-size: 0.92rem;
       color: var(--text);
       word-break: break-word;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
     }
 
     .badge {
@@ -814,20 +852,21 @@
       padding: 3px 8px;
       border-radius: 999px;
       white-space: nowrap;
+      backdrop-filter: blur(4px);
     }
 
     .badge.active-acc {
       color: #166534;
-      background: rgba(34, 197, 94, 0.2);
-      border: 1px solid rgba(34, 197, 94, 0.48);
+      background: rgba(34, 197, 94, 0.24);
+      border: 1px solid rgba(34, 197, 94, 0.55);
     }
 
     body:not([data-theme="light"]) .badge.active-acc { color: #bbf7d0; }
 
     .badge.banned-acc {
       color: #991b1b;
-      background: rgba(239, 68, 68, 0.22);
-      border: 1px solid rgba(239, 68, 68, 0.52);
+      background: rgba(239, 68, 68, 0.24);
+      border: 1px solid rgba(239, 68, 68, 0.58);
     }
 
     body:not([data-theme="light"]) .badge.banned-acc { color: #fecaca; }
@@ -836,6 +875,7 @@
       font-size: 0.78rem;
       color: var(--cyan);
       font-weight: 600;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
     }
 
     .acc-note {
@@ -843,6 +883,7 @@
       font-size: 0.8rem;
       color: var(--muted);
       line-height: 1.45;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
     }
 
     .acc-footer {
@@ -852,7 +893,7 @@
       flex-wrap: wrap;
       gap: 8px;
       padding-top: 6px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(186, 230, 253, 0.2);
     }
 
     .acc-links {
@@ -878,9 +919,6 @@
       gap: 14px;
       padding: 16px;
       border-radius: 14px;
-      background: var(--panel-solid);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
     }
 
     .apps-launcher-card h3 {
@@ -897,9 +935,6 @@
     }
 
     .bot-panel {
-      background: var(--panel-solid);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
       margin-top: 14px;
@@ -932,7 +967,8 @@
     }
 
     .cmd-item {
-      background: var(--panel);
+      background: rgba(12, 24, 46, 0.24);
+      backdrop-filter: blur(4px);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
@@ -975,17 +1011,18 @@
       gap: 10px;
       text-decoration: none;
       color: #f3f8ff;
-      background: rgba(6, 13, 27, 0.72);
+      background: rgba(10, 20, 38, 0.24);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 15px;
       transition: transform 0.16s ease, border-color 0.16s ease;
       cursor: pointer;
       text-align: left;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 10px 24px rgba(0, 0, 0, 0.28);
     }
 
     .hub-option.not-supported {
-      opacity: 0.7;
+      opacity: 0.72;
       cursor: not-allowed;
     }
 
@@ -996,8 +1033,8 @@
       height: 100%;
       object-fit: cover;
       object-position: center 48%;
-      opacity: 0.92;
-      filter: contrast(1.06) saturate(1.12);
+      opacity: 0.94;
+      filter: contrast(1.06) saturate(1.14);
       pointer-events: none;
       z-index: 0;
     }
@@ -1007,8 +1044,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(4, 8, 17, 0.84) 0%, rgba(4, 8, 17, 0.52) 60%, rgba(4, 8, 17, 0.22) 100%),
-        linear-gradient(180deg, rgba(4, 8, 17, 0.12) 0%, rgba(4, 8, 17, 0.82) 100%);
+        linear-gradient(90deg, rgba(4, 8, 17, 0.45) 0%, rgba(4, 8, 17, 0.18) 60%, rgba(4, 8, 17, 0.08) 100%),
+        linear-gradient(180deg, rgba(4, 8, 17, 0.06) 0%, rgba(4, 8, 17, 0.48) 100%);
       pointer-events: none;
       z-index: 1;
     }
@@ -1038,26 +1075,26 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #03101d;
-      background: var(--cyan);
+      background: rgba(36, 198, 255, 0.92);
       padding: 3px 8px;
       border-radius: 999px;
     }
 
     .hub-chip.alt {
-      color: #bae6fd;
-      background: rgba(22, 119, 255, 0.28);
-      border: 1px solid rgba(36, 198, 255, 0.38);
+      color: #e0f2fe;
+      background: rgba(22, 119, 255, 0.34);
+      border: 1px solid rgba(186, 230, 253, 0.45);
     }
 
     .hub-option h3 { margin: 0; font-size: 1rem; color: #fff; letter-spacing: 0.03em; }
-    .hub-option p { margin: 0; font-size: 0.8rem; color: #cbd5e1; line-height: 1.45; }
+    .hub-option p { margin: 0; font-size: 0.8rem; color: #e2e8f0; line-height: 1.45; }
     .hub-action { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--cyan); }
 
     .copy-btn {
       padding: 6px 10px;
-      border-radius: 7px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: rgba(36, 198, 255, 0.14);
+      background: rgba(36, 198, 255, 0.16);
       color: var(--cyan);
       font-size: 0.68rem;
       font-weight: 800;
@@ -1068,9 +1105,9 @@
     }
 
     .copy-btn.copied {
-      background: rgba(34, 197, 94, 0.22);
-      border-color: rgba(34, 197, 94, 0.55);
-      color: #16a34a;
+      background: rgba(34, 197, 94, 0.28);
+      border-color: rgba(34, 197, 94, 0.65);
+      color: #bbf7d0;
     }
 
     .copy-btn:disabled {
@@ -1086,7 +1123,7 @@
       aspect-ratio: 16 / 9;
       min-height: 185px;
       max-height: 280px;
-      background: rgba(6, 13, 27, 0.72);
+      background: rgba(10, 20, 38, 0.24);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
@@ -1095,6 +1132,7 @@
       justify-content: flex-end;
       cursor: pointer;
       transition: transform 0.16s ease, border-color 0.16s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 10px 24px rgba(0, 0, 0, 0.28);
     }
 
     .archive-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
@@ -1112,8 +1150,8 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(4, 8, 17, 0.86) 0%, rgba(4, 8, 17, 0.56) 58%, rgba(4, 8, 17, 0.25) 100%),
-        linear-gradient(180deg, rgba(4, 8, 17, 0.08) 0%, rgba(4, 8, 17, 0.84) 100%);
+      background: linear-gradient(90deg, rgba(4, 8, 17, 0.46) 0%, rgba(4, 8, 17, 0.18) 58%, rgba(4, 8, 17, 0.08) 100%),
+        linear-gradient(180deg, rgba(4, 8, 17, 0.04) 0%, rgba(4, 8, 17, 0.52) 100%);
       pointer-events: none;
     }
 
@@ -1143,9 +1181,9 @@
     }
 
     .archive-body h3 { margin: 0; font-size: 1.06rem; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95); }
-    .archive-body p { margin: 0; font-size: 0.82rem; line-height: 1.4; color: #e0f2fe; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95); }
+    .archive-body p { margin: 0; font-size: 0.82rem; line-height: 1.4; color: #f0f9ff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95); }
     .archive-actions { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
-    .archive-link { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--cyan); text-decoration: none; }
+    .archive-link { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--cyan); text-decoration: none; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
 
     /* Creator Identity Card */
     .creator-card {
@@ -1154,10 +1192,6 @@
       gap: 14px;
       padding: 14px 16px;
       border-radius: 16px;
-      background: var(--panel-solid);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
     }
 
     .creator-avatar {
@@ -1178,9 +1212,6 @@
     .creator-lock-btn { width: 100%; justify-content: center; padding: 13px 16px; border-radius: 12px; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: none; }
 
     .pin-box {
-      background: var(--panel-solid);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
       margin-top: 10px;
@@ -1192,9 +1223,10 @@
       flex: 1 1 160px;
       max-width: 240px;
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      background: var(--panel);
+      background: rgba(12, 24, 46, 0.25);
+      backdrop-filter: blur(5px);
       color: var(--text);
       font-size: 0.9rem;
       letter-spacing: 0.22em;
@@ -1202,7 +1234,7 @@
     }
 
     .pin-input:focus { border-color: var(--cyan); }
-    .pin-err { margin: 8px 0 0; font-size: 0.76rem; color: #ef4444; min-height: 1.1em; }
+    .pin-err { margin: 8px 0 0; font-size: 0.76rem; color: #fca5a5; min-height: 1.1em; }
     .pin-box[hidden] { display: none; }
 
     .bg-modal,
@@ -1214,8 +1246,8 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(2, 5, 12, 0.86);
-      backdrop-filter: blur(12px);
+      background: rgba(2, 5, 12, 0.36);
+      backdrop-filter: blur(4px);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -1236,11 +1268,13 @@
       max-width: 580px;
       max-height: 88vh;
       overflow-y: auto;
-      background: var(--panel-solid);
+      background: rgba(10, 20, 38, 0.38);
+      backdrop-filter: blur(7px) saturate(140%);
+      -webkit-backdrop-filter: blur(7px) saturate(140%);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 24px 60px rgba(0, 0, 0, 0.42);
       transform: translateY(10px) scale(0.985);
       transition: transform 0.24s cubic-bezier(.22, 1, .36, 1);
     }
@@ -1254,7 +1288,7 @@
     .bg-modal-card.has-wallpaper {
       background: url("background.jpg") center / cover no-repeat #071124;
       color: #f3f8ff;
-      border-color: rgba(36, 198, 255, 0.42);
+      border-color: rgba(186, 230, 253, 0.45);
     }
 
     .bg-modal-card.has-wallpaper .bg-modal-head h3,
@@ -1266,20 +1300,20 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
     .bg-modal-card.has-wallpaper .bg-link-btn {
-      background: rgba(8, 18, 36, 0.48);
-      backdrop-filter: blur(6px);
+      background: rgba(8, 18, 36, 0.26);
+      backdrop-filter: blur(4px);
       color: #f3f8ff;
     }
     .bg-modal-card.has-wallpaper .admin-item {
-      background: rgba(8, 18, 36, 0.48);
-      backdrop-filter: blur(6px);
+      background: rgba(8, 18, 36, 0.26);
+      backdrop-filter: blur(4px);
     }
 
     /* Admin Apps Vault Wallpaper (adabackground.jpg - original brightness, no dark overlay) */
     .bg-modal-card.has-apps-wallpaper {
       background: url("adabackground.jpg") center / cover no-repeat #071124;
       color: #f3f8ff;
-      border-color: rgba(36, 198, 255, 0.42);
+      border-color: rgba(186, 230, 253, 0.45);
     }
 
     .bg-modal-card.has-apps-wallpaper .bg-modal-head h3 {
@@ -1287,16 +1321,16 @@
     }
 
     .bg-modal-card.has-apps-wallpaper .acc-card {
-      background: rgba(6, 14, 28, 0.44);
-      backdrop-filter: blur(6px);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+      background: rgba(6, 14, 28, 0.24);
+      backdrop-filter: blur(4px);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
     }
 
     .video-modal-player {
       width: 100%;
       max-height: 56vh;
       border-radius: 12px;
-      background: #02050c;
+      background: rgba(2, 5, 12, 0.6);
       border: 1px solid var(--border);
       object-fit: contain;
       display: block;
@@ -1305,11 +1339,12 @@
 
     .video-modal-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .bg-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-    .bg-modal-head h3 { margin: 0; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .bg-modal-head h3 { margin: 0; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.06em; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85); }
 
     .close-modal-btn {
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(4px);
       color: var(--text);
       border-radius: 8px;
       padding: 6px 10px;
@@ -1318,7 +1353,7 @@
       cursor: pointer;
     }
 
-    .bg-intro { margin: 0 0 14px; font-size: 0.84rem; color: var(--muted); line-height: 1.55; }
+    .bg-intro { margin: 0 0 14px; font-size: 0.84rem; color: var(--muted); line-height: 1.55; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85); }
     .bg-links { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 18px; }
 
     .bg-link-btn {
@@ -1333,7 +1368,7 @@
       font-size: 0.8rem;
       font-weight: 700;
       border: 1px solid var(--border);
-      background: rgba(22, 119, 255, 0.14);
+      background: rgba(22, 119, 255, 0.18);
     }
 
     .bg-link-btn:hover { border-color: var(--cyan); }
@@ -1343,14 +1378,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--panel);
+      background: rgba(12, 24, 46, 0.25);
+      backdrop-filter: blur(4px);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 14px;
       margin-bottom: 8px;
     }
 
-    .contact-pill.not-supported { opacity: 0.65; }
+    .contact-pill.not-supported { opacity: 0.68; }
 
     .contact-pill-link { display: flex; flex-direction: column; gap: 2px; text-decoration: none; flex: 1; min-width: 0; }
     .contact-pill-label { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text); }
@@ -1359,7 +1395,7 @@
     .admins-title { margin: 0 0 10px; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); font-weight: 800; }
     .admin-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
 
-    .admin-item { padding: 11px 13px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border); }
+    .admin-item { padding: 11px 13px; border-radius: 10px; background: rgba(12, 24, 46, 0.25); border: 1px solid var(--border); }
     .admin-item strong { display: block; font-size: 0.88rem; color: var(--text); margin-bottom: 2px; }
     .admin-item span { display: block; font-size: 0.74rem; color: var(--cyan); margin-bottom: 3px; }
     .admin-item p { margin: 0; font-size: 0.76rem; color: var(--muted); }
@@ -1372,7 +1408,8 @@
       z-index: 95;
       padding: 9px 15px;
       border-radius: 999px;
-      background: rgba(8, 18, 36, 0.94);
+      background: rgba(8, 18, 36, 0.78);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--cyan);
       color: #e0f2fe;
       font-size: 0.76rem;
@@ -1385,23 +1422,21 @@
 
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* Pointer-Tracked Liquid Glass Icons & Buttons */
+    /* Pointer-Tracked Clear Liquid Glass Icons & Buttons */
     .icon-btn,
     .btn,
     .filter-btn,
-    .copy-btn,
-    .theme-pill {
+    .copy-btn {
       --mx: 50%;
       --my: 0%;
       position: relative;
       overflow: hidden;
-      backdrop-filter: blur(16px) saturate(165%);
-      -webkit-backdrop-filter: blur(16px) saturate(165%);
+      backdrop-filter: blur(6px) saturate(145%);
+      -webkit-backdrop-filter: blur(6px) saturate(145%);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.42),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-        inset 0 0 14px rgba(36, 198, 255, 0.14),
-        0 10px 24px rgba(0, 0, 0, 0.36);
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+        0 8px 20px rgba(0, 0, 0, 0.26);
     }
 
     .icon-btn::before,
@@ -1414,7 +1449,7 @@
       border-radius: inherit;
       background:
         radial-gradient(110px 75px at var(--mx) var(--my), rgba(255, 255, 255, 0.42) 0%, transparent 65%),
-        linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.18) 48%, transparent 72%);
+        linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.16) 48%, transparent 72%);
       opacity: 0.75;
       transition: opacity 0.25s ease;
       pointer-events: none;
@@ -1430,9 +1465,9 @@
     .btn.primary {
       background:
         radial-gradient(130% 90% at var(--mx) var(--my), rgba(255, 255, 255, 0.55) 0%, transparent 60%),
-        linear-gradient(135deg, rgba(22, 119, 255, 0.88), rgba(36, 198, 255, 0.92));
+        linear-gradient(135deg, rgba(22, 119, 255, 0.82), rgba(36, 198, 255, 0.88));
       color: #03101d;
-      border: 1px solid rgba(224, 242, 254, 0.65);
+      border: 1px solid rgba(224, 242, 254, 0.7);
     }
 
     body[data-theme="light"] .icon-btn,
@@ -1443,7 +1478,7 @@
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.85),
         inset 0 -1px 0 rgba(15, 23, 42, 0.12),
-        0 8px 20px rgba(15, 23, 42, 0.12);
+        0 8px 20px rgba(15, 23, 42, 0.14);
     }
   </style>
 </head>
@@ -1536,17 +1571,17 @@
       <p>01 // Bento Snapshot</p>
     </div>
     <div class="telemetry-grid">
-      <div class="metric featured"><strong>2.5M+</strong><span>Combined Likes Across Archive</span></div>
-      <div class="metric"><strong>34.1K+</strong><span>Total Followers</span></div>
-      <div class="metric"><strong>11</strong><span>Tracked Pages</span></div>
-      <div class="metric"><strong>7 / 4</strong><span>Active / Banned</span></div>
+      <div class="metric glass-clear featured"><strong>2.5M+</strong><span>Combined Likes Across Archive</span></div>
+      <div class="metric glass-clear"><strong>34.1K+</strong><span>Total Followers</span></div>
+      <div class="metric glass-clear"><strong>11</strong><span>Tracked Pages</span></div>
+      <div class="metric glass-clear"><strong>7 / 4</strong><span>Active / Banned</span></div>
     </div>
     <div class="status-bar">
-      <div class="status-pill">
+      <div class="status-pill glass-clear">
         <span class="status-dot green"></span>
         <div><strong>Active Main Hub:</strong> <span>@ara.lk &amp; ARAZZ (184.3K likes)</span></div>
       </div>
-      <div class="status-pill">
+      <div class="status-pill glass-clear">
         <span class="status-dot red"></span>
         <div><strong>Archive Log:</strong> <span>4 Banned pages tracked (appeal/history)</span></div>
       </div>
@@ -1572,7 +1607,7 @@
     </div>
 
     <div class="accounts-grid" id="accountsGrid">
-      <article class="acc-card" data-status="banned" data-likes="236800" data-followers="8715">
+      <article class="acc-card glass-clear" data-status="banned" data-likes="236800" data-followers="8715">
         <div>
           <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#1</span>ARA</span><span class="badge banned-acc">Banned</span></div>
           <div class="acc-meta">8,715 Followers • 236.8K Likes</div>
@@ -1581,7 +1616,7 @@
         <div class="acc-footer"><span class="acc-log-tag">Legacy Archive</span><button class="copy-btn" type="button" data-copy="ARA (Banned - 236.8K Likes)">Copy</button></div>
       </article>
 
-      <article class="acc-card" data-status="active" data-likes="184300" data-followers="6603">
+      <article class="acc-card glass-clear" data-status="active" data-likes="184300" data-followers="6603">
         <div>
           <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#2</span>ARAZZ</span><span class="badge active-acc">Active</span></div>
           <div class="acc-meta">6,603 Followers • 184.3K Likes</div>
@@ -1590,7 +1625,7 @@
         <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="ARAZZ">Copy</button></div>
       </article>
 
-      <article class="acc-card" data-status="active" data-likes="134600" data-followers="3087">
+      <article class="acc-card glass-clear" data-status="active" data-likes="134600" data-followers="3087">
         <div>
           <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#3</span>The Ara</span><span class="badge active-acc">Active</span></div>
           <div class="acc-meta">3,087 Followers • 134.6K Likes</div>
@@ -1599,7 +1634,7 @@
         <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="The Ara">Copy</button></div>
       </article>
 
-      <article class="acc-card" data-status="active" data-likes="100200" data-followers="6648">
+      <article class="acc-card glass-clear" data-status="active" data-likes="100200" data-followers="6648">
         <div>
           <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#4</span>ARAZz 🖤</span><span class="badge active-acc">Active</span></div>
           <div class="acc-meta">6,648 Followers • 100.2K Likes</div>
@@ -1608,7 +1643,7 @@
         <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="ARAZz">Copy</button></div>
       </article>
 
-      <article class="acc-card" data-status="active" data-likes="77500" data-followers="1542">
+      <article class="acc-card glass-clear" data-status="active" data-likes="77500" data-followers="1542">
         <div>
           <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#5</span>ARA</span><span class="badge active-acc">Active</span></div>
           <div class="acc-meta">1,542 Followers • 77.5K Likes</div>
@@ -1617,7 +1652,7 @@
         <div class="acc-footer"><span class="acc-log-tag">Main Hub</span><button class="copy-btn" type="button" data-copy="@ara.lk">Copy</button></div>
       </article>
 
-      <article class="acc-card" data-status="active" data-likes="55100" data-followers="1568">
+      <article class="acc-card glass-clear" data-status="active" data-likes="55100" data-followers="1568">
         <div>
           <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#6</span>SEVII - Q</span><span class="badge active-acc">Active</span></div>
           <div class="acc-meta">1,568 Followers • 55.1K Likes</div>
@@ -1626,7 +1661,7 @@
         <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="SEVII - Q">Copy</button></div>
       </article>
 
-      <article class="acc-card" data-status="active" data-likes="54300" data-followers="1575">
+      <article class="acc-card glass-clear" data-status="active" data-likes="54300" data-followers="1575">
         <div>
           <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#7</span>SEVII - Q</span><span class="badge active-acc">Active</span></div>
           <div class="acc-meta">1,575 Followers • 54.3K Likes</div>
@@ -1635,7 +1670,7 @@
         <div class="acc-footer"><span class="acc-log-tag">Backup</span><button class="copy-btn" type="button" data-copy="SEVII - Q Backup">Copy</button></div>
       </article>
 
-      <article class="acc-card" data-status="banned" data-likes="50400" data-followers="2602">
+      <article class="acc-card glass-clear" data-status="banned" data-likes="50400" data-followers="2602">
         <div>
           <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#8</span>Methuz LK</span><span class="badge banned-acc">Banned</span></div>
           <div class="acc-meta">2,602 Followers • 50.4K Likes</div>
@@ -1644,7 +1679,7 @@
         <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="methuz.lk">Copy</button></div>
       </article>
 
-      <article class="acc-card" data-status="banned" data-likes="49000" data-followers="1035">
+      <article class="acc-card glass-clear" data-status="banned" data-likes="49000" data-followers="1035">
         <div>
           <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#9</span>Nora Status</span><span class="badge banned-acc">Banned</span></div>
           <div class="acc-meta">1,035 Followers • 49K Likes</div>
@@ -1653,7 +1688,7 @@
         <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="Nora Status">Copy</button></div>
       </article>
 
-      <article class="acc-card" data-status="banned" data-likes="14500" data-followers="458">
+      <article class="acc-card glass-clear" data-status="banned" data-likes="14500" data-followers="458">
         <div>
           <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#10</span>Thinu Page</span><span class="badge banned-acc">Banned</span></div>
           <div class="acc-meta">458 Followers • 14.5K Likes</div>
@@ -1662,7 +1697,7 @@
         <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="@_thinu_page_">Copy</button></div>
       </article>
 
-      <article class="acc-card" data-status="active" data-likes="12800" data-followers="284">
+      <article class="acc-card glass-clear" data-status="active" data-likes="12800" data-followers="284">
         <div>
           <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#11</span>ARA Quotes</span><span class="badge active-acc">Active</span></div>
           <div class="acc-meta">284 Followers • 12.8K Likes</div>
@@ -1680,7 +1715,7 @@
       <p>03 // Official Links</p>
     </div>
 
-    <div class="apps-launcher-card">
+    <div class="apps-launcher-card glass-clear">
       <div>
         <h3>8 Official Creator &amp; Utility Apps</h3>
         <p>VN, InShot, CapCut, Adobe Lightroom, PixelLab, Telegram, Pinterest &amp; Threads.</p>
@@ -1729,7 +1764,7 @@
       </a>
     </div>
 
-    <div class="bot-panel">
+    <div class="bot-panel glass-clear">
       <div class="bot-panel-head">
         <h3>Bot Quick-Panel • Aяa TεsT Bo† 🖤</h3>
         <a class="btn primary" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener noreferrer">Open Bot ↗</a>
@@ -1810,7 +1845,7 @@
       <p>06 // ム Lead</p>
     </div>
 
-    <article class="creator-card">
+    <article class="creator-card glass-clear">
       <img class="creator-avatar" src="ara.creative.jpg" alt="ARA LK Creator" />
       <div class="creator-info">
         <h3>ARA LK</h3>
@@ -1825,7 +1860,7 @@
       Locked by creator 💭
     </button>
 
-    <div class="pin-box" id="pinGateCard" hidden>
+    <div class="pin-box glass-clear" id="pinGateCard" hidden>
       <p class="acc-note">Enter creator PIN to open private page.</p>
       <form class="pin-row" id="pinForm">
         <input
@@ -1862,7 +1897,7 @@
       </div>
 
       <div class="accounts-grid" id="appsGrid">
-        <article class="acc-card" data-cat="edit">
+        <article class="acc-card glass-clear" data-cat="edit">
           <div>
             <div class="acc-top"><span class="acc-handle">VN Video Editor</span><span class="badge active-acc">Editing</span></div>
             <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
@@ -1877,7 +1912,7 @@
           </div>
         </article>
 
-        <article class="acc-card" data-cat="edit">
+        <article class="acc-card glass-clear" data-cat="edit">
           <div>
             <div class="acc-top"><span class="acc-handle">InShot</span><span class="badge active-acc">Editing</span></div>
             <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
@@ -1892,7 +1927,7 @@
           </div>
         </article>
 
-        <article class="acc-card" data-cat="edit">
+        <article class="acc-card glass-clear" data-cat="edit">
           <div>
             <div class="acc-top"><span class="acc-handle">CapCut</span><span class="badge active-acc">Editing</span></div>
             <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
@@ -1907,7 +1942,7 @@
           </div>
         </article>
 
-        <article class="acc-card" data-cat="edit">
+        <article class="acc-card glass-clear" data-cat="edit">
           <div>
             <div class="acc-top"><span class="acc-handle">Adobe Lightroom</span><span class="badge active-acc">Editing</span></div>
             <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
@@ -1922,7 +1957,7 @@
           </div>
         </article>
 
-        <article class="acc-card" data-cat="edit">
+        <article class="acc-card glass-clear" data-cat="edit">
           <div>
             <div class="acc-top"><span class="acc-handle">PixelLab</span><span class="badge active-acc">Editing</span></div>
             <div class="acc-meta">Android (Google Play)</div>
@@ -1936,7 +1971,7 @@
           </div>
         </article>
 
-        <article class="acc-card" data-cat="util">
+        <article class="acc-card glass-clear" data-cat="util">
           <div>
             <div class="acc-top"><span class="acc-handle">Telegram Messenger</span><span class="badge active-acc">Utilities</span></div>
             <div class="acc-meta">Android (Official) • iOS (Search Store)</div>
@@ -1951,7 +1986,7 @@
           </div>
         </article>
 
-        <article class="acc-card" data-cat="util">
+        <article class="acc-card glass-clear" data-cat="util">
           <div>
             <div class="acc-top"><span class="acc-handle">Pinterest</span><span class="badge active-acc">Utilities</span></div>
             <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
@@ -1966,7 +2001,7 @@
           </div>
         </article>
 
-        <article class="acc-card" data-cat="util">
+        <article class="acc-card glass-clear" data-cat="util">
           <div>
             <div class="acc-top"><span class="acc-handle">Threads</span><span class="badge active-acc">Utilities</span></div>
             <div class="acc-meta">Android (Google Play) • iOS (App Store)</div>
@@ -2105,8 +2140,8 @@
     window.addEventListener("scroll", updateScrollProgress, { passive: true });
     updateScrollProgress();
 
-    // Pointer-tracked liquid glass sheen
-    document.querySelectorAll(".icon-btn, .btn, .filter-btn, .copy-btn").forEach((el) => {
+    // Pointer-tracked clear liquid glass sheen across all glass elements
+    document.querySelectorAll(".glass-clear, .icon-btn, .btn, .filter-btn, .copy-btn").forEach((el) => {
       const updateSpot = (e) => {
         const rect = el.getBoundingClientRect();
         const pt = e.touches?.[0] || e;
@@ -2610,3 +2645,4 @@
   </script>
 </body>
 </html>
+
