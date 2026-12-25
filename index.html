@@ -15,15 +15,16 @@
   <link rel="preload" as="image" href="backsite.jpg" />
   <link rel="preload" as="image" href="background.jpg" />
   <link rel="preload" as="image" href="adabackground.jpg" />
+  <link rel="preload" as="image" href="twlogo.jpg" />
 
   <!-- Open Graph / Social Preview Meta Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ARA LK — Creative Hub" />
-  <meta property="og:description" content="Official creator hub for ARA LK — 34.1K+ followers, 2.5M+ combined likes, TikTok archive, Telegram bot, and Backgrounds admin support." />
+  <meta property="og:description" content="Official creator hub for ARA LK — 34.1K+ followers, 2.5M+ combined likes, TikTok archive, Team Warriors, Telegram bot, and Backgrounds admin support." />
   <meta property="og:image" content="ara.creative.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ARA LK — Creative Hub" />
-  <meta name="twitter:description" content="Viral edits, TikTok page archive, bot tools, and Backgrounds community." />
+  <meta name="twitter:description" content="Viral edits, TikTok page archive, Team Warriors, bot tools, and Backgrounds community." />
   <meta name="twitter:image" content="ara.creative.jpg" />
 
   <style>
@@ -269,7 +270,7 @@
       100% { transform: translate3d(calc(var(--drift, 18px) * -0.4), 108vh, 0); }
     }
 
-    /* Universal Clear Glass Surface (low blur so background stays sharp) */
+    /* Universal Clear Glass Surface */
     .glass-clear {
       --mx: 50%;
       --my: 0%;
@@ -1189,6 +1190,126 @@
     .archive-actions { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
     .archive-link { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--cyan); text-decoration: none; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
 
+    /* Team Warriors Recruitment Section */
+    .warriors-card {
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .warriors-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .warriors-logo {
+      width: 78px;
+      height: 78px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #040811;
+      flex-shrink: 0;
+    }
+
+    .warriors-badge {
+      display: inline-block;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .warriors-info h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .warriors-info p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .warriors-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(186, 230, 253, 0.2);
+    }
+
+    .warriors-meta {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .warriors-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-row label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .form-row input,
+    .form-row textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(12, 24, 46, 0.35);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    body[data-theme="light"] .form-row input,
+    body[data-theme="light"] .form-row textarea {
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .form-row input:focus,
+    .form-row textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    .warriors-form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .warriors-head { flex-direction: column; }
+    }
+
     /* Creator Identity Card */
     .creator-card {
       display: flex;
@@ -1293,7 +1414,6 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Backgrounds Hub Wallpaper */
     .bg-modal-card.has-wallpaper {
       background: url("background.jpg") center / cover no-repeat #071124;
       color: #f3f8ff;
@@ -1318,7 +1438,6 @@
       backdrop-filter: blur(4px);
     }
 
-    /* Admin Apps Vault Wallpaper */
     .bg-modal-card.has-apps-wallpaper {
       background: url("adabackground.jpg") center / cover no-repeat #071124;
       color: #f3f8ff;
@@ -1615,6 +1734,7 @@
     <a href="#contact-hub">Hub Options <span>↗</span></a>
     <button class="drawer-action" id="openContactDrawerBtn" type="button">Contact Admin <span>✉</span></button>
     <a href="#archive">Project Archive <span>↗</span></a>
+    <a href="#team-warriors">Team Warriors <span>⚔️</span></a>
     <a href="#creator-card">Creator <span>↗</span></a>
     <div class="drawer-divider"></div>
     <button class="drawer-action" id="openBgDrawerBtn" type="button">Backgrounds Hub <span>🎐</span></button>
@@ -1637,10 +1757,11 @@
       <div class="creator-sub">ARA STATUS • CREATIVE</div>
       <p class="lead">
         The official creative space for ARA LK — bringing viral edits, TikTok page history,
-        community telemetry, bots, direct official apps, and Backgrounds spaces together.
+        community telemetry, Team Warriors recruitment, bots, direct official apps, and Backgrounds spaces together.
       </p>
       <div class="actions">
         <a class="btn primary" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer">Enter TikTok ↗</a>
+        <a class="btn" href="#team-warriors">Join My Team ⚔️</a>
         <button class="btn" id="openBgHeroBtn" type="button">Backgrounds 🎐</button>
         <button class="btn" id="openAppsHeroBtn" type="button">Admin Apps 📲</button>
         <a class="btn" href="#archive">Project Archive</a>
@@ -1923,11 +2044,38 @@
     </div>
   </section>
 
+  <!-- Team Warriors Section -->
+  <section id="team-warriors" class="wrap">
+    <div class="sec-head">
+      <h2>Team Warriors</h2>
+      <p>06 // Join My Team</p>
+    </div>
+
+    <article class="warriors-card glass-clear">
+      <div class="warriors-head">
+        <img class="warriors-logo" src="twlogo.jpg" alt="Team Warriors Logo" />
+        <div class="warriors-info">
+          <div class="warriors-badge">Official Roster • Open Recruitment</div>
+          <h3>Team Warriors</h3>
+          <p>
+            Edits, clips, pages, and creative coordination karana team ekak. Join wenna kamathi nam
+            palleha details fill karala <strong>ADMIN AVII</strong> (AC Leader of Team Warriors) ge
+            WhatsApp ekata application eka yawanna.
+          </p>
+        </div>
+      </div>
+      <div class="warriors-actions">
+        <button class="btn primary" id="openJoinWarriorsBtn" type="button">Join My Team ↗</button>
+        <span class="warriors-meta">Direct → ADMIN AVII (WhatsApp)</span>
+      </div>
+    </article>
+  </section>
+
   <!-- Creator Identity Card -->
   <section id="creator-card" class="wrap">
     <div class="sec-head">
       <h2>Creator Identity</h2>
-      <p>06 // ム Lead</p>
+      <p>07 // ム Lead</p>
     </div>
 
     <article class="creator-card glass-clear">
@@ -1963,6 +2111,47 @@
       <p class="pin-err" id="pinError" role="alert"></p>
     </div>
   </section>
+
+  <!-- Team Warriors Join Modal -->
+  <div class="bg-modal" id="warriorsModal" role="dialog" aria-modal="true" aria-labelledby="warriorsModalTitle">
+    <div class="bg-modal-card">
+      <div class="bg-modal-head">
+        <h3 id="warriorsModalTitle">Join Team Warriors ⚔️</h3>
+        <button class="close-modal-btn" id="closeWarriorsModalBtn" type="button">✕ Close</button>
+      </div>
+      <p class="bg-intro">
+        Details fill karala submit karanna — <strong>ADMIN AVII (AC LEADER OF TEAM WARRIORS)</strong> ge
+        WhatsApp ekata application message eka ready wela open wenawa.
+      </p>
+
+      <form id="warriorsForm" class="warriors-form">
+        <div class="form-row">
+          <label for="wName">Name *</label>
+          <input id="wName" name="name" type="text" required placeholder="Your name / nickname" />
+        </div>
+
+        <div class="form-row">
+          <label for="wEmail">Email *</label>
+          <input id="wEmail" name="email" type="email" required placeholder="you@example.com" />
+        </div>
+
+        <div class="form-row">
+          <label for="wPhone">Phone Number *</label>
+          <input id="wPhone" name="phone" type="tel" required placeholder="07X XXX XXXX" />
+        </div>
+
+        <div class="form-row">
+          <label for="wDesc">Description / Details *</label>
+          <textarea id="wDesc" name="desc" rows="4" required placeholder="Role (Editor / Admin / Poster), experience, TikTok page link, or extra details..."></textarea>
+        </div>
+
+        <div class="warriors-form-actions">
+          <button class="btn primary" type="submit">Submit to ADMIN AVII WhatsApp ↗</button>
+          <button class="btn" id="copyWarriorsMsgBtn" type="button">Copy Summary</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Admin Apps Vault Modal -->
   <div class="bg-modal" id="appsModal" role="dialog" aria-modal="true" aria-labelledby="appsModalTitle">
@@ -2122,7 +2311,7 @@
     </div>
   </div>
 
-  <!-- Contact Admin Modal (inside index.html) -->
+  <!-- Contact Admin Modal -->
   <div class="bg-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
     <div class="bg-modal-card">
       <div class="bg-modal-head">
@@ -2494,6 +2683,63 @@
 
     pageSearch.addEventListener("input", applyArchiveFilters);
 
+    /* Team Warriors -> ADMIN AVII WhatsApp routing */
+    const WARRIOR_LEADER_WHATSAPP = "94760762468";
+    const WARRIOR_LEADER_NAME = "ADMIN AVII (AC LEADER OF TEAM WARRIORS)";
+
+    const warriorsModal = document.getElementById("warriorsModal");
+    const openJoinWarriorsBtn = document.getElementById("openJoinWarriorsBtn");
+    const closeWarriorsModalBtn = document.getElementById("closeWarriorsModalBtn");
+    const warriorsForm = document.getElementById("warriorsForm");
+    const copyWarriorsMsgBtn = document.getElementById("copyWarriorsMsgBtn");
+
+    function openWarriorsModal() {
+      closeDrawer();
+      warriorsModal.classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeWarriorsModal() {
+      warriorsModal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    function buildWarriorsMessage() {
+      const name = document.getElementById("wName").value.trim();
+      const email = document.getElementById("wEmail").value.trim();
+      const phone = document.getElementById("wPhone").value.trim();
+      const desc = document.getElementById("wDesc").value.trim();
+
+      return [
+        "*TEAM WARRIORS — JOIN REQUEST*",
+        `• To: ${WARRIOR_LEADER_NAME}`,
+        `• Name: ${name || "-"}`,
+        `• Email: ${email || "-"}`,
+        `• Phone: ${phone || "-"}`,
+        `• Description / Details: ${desc || "-"}`
+      ].join("\n");
+    }
+
+    openJoinWarriorsBtn?.addEventListener("click", openWarriorsModal);
+    closeWarriorsModalBtn?.addEventListener("click", closeWarriorsModal);
+    warriorsModal?.addEventListener("click", (e) => {
+      if (e.target === warriorsModal) closeWarriorsModal();
+    });
+
+    copyWarriorsMsgBtn?.addEventListener("click", async () => {
+      await copyText(buildWarriorsMessage());
+    });
+
+    warriorsForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cleanPhone = WARRIOR_LEADER_WHATSAPP.replace(/\D/g, "");
+      const text = encodeURIComponent(buildWarriorsMessage());
+      const url = `https://wa.me/${cleanPhone}?text=${text}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      warriorsForm.reset();
+      closeWarriorsModal();
+    });
+
     const appsModal = document.getElementById("appsModal");
     const openAppsVaultBtn = document.getElementById("openAppsVaultBtn");
     const openAppsHeroBtn = document.getElementById("openAppsHeroBtn");
@@ -2715,6 +2961,7 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeDrawer();
+        closeWarriorsModal();
         closeAppsModal();
         closeContactModal();
         closeBgModal();
