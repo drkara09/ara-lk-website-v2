@@ -2120,6 +2120,36 @@
     </article>
   </section>
 
+  <!-- External Video Hub Card -->
+  <section id="video-hub" class="wrap">
+    <div class="sec-head">
+      <h2>Background Video Hub</h2>
+      <p>05.9 // Clips &amp; Sources</p>
+    </div>
+
+    <article class="warriors-card glass-clear">
+      <div class="warriors-head">
+        <img class="warriors-logo" src="backsite.jpg" alt="ARA LK Video Hub" />
+        <div class="warriors-info">
+          <div class="warriors-badge">External Clips • Direct Picks</div>
+          <h3>ARA LK Video Hub</h3>
+          <p>
+            Edits walata, status backgrounds walata, saha reels walata ganna puluwan free video sites
+            ekama thanakin. Pexels &amp; Pixabay open karanna, nathnam ape hub clip ekama preview karanna.
+          </p>
+        </div>
+      </div>
+      <div class="warriors-actions">
+        <div class="actions">
+          <a class="btn primary" href="https://www.pexels.com/search/videos/neon%20city/" target="_blank" rel="noopener noreferrer">Pexels Clips ↗</a>
+          <a class="btn" href="https://pixabay.com/videos/search/abstract/" target="_blank" rel="noopener noreferrer">Pixabay Clips ↗</a>
+          <button class="btn" type="button" onclick="openVideoPreview({ dataset: { previewSrc: 'backvd.mp4', previewTitle: 'Hub Background Clip', previewUrl: window.location.href } })">▶ Hub Clip</button>
+        </div>
+        <span class="warriors-meta">External Links • No Heavy Autoplay</span>
+      </div>
+    </article>
+  </section>
+
   <!-- Creator Identity Card -->
   <section id="creator-card" class="wrap">
     <div class="sec-head">
@@ -2143,21 +2173,10 @@
     </button>
 
     <div class="pin-box glass-clear" id="pinGateCard" hidden>
-      <p class="acc-note">Enter creator PIN to open private page.</p>
-      <form class="pin-row" id="pinForm">
-        <input
-          class="pin-input"
-          id="pinInput"
-          type="password"
-          inputmode="numeric"
-          maxlength="12"
-          placeholder="••••••••"
-          autocomplete="off"
-          aria-label="Enter PIN"
-        />
-        <button class="btn primary" type="submit">Enter</button>
-      </form>
-      <p class="pin-err" id="pinError" role="alert"></p>
+      <p class="acc-note">Private vault access is protected via Cloudflare Access (Zero Trust) rather than a client-side PIN.</p>
+      <div class="pin-row">
+        <a class="btn primary" href="vault.html">Continue to Vault ↗</a>
+      </div>
     </div>
   </section>
 
@@ -2190,7 +2209,7 @@
 
         <div class="form-row">
           <label for="wDesc">Description / Details *</label>
-          <textarea id="wDesc" name="desc" rows="4" required placeholder="Role (Editor / Admin / Poster), experience, TikTok page link, or extra details..."></textarea>
+          <textarea id="wDesc" name="desc" rows="4" required maxlength="1000" placeholder="Role (Editor / Admin / Poster), experience, TikTok page link, or extra details..."></textarea>
         </div>
 
         <div class="warriors-form-actions">
@@ -2977,38 +2996,15 @@
       closeWarriorsModal();
     });
 
-    const PRIVATE_PIN = "20160530";
-    const VAULT_PAGE = "vault.html";
-    const VAULT_AUTH_KEY = "ara_vault_auth";
-
     const lockedByCreatorBtn = document.getElementById("lockedByCreatorBtn");
-    const pinForm = document.getElementById("pinForm");
-    const pinInput = document.getElementById("pinInput");
-    const pinError = document.getElementById("pinError");
     const pinGateCard = document.getElementById("pinGateCard");
 
     lockedByCreatorBtn.addEventListener("click", () => {
       const nextOpen = pinGateCard.hidden;
       pinGateCard.hidden = !nextOpen;
       lockedByCreatorBtn.setAttribute("aria-expanded", String(nextOpen));
-      if (nextOpen) pinInput.focus();
     });
-
-    pinForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (pinInput.value.trim() === PRIVATE_PIN) {
-        pinError.textContent = "";
-        pinInput.value = "";
-        sessionStorage.setItem(VAULT_AUTH_KEY, "1");
-        showToast("Opening Vault ✓");
-        window.location.href = VAULT_PAGE;
-      } else {
-        pinError.textContent = "Wrong PIN.";
-        pinInput.select();
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
+document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeDrawer();
         closeAppsModal();
