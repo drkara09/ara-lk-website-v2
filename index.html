@@ -1243,17 +1243,20 @@
 
     .warriors-head {
       display: flex;
-      align-items: flex-start;
+      flex-direction: column;
+      align-items: stretch;
       gap: 14px;
     }
 
     .warriors-logo {
-      width: 78px;
-      height: 78px;
-      border-radius: 16px;
+      width: 100%;
+      height: 170px;
+      border-radius: 14px;
       object-fit: cover;
+      object-position: center;
       border: 1px solid var(--border);
       background: #040811;
+      display: block;
       flex-shrink: 0;
     }
 
@@ -1779,7 +1782,7 @@
     <button class="drawer-action" id="openAppsDrawerBtn" type="button">Admin Apps <span>📲</span></button>
     <a href="#contact-hub">Hub Options <span>↗</span></a>
     <button class="drawer-action" id="openContactDrawerBtn" type="button">Contact Admin <span>✉</span></button>
-    <a href="#archive">Project Archive <span>↗</span></a>
+    <a href="#video-hub">Video Hub <span>🎬</span></a>
     <a href="#team-warriors">Team Warriors <span>⚔</span></a>
     <a href="#creator-card">Creator <span>↗</span></a>
     <div class="drawer-divider"></div>
@@ -1810,7 +1813,7 @@
         <a class="btn" href="#team-warriors">Join My Team ⚔</a>
         <button class="btn" id="openBgHeroBtn" type="button">Backgrounds 🎐</button>
         <button class="btn" id="openAppsHeroBtn" type="button">Admin Apps 📲</button>
-        <a class="btn" href="#archive">Project Archive</a>
+        <a class="btn" href="#video-hub">Video Hub 🎬</a>
         <button class="btn" id="openContactHeroBtn" type="button">Contact Admin</button>
       </div>
       <div class="scroll-hint">Scroll to explore<br />↓</div>
@@ -1827,6 +1830,8 @@
       <div class="metric glass-clear"><strong>57.8K</strong><span>Total Followers</span></div>
       <div class="metric glass-clear"><strong>12</strong><span>Tracked Pages</span></div>
       <div class="metric glass-clear"><strong>5 / 3 / 4</strong><span>Active / Sold / Banned</span></div>
+      <div class="metric glass-clear"><strong>473.9K</strong><span>Peak Clip Views</span></div>
+      <div class="metric glass-clear"><strong>1.53M</strong><span>Top Page Likes</span></div>
     </div>
     <div class="status-bar">
       <div class="status-pill glass-clear">
@@ -2045,54 +2050,6 @@
     </div>
   </section>
 
-  <section id="archive" class="wrap">
-    <div class="sec-head">
-      <h2>The Project Archive</h2>
-      <p>05 // Live Preview</p>
-    </div>
-
-    <div class="archive-grid">
-      <article class="archive-card" data-preview-src="gojo.v1.mp4" data-preview-title="01 / Core Edits" data-preview-url="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq">
-        <div class="archive-thumb"><video class="archive-video" autoplay muted loop playsinline preload="metadata"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
-        <div class="archive-body">
-          <span class="archive-tag-pill">01 / Motion VFX</span>
-          <h3>Core Edits</h3>
-          <p>Pushing frames with 120 FPS anime edits and custom audio sync.</p>
-          <div class="archive-actions">
-            <span class="archive-link">▶ Preview</span>
-            <a class="archive-link" href="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Watch Drops ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="archive-card" data-preview-src="gojo.v1.mp4" data-preview-title="02 / Quote Vault" data-preview-url="https://www.facebook.com/share/14xpvWH64PC/">
-        <div class="archive-thumb"><video class="archive-video" autoplay muted loop playsinline preload="metadata"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
-        <div class="archive-body">
-          <span class="archive-tag-pill">02 / Quote Vault</span>
-          <h3>Sinhala // English</h3>
-          <p>Viral status lines, breakup quotes, and aesthetic reel overlays.</p>
-          <div class="archive-actions">
-            <span class="archive-link">▶ Preview</span>
-            <a class="archive-link" href="https://www.facebook.com/share/14xpvWH64PC/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Open Page ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="archive-card" data-preview-src="gojo.v1.mp4" data-preview-title="03 / Telegram Bot" data-preview-url="https://t.me/Arazz_bot_01_bot">
-        <div class="archive-thumb"><video class="archive-video" autoplay muted loop playsinline preload="metadata"><source src="gojo.v1.mp4" type="video/mp4" /></video></div>
-        <div class="archive-body">
-          <span class="archive-tag-pill">03 / Telegram Bot</span>
-          <h3>Bot Hub</h3>
-          <p>Direct media downloader, smart replies, and Backgrounds community tools.</p>
-          <div class="archive-actions">
-            <span class="archive-link">▶ Preview</span>
-            <a class="archive-link" href="https://t.me/Arazz_bot_01_bot" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Open Bot ↗</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
   <!-- Team Warriors Recruitment Section -->
   <section id="team-warriors" class="wrap">
     <div class="sec-head">
@@ -2124,7 +2081,7 @@
   <section id="video-hub" class="wrap">
     <div class="sec-head">
       <h2>Background Video Hub</h2>
-      <p>05.9 // Clips &amp; Sources</p>
+      <p>05 // Clips &amp; Sources</p>
     </div>
 
     <article class="warriors-card glass-clear">
@@ -2142,8 +2099,7 @@
       <div class="warriors-actions">
         <div class="actions">
           <a class="btn primary" href="https://www.pexels.com/search/videos/neon%20city/" target="_blank" rel="noopener noreferrer">Pexels Clips ↗</a>
-          <a class="btn" href="https://pixabay.com/videos/search/abstract/" target="_blank" rel="noopener noreferrer">Pixabay Clips ↗</a>
-          <button class="btn" type="button" onclick="openVideoPreview({ dataset: { previewSrc: 'backvd.mp4', previewTitle: 'Hub Background Clip', previewUrl: window.location.href } })">▶ Hub Clip</button>
+          <a class="btn" href="https://pixabay.com/videos/search/sky%20nature/" target="_blank" rel="noopener noreferrer">Pixabay Clips ↗</a>
         </div>
         <span class="warriors-meta">External Links • No Heavy Autoplay</span>
       </div>
@@ -2901,8 +2857,7 @@
     const adminList = document.getElementById("adminList");
 
     const adminsData = [
-      { name: "ARA LK", role: "Founder & Lead Admin", note: "Main hub, edits, and Backgrounds support." },
-      { name: "ADMIN AVII", role: "AC Leader of Team Warriors", note: "Handles Team Warriors recruitment & applications." }
+      { name: "ARA LK", role: "Founder & Lead Admin", note: "Main hub, edits, and Backgrounds support." }
     ];
 
     adminList.replaceChildren(
