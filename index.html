@@ -16,6 +16,7 @@
   <link rel="preload" as="image" href="background.jpg" />
   <link rel="preload" as="image" href="adabackground.jpg" />
   <link rel="preload" as="image" href="twlogo.jpg" />
+  <link rel="preload" as="image" href="growing.jpg" />
 
   <!-- Open Graph / Social Preview Meta Tags -->
   <meta property="og:type" content="website" />
@@ -1874,6 +1875,223 @@
       color: #fde68a;
     }
 
+
+    /* Growing Hub Full-Page Overlay */
+    .growing-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      overflow-y: auto;
+      background:
+        linear-gradient(180deg, rgba(4, 8, 17, 0.56) 0%, rgba(4, 8, 17, 0.68) 100%),
+        url("growing.jpg") center / cover no-repeat fixed #040811;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .growing-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .growing-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(6, 14, 28, 0.45);
+      backdrop-filter: blur(8px) saturate(145%);
+      -webkit-backdrop-filter: blur(8px) saturate(145%);
+      border-bottom: 1px solid rgba(186, 230, 253, 0.3);
+    }
+
+    .growing-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .growing-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .growing-title {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      line-height: 1.02;
+      color: #fff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+    }
+
+    .growing-title span {
+      color: var(--cyan);
+    }
+
+    .growing-lead {
+      margin: 0 0 18px;
+      color: #e2e8f0;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      max-width: 680px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92);
+    }
+
+    .growing-notice {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 26px;
+      background: rgba(6, 14, 28, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-left: 4px solid var(--cyan);
+      color: #e0f2fe;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .growing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .growing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 960px) {
+      .growing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .pkg-card {
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(8, 18, 36, 0.62);
+      backdrop-filter: blur(8px) saturate(145%);
+      -webkit-backdrop-filter: blur(8px) saturate(145%);
+      border: 1px solid rgba(186, 230, 253, 0.34);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    .pkg-pill {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pkg-card h3 {
+      margin: 8px 0 6px;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .pkg-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    .pkg-price {
+      margin: 12px 0 4px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .pkg-price span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .pkg-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+      color: #03101d;
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .pkg-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .growing-order-card {
+      border-radius: 16px;
+      padding: 20px;
+      background: rgba(8, 18, 36, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(186, 230, 253, 0.34);
+    }
+
+    .growing-order-card h3 {
+      margin: 6px 0 8px;
+      font-size: 1.25rem;
+      color: #fff;
+    }
+
+    .growing-order-card p {
+      margin: 0 0 14px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    .growing-footer-note {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+    }
+
   </style>
 </head>
 <body class="gate-locked" data-theme="dark">
@@ -1929,6 +2147,7 @@
     <a href="#telemetry">Telemetry <span>↗</span></a>
     <a href="#accounts">Pages <span>↗</span></a>
     <button class="drawer-action" id="openAppsDrawerBtn" type="button">Admin Apps <span>📲</span></button>
+    <button class="drawer-action" id="openGrowingDrawerBtn" type="button">Growing Hub <span>📈</span></button>
     <a href="#contact-hub">Hub Options <span>↗</span></a>
     <button class="drawer-action" id="openContactDrawerBtn" type="button">Contact Admin <span>✉</span></button>
     <a href="#video-hub">Video Hub <span>🎬</span></a>
@@ -1963,6 +2182,7 @@
         <a class="btn" href="#team-warriors">Join My Team ⚔</a>
         <button class="btn" id="openBgHeroBtn" type="button">Backgrounds 🎐</button>
         <button class="btn" id="openAppsHeroBtn" type="button">Admin Apps 📲</button>
+        <button class="btn" id="openGrowingHeroBtn" type="button">Growing Hub 📈</button>
         <a class="btn" href="#video-hub">Video Hub 🎬</a>
         <button class="btn" id="openContactHeroBtn" type="button">Contact Admin</button>
       </div>
@@ -2253,6 +2473,23 @@
         <span class="warriors-meta">External Links • No Heavy Autoplay</span>
       </div>
     </article>
+  </section>
+
+
+  <!-- Growing Hub Launcher Section -->
+  <section id="growing-hub" class="wrap">
+    <div class="sec-head">
+      <h2>Growing Hub</h2>
+      <p>06 // TikTok Reach Support</p>
+    </div>
+
+    <div class="apps-launcher-card glass-clear">
+      <div>
+        <h3>TikTok Account Reach &amp; Growth Packages</h3>
+        <p>Explore 1 Week to 3 Months reach troubleshooting and growth plans to help boost your TikTok account.</p>
+      </div>
+      <button class="btn primary" id="openGrowingSectionBtn" type="button">Open Growing Hub ↗</button>
+    </div>
   </section>
 
   <!-- Creator Identity Card -->
@@ -2569,6 +2806,114 @@
       </div>
       <div class="admins-title">Group Admins</div>
       <div class="admin-list" id="adminList"></div>
+    </div>
+  </div>
+
+
+  <!-- Growing Hub Full-Screen Page -->
+  <div class="growing-overlay" id="growingOverlay" role="dialog" aria-modal="true" aria-labelledby="growingHubTitle">
+    <div class="growing-topbar">
+      <div class="brand">
+        <img src="ara.creative.jpg" alt="ARA LK Logo" />
+        <span>GROWING HUB</span>
+      </div>
+      <button class="btn" id="closeGrowingBtn" type="button">← Back to Hub</button>
+    </div>
+
+    <div class="growing-wrap">
+      <div class="growing-kicker">SERVICE CATALOG &amp; PRICING</div>
+      <h2 class="growing-title" id="growingHubTitle">Growing <span>Hub</span></h2>
+      <p class="growing-lead">
+        Choose a growth package and submit your request for review. Services are designed for your own
+        TikTok account: content review, reach troubleshooting, and posting strategy guidance to help
+        increase your account reach organically. No service can guarantee a platform decision or exact view count.
+      </p>
+
+      <div class="growing-notice">
+        Please use official platform channels for account recovery and appeals. Never share your passwords
+        or verification codes. Payments should only be made through a verified method confirmed directly by the owner.
+      </div>
+
+      <div class="growing-kicker">01 / TIKTOK REACH GROWTH</div>
+      <h3 style="margin:0 0 14px; font-size:1.5rem; color:#fff; text-shadow:0 2px 10px rgba(0,0,0,0.85);">Reach Up Packages</h3>
+
+      <div class="growing-grid">
+        <article class="pkg-card">
+          <div>
+            <span class="pkg-pill">Reach Boost</span>
+            <h3>1 Week</h3>
+            <p class="pkg-desc">Quick account review, hashtag tips, and posting-time guidance to help lift your TikTok reach.</p>
+            <div class="pkg-price">LKR 1,500 <span>/ 1 week</span></div>
+          </div>
+          <button class="pkg-btn growing-pkg-btn" type="button" data-pkg="1 Week" data-price="LKR 1,500">Choose package →</button>
+        </article>
+
+        <article class="pkg-card">
+          <div>
+            <span class="pkg-pill">Reach Boost</span>
+            <h3>2 Weeks</h3>
+            <p class="pkg-desc">Two weeks of content feedback, hook improvements, and consistent reach troubleshooting support.</p>
+            <div class="pkg-price">LKR 2,500 <span>/ 2 weeks</span></div>
+          </div>
+          <button class="pkg-btn growing-pkg-btn" type="button" data-pkg="2 Weeks" data-price="LKR 2,500">Choose package →</button>
+        </article>
+
+        <article class="pkg-card">
+          <div>
+            <span class="pkg-pill">Reach Boost</span>
+            <h3>3 Weeks</h3>
+            <p class="pkg-desc">Three weeks of video review, audience signal analysis, and tailored niche growth guidance.</p>
+            <div class="pkg-price">LKR 3,500 <span>/ 3 weeks</span></div>
+          </div>
+          <button class="pkg-btn growing-pkg-btn" type="button" data-pkg="3 Weeks" data-price="LKR 3,500">Choose package →</button>
+        </article>
+
+        <article class="pkg-card">
+          <div>
+            <span class="pkg-pill">Reach Boost</span>
+            <h3>4 Weeks</h3>
+            <p class="pkg-desc">Full monthly reach support with content planning, trend guidance, and ongoing performance review.</p>
+            <div class="pkg-price">LKR 4,500 <span>/ 4 weeks</span></div>
+          </div>
+          <button class="pkg-btn growing-pkg-btn" type="button" data-pkg="4 Weeks" data-price="LKR 4,500">Choose package →</button>
+        </article>
+
+        <article class="pkg-card">
+          <div>
+            <span class="pkg-pill">Reach Troubleshooting</span>
+            <h3>2 Months</h3>
+            <p class="pkg-desc">Extended two-month content strategy, reach recovery guidance, and regular check-ins for steady growth.</p>
+            <div class="pkg-price">LKR 8,000 <span>/ 2 months</span></div>
+          </div>
+          <button class="pkg-btn growing-pkg-btn" type="button" data-pkg="2 Months" data-price="LKR 8,000">Choose package →</button>
+        </article>
+
+        <article class="pkg-card">
+          <div>
+            <span class="pkg-pill">Reach Troubleshooting</span>
+            <h3>3 Months</h3>
+            <p class="pkg-desc">Long-term three-month account growth coaching, video audits, and policy-compliant reach optimization.</p>
+            <div class="pkg-price">LKR 11,000 <span>/ 3 months</span></div>
+          </div>
+          <button class="pkg-btn growing-pkg-btn" type="button" data-pkg="3 Months" data-price="LKR 11,000">Choose package →</button>
+        </article>
+      </div>
+
+      <div class="growing-order-card">
+        <div class="growing-kicker" style="margin-bottom:4px;">02 / ORDER</div>
+        <h3>Order through WhatsApp</h3>
+        <p>
+          Choose a package above. WhatsApp opens with the exact package name and price already included
+          in the message so you can confirm directly with the owner.
+        </p>
+        <div class="growing-notice" style="margin-bottom:16px;">
+          Use these packages only for your own TikTok account growth and reach troubleshooting.
+          No service can guarantee a platform decision.
+        </div>
+        <button class="pkg-btn" id="growingChatBtn" type="button" style="max-width:280px;">Chat on WhatsApp →</button>
+      </div>
+
+      <div class="growing-footer-note">ARA LK • Growing Hub • Protect your login details</div>
     </div>
   </div>
 
@@ -2929,6 +3274,7 @@ const cardVideos = Array.from(document.querySelectorAll(".archive-video, .hub-bg
     closeVideoModalBtn.addEventListener("click", closeVideoPreview);
     videoModal.addEventListener("click", (e) => {
       if (e.target === videoModal) closeVideoPreview();
+        closeGrowingHub();
     });
 
     const contactModal = document.getElementById("contactModal");
@@ -3238,6 +3584,53 @@ const cardVideos = Array.from(document.querySelectorAll(".archive-video, .hub-bg
       const savedTheme = localStorage.getItem(THEME_KEY);
       if (savedTheme) applyTheme(savedTheme);
     } catch (_) {}
+
+
+    // Growing Hub Full-Screen Overlay
+    const GROWING_HUB_WHATSAPP = "94774539865";
+    const growingOverlay = document.getElementById("growingOverlay");
+    const openGrowingDrawerBtn = document.getElementById("openGrowingDrawerBtn");
+    const openGrowingHeroBtn = document.getElementById("openGrowingHeroBtn");
+    const openGrowingSectionBtn = document.getElementById("openGrowingSectionBtn");
+    const closeGrowingBtn = document.getElementById("closeGrowingBtn");
+    const growingChatBtn = document.getElementById("growingChatBtn");
+
+    function openGrowingHub() {
+      closeDrawer();
+      if (growingOverlay) {
+        growingOverlay.classList.add("open");
+        growingOverlay.scrollTop = 0;
+        document.body.classList.add("modal-open");
+      }
+    }
+
+    function closeGrowingHub() {
+      if (growingOverlay) {
+        growingOverlay.classList.remove("open");
+        document.body.classList.remove("modal-open");
+      }
+    }
+
+    openGrowingDrawerBtn?.addEventListener("click", openGrowingHub);
+    openGrowingHeroBtn?.addEventListener("click", openGrowingHub);
+    openGrowingSectionBtn?.addEventListener("click", openGrowingHub);
+    closeGrowingBtn?.addEventListener("click", closeGrowingHub);
+
+    document.querySelectorAll(".growing-pkg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pkg = btn.dataset.pkg || "";
+        const price = btn.dataset.price || "";
+        const msg = encodeURIComponent(
+          `Hi ARA LK! I would like to order the Growing Hub package:\n• Package: ${pkg}\n• Price: ${price}\n\nPlease share the next steps.`
+        );
+        window.open(`https://wa.me/${GROWING_HUB_WHATSAPP}?text=${msg}`, "_blank", "noopener,noreferrer");
+      });
+    });
+
+    growingChatBtn?.addEventListener("click", () => {
+      const msg = encodeURIComponent("Hi ARA LK! I have a question about the Growing Hub TikTok reach packages.");
+      window.open(`https://wa.me/${GROWING_HUB_WHATSAPP}?text=${msg}`, "_blank", "noopener,noreferrer");
+    });
 
   </script>
 </body>
