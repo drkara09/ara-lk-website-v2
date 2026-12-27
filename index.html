@@ -1861,6 +1861,19 @@
       .glass-clear::after { display: none; }
     }
 
+
+    .bg-video-wrap.bg-paused .bg-video {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .bg-video {
+      transition: opacity 0.28s ease;
+    }
+    .icon-btn.paused-state {
+      border-color: rgba(251, 191, 36, 0.72);
+      color: #fde68a;
+    }
+
   </style>
 </head>
 <body class="gate-locked" data-theme="dark">
@@ -1897,9 +1910,7 @@
     </video>
   </div>
   <div class="bg-overlay" aria-hidden="true"></div>
-  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
-
-  <header class="topbar">
+<header class="topbar">
     <div class="brand">
       <img src="ara.creative.jpg" alt="ARA LK Logo" />
       <span>ARA'S HUB</span>
@@ -1908,8 +1919,8 @@
     <div class="topbar-controls">
       <button class="icon-btn" id="menuToggleBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">☰</button>
       <button class="icon-btn" id="topMusicBtn" type="button" aria-label="Toggle music" title="Music">♫</button>
-      <button class="icon-btn" id="topSnowBtn" type="button" aria-label="Toggle snow" title="Snow">❄</button>
-    </div>
+      <button class="icon-btn" id="topBgVideoBtn" type="button" aria-label="Pause or play background video" title="BG Video" aria-pressed="false">🎬</button>
+</div>
   </header>
 
   <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
@@ -1925,6 +1936,7 @@
     <a href="#creator-card">Creator <span>↗</span></a>
     <div class="drawer-divider"></div>
     <button class="drawer-action" id="openBgDrawerBtn" type="button">Backgrounds Hub <span>🎐</span></button>
+    <button class="drawer-action" id="drawerBgVideoBtn" type="button">Pause BG Video <span>🎬</span></button>
     <button class="drawer-action" id="drawerReplayBtn" type="button">Replay Start Gate <span>↻</span></button>
   </nav>
 
@@ -1968,8 +1980,7 @@
       <div class="metric glass-clear"><strong>57.8K</strong><span>Total Followers</span></div>
       <div class="metric glass-clear"><strong>12</strong><span>Tracked Pages</span></div>
       <div class="metric glass-clear"><strong>5 / 3 / 4</strong><span>Active / Sold / Banned</span></div>
-      <div class="metric glass-clear"><strong>473.9K</strong><span>Peak Clip Views</span></div>
-      <div class="metric glass-clear"><strong>1.53M</strong><span>Top Page Likes</span></div>
+<div class="metric glass-clear"><strong>1.53M</strong><span>Top Page Likes</span></div>
     </div>
     <div class="status-bar">
       <div class="status-pill glass-clear">
@@ -2573,10 +2584,7 @@
 
     const heroVideo = document.getElementById("heroVideo");
     const topMusicBtn = document.getElementById("topMusicBtn");
-    const snowLayer = document.getElementById("snowLayer");
-    const topSnowBtn = document.getElementById("topSnowBtn");
-
-    const menuToggleBtn = document.getElementById("menuToggleBtn");
+const menuToggleBtn = document.getElementById("menuToggleBtn");
     const menuBackdrop = document.getElementById("menuBackdrop");
     const navDrawer = document.getElementById("navDrawer");
     const openBgDrawerBtn = document.getElementById("openBgDrawerBtn");
@@ -2686,136 +2694,63 @@
       });
     });
 
+    
+    const bgVideoWrap = document.querySelector(".bg-video-wrap");
+    const topBgVideoBtn = document.getElementById("topBgVideoBtn");
+    const drawerBgVideoBtn = document.getElementById("drawerBgVideoBtn");
+    const BG_PAUSED_KEY = "ara_bg_video_paused";
+
+    function syncBgVideoUI(paused) {
+      if (bgVideoWrap) bgVideoWrap.classList.toggle("bg-paused", paused);
+      if (topBgVideoBtn) {
+        topBgVideoBtn.textContent = paused ? "▶" : "🎬";
+        topBgVideoBtn.setAttribute("aria-pressed", String(paused));
+        topBgVideoBtn.title = paused ? "Play BG Video" : "Pause BG Video";
+        topBgVideoBtn.classList.toggle("paused-state", paused);
+      }
+      if (drawerBgVideoBtn) {
+        drawerBgVideoBtn.innerHTML = paused
+          ? 'Play BG Video <span>▶</span>'
+          : 'Pause BG Video <span>🎬</span>';
+      }
+    }
+
+    function setBgVideoPaused(paused, notify = false) {
+      try { localStorage.setItem(BG_PAUSED_KEY, paused ? "1" : "0"); } catch (_) {}
+      if (paused) {
+        if (heroVideo) heroVideo.pause();
+        syncBgVideoUI(true);
+        if (notify) showToast("BG video paused");
+      } else {
+        syncBgVideoUI(false);
+        if (heroVideo) heroVideo.play().catch(() => {});
+        if (notify) showToast("BG video playing");
+      }
+    }
+
+    function toggleBgVideo() {
+      const nextPaused = localStorage.getItem(BG_PAUSED_KEY) !== "1";
+      setBgVideoPaused(nextPaused, true);
+    }
+
+    const initialBgPaused = localStorage.getItem(BG_PAUSED_KEY) === "1";
+    syncBgVideoUI(initialBgPaused);
+    if (initialBgPaused && heroVideo) {
+      heroVideo.pause();
+    }
+
+    topBgVideoBtn?.addEventListener("click", toggleBgVideo);
+    drawerBgVideoBtn?.addEventListener("click", () => {
+      if (typeof closeDrawer === "function") closeDrawer();
+      toggleBgVideo();
+    });
+
     function syncMusicButton() {
       const isMuted = heroVideo.muted || heroVideo.volume === 0;
       topMusicBtn.textContent = isMuted ? "♫" : "❚❚";
     }
 
-    function syncSnowButton() {
-      const isOff = snowLayer.classList.contains("off");
-      topSnowBtn.style.opacity = isOff ? "0.55" : "1";
-    }
-
-    if (localStorage.getItem("ara_snow_off") === "1") snowLayer.classList.add("off");
-    syncSnowButton();
-
-    function openDrawer() {
-      navDrawer.classList.add("open");
-      menuBackdrop.classList.add("open");
-      menuToggleBtn.setAttribute("aria-expanded", "true");
-      menuToggleBtn.textContent = "✕";
-    }
-
-    function closeDrawer() {
-      navDrawer.classList.remove("open");
-      menuBackdrop.classList.remove("open");
-      menuToggleBtn.setAttribute("aria-expanded", "false");
-      menuToggleBtn.textContent = "☰";
-    }
-
-    menuToggleBtn.addEventListener("click", () => {
-      if (navDrawer.classList.contains("open")) closeDrawer();
-      else openDrawer();
-    });
-
-    menuBackdrop.addEventListener("click", closeDrawer);
-    navDrawer.querySelectorAll("a[href^='#']").forEach((a) => a.addEventListener("click", closeDrawer));
-
-    function openStartGate() {
-      closeDrawer();
-      domainGate.classList.remove("done");
-      document.body.classList.add("gate-locked");
-      gateBtnVideo.play().catch(() => {});
-    }
-
-    function enterSiteDirect() {
-      localStorage.setItem(GATE_KEY, "1");
-      domainGate.classList.add("done");
-      document.body.classList.remove("gate-locked");
-      heroVideo.play().catch(() => {});
-      syncMusicButton();
-    }
-
-    if (localStorage.getItem(GATE_KEY) === "1") {
-      domainGate.classList.add("done");
-      document.body.classList.remove("gate-locked");
-      heroVideo.play().catch(() => {});
-    }
-
-    startDomainBtn.addEventListener("click", enterSiteDirect);
-    drawerReplayBtn.addEventListener("click", () => {
-      localStorage.removeItem(GATE_KEY);
-      openStartGate();
-    });
-
-    const themePill = document.getElementById("themePill");
-    const themeMap = { light: 0, evening: 1, dark: 2 };
-    let audioCtx;
-
-    function playTick() {
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.frequency.value = 520;
-        gain.gain.value = 0.03;
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.045);
-      } catch (_) {}
-    }
-
-    function setTheme(mode, withSound = false) {
-      const safe = themeMap[mode] !== undefined ? mode : "dark";
-      document.body.dataset.theme = safe;
-      themePill.dataset.pos = String(themeMap[safe]);
-      localStorage.setItem("ara_theme", safe);
-      if (withSound) playTick();
-    }
-
-    themePill.querySelectorAll(".theme-btn").forEach((b) => {
-      b.addEventListener("click", () => setTheme(b.dataset.theme, true));
-    });
-    setTheme(localStorage.getItem("ara_theme") || "dark", false);
-
-    async function toggleMusic() {
-      heroVideo.muted = !heroVideo.muted;
-      localStorage.setItem("ara_music_on", heroVideo.muted ? "0" : "1");
-      if (!heroVideo.muted) {
-        try { await heroVideo.play(); } catch (e) {}
-      }
-      syncMusicButton();
-    }
-
-    topMusicBtn.addEventListener("click", toggleMusic);
-    syncMusicButton();
-
-    const flakeCount = window.innerWidth < 600 ? 28 : 48;
-    for (let i = 0; i < flakeCount; i++) {
-      const flake = document.createElement("span");
-      flake.className = "snowflake";
-      const size = (Math.random() * 4.5 + 2).toFixed(1);
-      flake.style.width = `${size}px`;
-      flake.style.height = `${size}px`;
-      flake.style.left = `${(Math.random() * 100).toFixed(2)}%`;
-      flake.style.opacity = (Math.random() * 0.55 + 0.25).toFixed(2);
-      flake.style.setProperty("--drift", `${(Math.random() * 44 - 22).toFixed(0)}px`);
-      const duration = (Math.random() * 7 + 7).toFixed(2);
-      flake.style.animationDuration = `${duration}s`;
-      flake.style.animationDelay = `-${(Math.random() * duration).toFixed(2)}s`;
-      snowLayer.appendChild(flake);
-    }
-
-    function toggleSnow() {
-      const isOff = snowLayer.classList.toggle("off");
-      localStorage.setItem("ara_snow_off", isOff ? "1" : "0");
-      syncSnowButton();
-    }
-
-    topSnowBtn.addEventListener("click", toggleSnow);
-
-    const cardVideos = Array.from(document.querySelectorAll(".archive-video, .hub-bg-video"));
+const cardVideos = Array.from(document.querySelectorAll(".archive-video, .hub-bg-video"));
     cardVideos.forEach((v) => {
       v.muted = true;
       v.volume = 0;
