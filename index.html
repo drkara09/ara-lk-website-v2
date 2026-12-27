@@ -868,7 +868,6 @@
 
     body:not([data-theme="light"]) .badge.active-acc { color: #bbf7d0; }
 
-    
     .status-dot.amber { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; }
 
     .badge.sold-acc {
@@ -1322,6 +1321,7 @@
     }
 
     .form-row input,
+    .form-row select,
     .form-row textarea {
       width: 100%;
       padding: 10px 12px;
@@ -1335,13 +1335,85 @@
     }
 
     body[data-theme="light"] .form-row input,
+    body[data-theme="light"] .form-row select,
     body[data-theme="light"] .form-row textarea {
       background: rgba(255, 255, 255, 0.72);
     }
 
     .form-row input:focus,
+    .form-row select:focus,
     .form-row textarea:focus {
       border-color: var(--cyan);
+    }
+
+    .role-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .role-pill-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(12, 24, 46, 0.34);
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .role-pill-btn.active {
+      background: rgba(36, 198, 255, 0.9);
+      color: #03101d;
+      border-color: rgba(224, 242, 254, 0.75);
+    }
+
+    .draft-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .warriors-preview-box {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(4, 10, 22, 0.62);
+      padding: 12px;
+    }
+
+    body[data-theme="light"] .warriors-preview-box {
+      background: rgba(255, 255, 255, 0.68);
+    }
+
+    .warriors-preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .warriors-preview-text {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: var(--text);
     }
 
     .warriors-form-actions {
@@ -1603,7 +1675,8 @@
     .icon-btn,
     .btn,
     .filter-btn,
-    .copy-btn {
+    .copy-btn,
+    .role-pill-btn {
       --mx: 50%;
       --my: 0%;
       position: relative;
@@ -1619,7 +1692,8 @@
     .icon-btn::before,
     .btn::before,
     .filter-btn::before,
-    .copy-btn::before {
+    .copy-btn::before,
+    .role-pill-btn::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -1635,7 +1709,8 @@
     .icon-btn:hover::before,
     .btn:hover::before,
     .filter-btn:hover::before,
-    .copy-btn:hover::before {
+    .copy-btn:hover::before,
+    .role-pill-btn:hover::before {
       opacity: 1;
     }
 
@@ -1651,6 +1726,7 @@
     body[data-theme="light"] .btn,
     body[data-theme="light"] .filter-btn,
     body[data-theme="light"] .copy-btn,
+    body[data-theme="light"] .role-pill-btn,
     body[data-theme="light"] .theme-pill {
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.85),
@@ -1658,13 +1734,8 @@
         0 8px 20px rgba(15, 23, 42, 0.14);
     }
 
-    /* Tablet Polish (768px–1023px) */
     @media (min-width: 768px) {
-      :root {
-        --container-max: 960px;
-        --gutter: 24px;
-      }
-
+      :root { --container-max: 960px; --gutter: 24px; }
       .topbar { padding: 12px 24px; }
       .hero { min-height: 86vh; padding: 24px var(--gutter) 34px; }
       .wrap { padding: 32px var(--gutter); }
@@ -1674,56 +1745,23 @@
       .pin-box { width: 100%; max-width: 440px; }
     }
 
-    /* Laptop & Desktop Polish (1024px+) */
     @media (min-width: 1024px) {
-      :root {
-        --container-max: 1160px;
-        --gutter: 28px;
-      }
-
+      :root { --container-max: 1160px; --gutter: 28px; }
       .topbar { padding: 12px 28px; }
       .hero { min-height: 92vh; padding: 28px var(--gutter) 40px; }
       .wrap { padding: 36px var(--gutter); }
-
-      .telemetry-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 14px;
-      }
-
+      .telemetry-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
       .metric.featured { grid-column: span 2; }
-
-      .accounts-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-      }
-
+      .accounts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
       .contact-hub-grid { gap: 14px; }
-
-      .archive-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-      }
-
-      .archive-card {
-        max-height: none;
-        aspect-ratio: 16 / 10;
-      }
-
-      .bg-modal-card,
-      .video-modal-card {
-        max-width: 860px;
-        padding: 24px;
-      }
-
+      .archive-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .archive-card { max-height: none; aspect-ratio: 16 / 10; }
+      .bg-modal-card, .video-modal-card { max-width: 860px; padding: 24px; }
       .creator-card { max-width: 520px; }
     }
 
     @media (hover: none) {
-      .glass-clear::before,
-      .icon-btn::before,
-      .btn::before,
-      .filter-btn::before,
-      .copy-btn::before {
+      .glass-clear::before, .icon-btn::before, .btn::before, .filter-btn::before, .copy-btn::before, .role-pill-btn::before {
         display: none;
       }
     }
@@ -2154,6 +2192,22 @@
         </div>
 
         <div class="form-row">
+          <label for="wRole">Role *</label>
+          <div class="role-pills" id="wRolePills" role="group" aria-label="Quick role selection">
+            <button type="button" class="role-pill-btn active" data-role="Editor">Editor</button>
+            <button type="button" class="role-pill-btn" data-role="Admin">Admin</button>
+            <button type="button" class="role-pill-btn" data-role="Poster">Poster</button>
+            <button type="button" class="role-pill-btn" data-role="Scout">Scout</button>
+          </div>
+          <select id="wRole" name="role" required>
+            <option value="Editor" selected>Editor</option>
+            <option value="Admin">Admin</option>
+            <option value="Poster">Poster</option>
+            <option value="Scout">Scout</option>
+          </select>
+        </div>
+
+        <div class="form-row">
           <label for="wEmail">Email *</label>
           <input id="wEmail" name="email" type="email" required placeholder="you@example.com" />
         </div>
@@ -2165,7 +2219,20 @@
 
         <div class="form-row">
           <label for="wDesc">Description / Details *</label>
-          <textarea id="wDesc" name="desc" rows="4" required maxlength="1000" placeholder="Role (Editor / Admin / Poster), experience, TikTok page link, or extra details..."></textarea>
+          <textarea id="wDesc" name="desc" rows="4" required maxlength="1000" placeholder="Experience, TikTok page link, editing apps (VN/InShot/CapCut), or extra details..."></textarea>
+        </div>
+
+        <div class="draft-meta-bar">
+          <span id="wDraftStatus">Draft auto-saved locally</span>
+          <button type="button" class="copy-btn" id="clearWarriorsDraftBtn">Clear Draft</button>
+        </div>
+
+        <div class="warriors-preview-box">
+          <div class="warriors-preview-head">
+            <span>WhatsApp Message Preview</span>
+            <span>→ ADMIN AVII</span>
+          </div>
+          <pre class="warriors-preview-text" id="warriorsPreviewText"></pre>
         </div>
 
         <div class="warriors-form-actions">
@@ -2436,7 +2503,7 @@
     window.addEventListener("scroll", updateScrollProgress, { passive: true });
     updateScrollProgress();
 
-    document.querySelectorAll(".glass-clear, .icon-btn, .btn, .filter-btn, .copy-btn").forEach((el) => {
+    document.querySelectorAll(".glass-clear, .icon-btn, .btn, .filter-btn, .copy-btn, .role-pill-btn").forEach((el) => {
       const updateSpot = (e) => {
         const rect = el.getBoundingClientRect();
         const pt = e.touches?.[0] || e;
@@ -2770,7 +2837,7 @@
 
     document.querySelectorAll(".copy-btn").forEach((cBtn) => {
       cBtn.addEventListener("click", async () => {
-        if (cBtn.disabled) return;
+        if (cBtn.disabled || cBtn.id === "clearWarriorsDraftBtn") return;
         const value = cBtn.dataset.copy || "";
         if (!value) return;
         await copyText(value);
@@ -2893,20 +2960,37 @@
       if (e.target === bgModal) closeBgModal();
     });
 
-    // Team Warriors -> ADMIN AVII (AC LEADER OF TEAM WARRIORS) WhatsApp routing
+    // Team Warriors -> ADMIN AVII (AC LEADER OF TEAM WARRIORS) WhatsApp routing + Draft + Preview
     const WARRIOR_LEADER_WHATSAPP = "94760762468";
     const WARRIOR_LEADER_NAME = "ADMIN AVII (AC LEADER OF TEAM WARRIORS)";
+    const WARRIORS_DRAFT_KEY = "ara_warriors_draft_v1";
 
     const warriorsModal = document.getElementById("warriorsModal");
     const openJoinWarriorsBtn = document.getElementById("openJoinWarriorsBtn");
     const closeWarriorsModalBtn = document.getElementById("closeWarriorsModalBtn");
     const warriorsForm = document.getElementById("warriorsForm");
     const copyWarriorsMsgBtn = document.getElementById("copyWarriorsMsgBtn");
+    const clearWarriorsDraftBtn = document.getElementById("clearWarriorsDraftBtn");
+    const wNameInput = document.getElementById("wName");
+    const wRoleSelect = document.getElementById("wRole");
+    const wEmailInput = document.getElementById("wEmail");
+    const wPhoneInput = document.getElementById("wPhone");
+    const wDescInput = document.getElementById("wDesc");
+    const wDraftStatus = document.getElementById("wDraftStatus");
+    const warriorsPreviewText = document.getElementById("warriorsPreviewText");
+    const rolePillBtns = Array.from(document.querySelectorAll("#wRolePills .role-pill-btn"));
+
+    function syncRolePills(roleValue) {
+      rolePillBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.role === roleValue);
+      });
+    }
 
     function openWarriorsModal() {
       closeDrawer();
       warriorsModal.classList.add("open");
       document.body.classList.add("modal-open");
+      updateWarriorsPreview();
     }
 
     function closeWarriorsModal() {
@@ -2915,20 +2999,90 @@
     }
 
     function buildWarriorsMessage() {
-      const name = document.getElementById("wName").value.trim();
-      const email = document.getElementById("wEmail").value.trim();
-      const phone = document.getElementById("wPhone").value.trim();
-      const desc = document.getElementById("wDesc").value.trim();
+      const name = wNameInput.value.trim();
+      const role = wRoleSelect.value.trim() || "Editor";
+      const email = wEmailInput.value.trim();
+      const phone = wPhoneInput.value.trim();
+      const desc = wDescInput.value.trim();
 
       return [
         "*TEAM WARRIORS — JOIN REQUEST*",
         `• To: ${WARRIOR_LEADER_NAME}`,
         `• Name: ${name || "-"}`,
+        `• Role: ${role}`,
         `• Email: ${email || "-"}`,
         `• Phone: ${phone || "-"}`,
         `• Description / Details: ${desc || "-"}`
       ].join("\n");
     }
+
+    function saveWarriorsDraft() {
+      const draft = {
+        name: wNameInput.value,
+        role: wRoleSelect.value,
+        email: wEmailInput.value,
+        phone: wPhoneInput.value,
+        desc: wDescInput.value
+      };
+      try {
+        localStorage.setItem(WARRIORS_DRAFT_KEY, JSON.stringify(draft));
+        const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        wDraftStatus.textContent = `Draft saved (${now})`;
+      } catch (_) {}
+    }
+
+    function loadWarriorsDraft() {
+      try {
+        const raw = localStorage.getItem(WARRIORS_DRAFT_KEY);
+        if (!raw) return;
+        const draft = JSON.parse(raw);
+        if (typeof draft.name === "string") wNameInput.value = draft.name;
+        if (typeof draft.role === "string" && ["Editor", "Admin", "Poster", "Scout"].includes(draft.role)) {
+          wRoleSelect.value = draft.role;
+        }
+        if (typeof draft.email === "string") wEmailInput.value = draft.email;
+        if (typeof draft.phone === "string") wPhoneInput.value = draft.phone;
+        if (typeof draft.desc === "string") wDescInput.value = draft.desc;
+        syncRolePills(wRoleSelect.value);
+        wDraftStatus.textContent = "Draft restored from localStorage";
+      } catch (_) {}
+    }
+
+    function updateWarriorsPreview() {
+      syncRolePills(wRoleSelect.value);
+      warriorsPreviewText.textContent = buildWarriorsMessage();
+    }
+
+    rolePillBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        wRoleSelect.value = btn.dataset.role;
+        updateWarriorsPreview();
+        saveWarriorsDraft();
+      });
+    });
+
+    [wNameInput, wRoleSelect, wEmailInput, wPhoneInput, wDescInput].forEach((el) => {
+      el.addEventListener("input", () => {
+        updateWarriorsPreview();
+        saveWarriorsDraft();
+      });
+      el.addEventListener("change", () => {
+        updateWarriorsPreview();
+        saveWarriorsDraft();
+      });
+    });
+
+    clearWarriorsDraftBtn?.addEventListener("click", () => {
+      try { localStorage.removeItem(WARRIORS_DRAFT_KEY); } catch (_) {}
+      warriorsForm.reset();
+      wRoleSelect.value = "Editor";
+      updateWarriorsPreview();
+      wDraftStatus.textContent = "Draft cleared";
+      showToast("Draft cleared");
+    });
+
+    loadWarriorsDraft();
+    updateWarriorsPreview();
 
     openJoinWarriorsBtn?.addEventListener("click", openWarriorsModal);
     closeWarriorsModalBtn?.addEventListener("click", closeWarriorsModal);
@@ -2947,7 +3101,11 @@
       const text = encodeURIComponent(buildWarriorsMessage());
       const url = `https://wa.me/${cleanPhone}?text=${text}`;
       window.open(url, "_blank", "noopener,noreferrer");
+      try { localStorage.removeItem(WARRIORS_DRAFT_KEY); } catch (_) {}
       warriorsForm.reset();
+      wRoleSelect.value = "Editor";
+      updateWarriorsPreview();
+      wDraftStatus.textContent = "Sent & draft cleared";
       closeWarriorsModal();
     });
 
@@ -2959,7 +3117,8 @@
       pinGateCard.hidden = !nextOpen;
       lockedByCreatorBtn.setAttribute("aria-expanded", String(nextOpen));
     });
-document.addEventListener("keydown", (e) => {
+
+    document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeDrawer();
         closeAppsModal();
