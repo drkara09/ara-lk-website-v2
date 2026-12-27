@@ -1733,7 +1733,319 @@
       .snowflake { animation: none; display: none; }
       * { transition-duration: 0.01ms !important; }
     }
+  
+    /* === NEW CREATOR LAB TOOLS === */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .lab-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    .tool-card {
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tool-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .tool-sub {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .tool-input,
+    .tool-textarea,
+    .tool-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(12, 24, 46, 0.34);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    body[data-theme="light"] .tool-input,
+    body[data-theme="light"] .tool-textarea,
+    body[data-theme="light"] .tool-select {
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .tool-input:focus,
+    .tool-textarea:focus,
+    .tool-select:focus {
+      border-color: var(--cyan);
+    }
+
+    .tool-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .tool-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wadan-canvas-wrap {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #060d1b;
+    }
+
+    #wadanCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .bg-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .bg-chip-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(12, 24, 46, 0.32);
+      color: var(--text);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bg-chip-btn.active {
+      border-color: var(--cyan);
+      background: rgba(36, 198, 255, 0.24);
+      color: #e0f2fe;
+    }
+
+    .font-output-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .font-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(12, 24, 46, 0.28);
+    }
+
+    .font-item-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .font-item-label {
+      display: block;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .font-item-text {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* Floating Interactive Music / Mood Bar */
+    .mood-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 55;
+      width: min(560px, calc(100vw - 24px));
+      padding: 8px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(8, 16, 32, 0.72);
+      backdrop-filter: blur(10px) saturate(145%);
+      -webkit-backdrop-filter: blur(10px) saturate(145%);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    body[data-theme="light"] .mood-bar {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .mood-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mood-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mood-sub {
+      font-size: 0.64rem;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mood-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mood-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(36, 198, 255, 0.14);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .mood-btn.primary {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #03101d;
+      border: none;
+    }
+
+    /* Secret Hacker Terminal / Matrix Mode Overlay */
+    .terminal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: #020804;
+      display: none;
+      flex-direction: column;
+      font-family: "Courier New", Courier, monospace;
+      color: #4ade80;
+    }
+
+    .terminal-overlay.open {
+      display: flex;
+    }
+
+    #matrixCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.32;
+      pointer-events: none;
+    }
+
+    .terminal-window {
+      position: relative;
+      z-index: 2;
+      width: min(760px, calc(100vw - 24px));
+      height: min(78vh, 560px);
+      margin: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      background: rgba(2, 12, 6, 0.86);
+      box-shadow: 0 0 40px rgba(34, 197, 94, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .terminal-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(74, 222, 128, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .terminal-log {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-top: 1px solid rgba(74, 222, 128, 0.35);
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .terminal-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #86efac;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .creator-lock-wrap {
+      padding-bottom: 92px;
+    }
   </style>
+
 </head>
 <body class="gate-locked" data-theme="dark">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -1771,6 +2083,7 @@
       <button class="icon-btn" id="menuToggleBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">☰</button>
       <button class="icon-btn" id="topMusicBtn" type="button" aria-label="Toggle music" title="Music">♫</button>
       <button class="icon-btn" id="topSnowBtn" type="button" aria-label="Toggle snow" title="Snow">❄</button>
+      <button class="icon-btn" id="topTermBtn" type="button" aria-label="Open terminal mode" title="Terminal">&gt;_</button>
     </div>
   </header>
 
@@ -1783,6 +2096,7 @@
     <a href="#contact-hub">Hub Options <span>↗</span></a>
     <button class="drawer-action" id="openContactDrawerBtn" type="button">Contact Admin <span>✉</span></button>
     <a href="#video-hub">Video Hub <span>🎬</span></a>
+    <a href="#creator-lab">Creator Lab <span>⚡</span></a>
     <a href="#team-warriors">Team Warriors <span>⚔</span></a>
     <a href="#creator-card">Creator <span>↗</span></a>
     <div class="drawer-divider"></div>
@@ -2106,6 +2420,64 @@
     </article>
   </section>
 
+  <!-- Creator Lab: Wadan Card Maker & Bio Font Styler -->
+  <section id="creator-lab" class="wrap">
+    <div class="sec-head">
+      <h2>Creator Lab</h2>
+      <p>05.8 // Wadan Maker • Bio Styler</p>
+    </div>
+
+    <div class="lab-grid">
+      <!-- Quote / Wadan Generator -->
+      <article class="tool-card glass-clear">
+        <div>
+          <h3>Wadan Card Maker</h3>
+          <p class="tool-sub">Type karala background &amp; color select karala PNG widiyata download karanna.</p>
+        </div>
+
+        <div class="wadan-canvas-wrap">
+          <canvas id="wadanCanvas" width="720" height="720"></canvas>
+        </div>
+
+        <textarea class="tool-textarea" id="wadanText" rows="2" placeholder="ඔයාගේ වදන හරි quote එක මෙතන type කරන්න...">හිත හොඳ වුණාට වැඩක් නෑ, ලෝකේ ඉන්නේ මිනිස්සු නෙවෙයි 🖤</textarea>
+
+        <div class="bg-chips" id="wadanBgChips">
+          <button class="bg-chip-btn active" type="button" data-bg="midnight">Midnight</button>
+          <button class="bg-chip-btn" type="button" data-bg="ocean">Deep Blue</button>
+          <button class="bg-chip-btn" type="button" data-bg="crimson">Dark Rose</button>
+          <button class="bg-chip-btn" type="button" data-bg="emerald">Night Forest</button>
+        </div>
+
+        <div class="tool-row">
+          <select class="tool-select" id="wadanColor" aria-label="Text color">
+            <option value="#ffffff">Text: White</option>
+            <option value="#24c6ff">Text: Cyan Glow</option>
+            <option value="#fde68a">Text: Warm Gold</option>
+            <option value="#fca5a5">Text: Soft Red</option>
+          </select>
+          <input class="tool-input" id="wadanWatermark" type="text" value="ム ARA LK" placeholder="Watermark..." aria-label="Watermark" />
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="downloadWadanBtn" type="button">Download PNG ⬇</button>
+          <button class="btn" id="randomWadanBtn" type="button">Random Quote ↻</button>
+        </div>
+      </article>
+
+      <!-- TikTok Bio & Font Styler -->
+      <article class="tool-card glass-clear">
+        <div>
+          <h3>TikTok Bio &amp; Font Styler</h3>
+          <p class="tool-sub">Name eka hri bio eka hri type kalama auto style wenawa — tap to copy.</p>
+        </div>
+
+        <input class="tool-input" id="fontInput" type="text" value="ARA LK CREATIVE" placeholder="Type name or bio..." aria-label="Text to style" />
+
+        <div class="font-output-list" id="fontOutputList"></div>
+      </article>
+    </div>
+  </section>
+
   <!-- Creator Identity Card -->
   <section id="creator-card" class="wrap">
     <div class="sec-head">
@@ -2391,6 +2763,35 @@
       </div>
       <div class="admins-title">Group Admins</div>
       <div class="admin-list" id="adminList"></div>
+    </div>
+  </div>
+
+  <!-- Floating Interactive Music / Mood Bar -->
+  <div class="mood-bar" id="moodBar" role="region" aria-label="Music Mood Bar">
+    <div class="mood-info">
+      <div class="mood-title" id="moodTitle">Chill Lofi Night</div>
+      <div class="mood-sub" id="moodSub">Ambient Synth • Offline</div>
+    </div>
+    <div class="mood-controls">
+      <button class="mood-btn" id="moodPrevBtn" type="button" title="Previous track">⏮</button>
+      <button class="mood-btn primary" id="moodPlayBtn" type="button" title="Play / Pause">▶</button>
+      <button class="mood-btn" id="moodNextBtn" type="button" title="Next track">⏭</button>
+    </div>
+  </div>
+
+  <!-- Secret Hacker Terminal / Matrix Rain Mode -->
+  <div class="terminal-overlay" id="terminalOverlay" role="dialog" aria-modal="true" aria-label="ARA Terminal">
+    <canvas id="matrixCanvas"></canvas>
+    <div class="terminal-window">
+      <div class="terminal-head">
+        <span>ARA_HUB // TERMINAL v2.0</span>
+        <button class="close-modal-btn" id="closeTermBtn" type="button" style="color:#4ade80;border-color:#4ade80;">✕ EXIT</button>
+      </div>
+      <div class="terminal-log" id="terminalLog"></div>
+      <div class="terminal-input-row">
+        <span>&gt;</span>
+        <input class="terminal-input" id="terminalInput" type="text" placeholder="Type 'help' and press Enter..." autocomplete="off" />
+      </div>
     </div>
   </div>
 
@@ -2967,6 +3368,318 @@ document.addEventListener("keydown", (e) => {
         closeBgModal();
         closeWarriorsModal();
         closeVideoPreview();
+      }
+    });
+  
+    /* === 1. WADAN CARD MAKER === */
+    const wadanCanvas = document.getElementById("wadanCanvas");
+    const wCtx = wadanCanvas.getContext("2d");
+    const wadanText = document.getElementById("wadanText");
+    const wadanColor = document.getElementById("wadanColor");
+    const wadanWatermark = document.getElementById("wadanWatermark");
+    const downloadWadanBtn = document.getElementById("downloadWadanBtn");
+    const randomWadanBtn = document.getElementById("randomWadanBtn");
+    let currentWadanBg = "midnight";
+
+    const wadanGradients = {
+      midnight: ["#050a18", "#0d1b38", "#040811"],
+      ocean: ["#031326", "#0b3b5c", "#020b17"],
+      crimson: ["#1c0614", "#401028", "#0b0208"],
+      emerald: ["#031a12", "#0c3d2a", "#020d09"]
+    };
+
+    const sampleQuotes = [
+      "හිත හොඳ වුණාට වැඩක් නෑ, ලෝකේ ඉන්නේ මිනිස්සු නෙවෙයි 🖤",
+      "නිහඬව හිනාවෙලා ඉන්න එක තමයි ලොකුම උත්තරේ ✦",
+      "Trust the process, not the noise. ム",
+      "මතක තියාගන්න, හෙවණැල්ලත් අඳුරේදී තනි කරනවා."
+    ];
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const words = text.split(/\s+/);
+      const lines = [];
+      let line = "";
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = w;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawWadanCard() {
+      const W = wadanCanvas.width;
+      const H = wadanCanvas.height;
+      const colors = wadanGradients[currentWadanBg] || wadanGradients.midnight;
+      const grad = wCtx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, colors[0]);
+      grad.addColorStop(0.55, colors[1]);
+      grad.addColorStop(1, colors[2]);
+      wCtx.fillStyle = grad;
+      wCtx.fillRect(0, 0, W, H);
+
+      // Subtle glow orb
+      const rad = wCtx.createRadialGradient(W * 0.5, H * 0.42, 40, W * 0.5, H * 0.42, 340);
+      rad.addColorStop(0, "rgba(36, 198, 255, 0.16)");
+      rad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      wCtx.fillStyle = rad;
+      wCtx.fillRect(0, 0, W, H);
+
+      // Border frame
+      wCtx.strokeStyle = "rgba(186, 230, 253, 0.25)";
+      wCtx.lineWidth = 2;
+      wCtx.strokeRect(34, 34, W - 68, H - 68);
+
+      // Quote text
+      const txt = (wadanText.value || " ").trim();
+      wCtx.fillStyle = wadanColor.value || "#ffffff";
+      wCtx.font = "700 40px 'Plus Jakarta Sans', sans-serif";
+      wCtx.textAlign = "center";
+      wCtx.textBaseline = "middle";
+      wCtx.shadowColor = "rgba(0,0,0,0.65)";
+      wCtx.shadowBlur = 16;
+
+      const lines = wrapCanvasText(wCtx, txt, W - 140);
+      const lineH = 56;
+      const startY = H / 2 - ((lines.length - 1) * lineH) / 2;
+      lines.forEach((ln, i) => wCtx.fillText(ln, W / 2, startY + i * lineH));
+
+      // Watermark
+      wCtx.shadowBlur = 0;
+      wCtx.fillStyle = "rgba(207, 226, 247, 0.72)";
+      wCtx.font = "800 20px 'Space Grotesk', sans-serif";
+      wCtx.fillText((wadanWatermark.value || "ム ARA LK").toUpperCase(), W / 2, H - 72);
+    }
+
+    document.querySelectorAll("#wadanBgChips .bg-chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#wadanBgChips .bg-chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentWadanBg = btn.dataset.bg;
+        drawWadanCard();
+      });
+    });
+    wadanText.addEventListener("input", drawWadanCard);
+    wadanColor.addEventListener("change", drawWadanCard);
+    wadanWatermark.addEventListener("input", drawWadanCard);
+    randomWadanBtn.addEventListener("click", () => {
+      wadanText.value = sampleQuotes[Math.floor(Math.random() * sampleQuotes.length)];
+      drawWadanCard();
+    });
+    downloadWadanBtn.addEventListener("click", () => {
+      drawWadanCard();
+      const link = document.createElement("a");
+      link.download = "ara-wadan-card.png";
+      link.href = wadanCanvas.toDataURL("image/png");
+      link.click();
+      showToast("Card Downloaded ✓");
+    });
+    drawWadanCard();
+
+    /* === 2. TIKTOK BIO & FONT STYLER === */
+    const fontInput = document.getElementById("fontInput");
+    const fontOutputList = document.getElementById("fontOutputList");
+
+    const smallCapsMap = {
+      a:"ᴀ",b:"ʙ",c:"ᴄ",d:"ᴅ",e:"ᴇ",f:"ғ",g:"ɢ",h:"ʜ",i:"ɪ",j:"ᴊ",k:"ᴋ",l:"ʟ",m:"ᴍ",
+      n:"ɴ",o:"ᴏ",p:"ᴘ",q:"ǫ",r:"ʀ",s:"s",t:"ᴛ",u:"ᴜ",v:"ᴠ",w:"ᴡ",x:"x",y:"ʏ",z:"ᴢ"
+    };
+    const toMap = (s, map) => Array.from(s).map((ch) => map[ch.toLowerCase()] || ch).join("");
+    const toMath = (s, upperStart, lowerStart) => Array.from(s).map((ch) => {
+      const code = ch.charCodeAt(0);
+      if (code >= 65 && code <= 90) return String.fromCodePoint(upperStart + code - 65);
+      if (code >= 97 && code <= 122) return String.fromCodePoint(lowerStart + code - 97);
+      return ch;
+    }).join("");
+
+    function renderFonts() {
+      const val = fontInput.value.trim() || "ARA LK";
+      const styles = [
+        { label: "Small Caps", text: toMap(val, smallCapsMap) },
+        { label: "Aesthetic Katakana", text: `ム ${toMap(val, smallCapsMap)} ㇺ` },
+        { label: "Bold Serif", text: toMath(val, 0x1d400, 0x1d41a) },
+        { label: "Bold Italic", text: toMath(val, 0x1d468, 0x1d482) },
+        { label: "Minimal Spaced", text: val.split("").join(" ") },
+        { label: "Creator Tag", text: `「 ${val} 」• ⚡` }
+      ];
+      fontOutputList.replaceChildren(...styles.map((st) => {
+        const row = document.createElement("div");
+        row.className = "font-item";
+        const meta = document.createElement("div");
+        meta.className = "font-item-meta";
+        const lbl = document.createElement("span");
+        lbl.className = "font-item-label";
+        lbl.textContent = st.label;
+        const txt = document.createElement("span");
+        txt.className = "font-item-text";
+        txt.textContent = st.text;
+        meta.append(lbl, txt);
+        const btn = document.createElement("button");
+        btn.className = "copy-btn";
+        btn.type = "button";
+        btn.textContent = "Copy";
+        btn.addEventListener("click", () => copyText(st.text));
+        row.append(meta, btn);
+        return row;
+      }));
+    }
+    fontInput.addEventListener("input", renderFonts);
+    renderFonts();
+
+    /* === 3. FLOATING MUSIC / MOOD BAR (Web Audio Ambient Synth) === */
+    const tracks = [
+      { title: "Chill Lofi Night", sub: "Warm Ambient • 220Hz", freqs: [220, 277.18, 329.63] },
+      { title: "Dark Edit Drift", sub: "Deep Sub Pulse • 110Hz", freqs: [110, 130.81, 164.81] },
+      { title: "Sinhala Rain Vibe", sub: "Soft Pad • 196Hz", freqs: [196, 246.94, 293.66] },
+      { title: "Tokyo Midnight", sub: "Neon Drone • 146Hz", freqs: [146.83, 185, 220] }
+    ];
+    let trackIdx = 0;
+    let moodPlaying = false;
+    let moodCtx = null;
+    let moodNodes = [];
+    const moodTitle = document.getElementById("moodTitle");
+    const moodSub = document.getElementById("moodSub");
+    const moodPlayBtn = document.getElementById("moodPlayBtn");
+    const moodPrevBtn = document.getElementById("moodPrevBtn");
+    const moodNextBtn = document.getElementById("moodNextBtn");
+
+    function stopMoodAudio() {
+      moodNodes.forEach((n) => { try { n.stop(); } catch (_) {} });
+      moodNodes = [];
+    }
+
+    function startMoodAudio() {
+      stopMoodAudio();
+      moodCtx = moodCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (moodCtx.state === "suspended") moodCtx.resume();
+      const gain = moodCtx.createGain();
+      gain.gain.value = 0.03;
+      gain.connect(moodCtx.destination);
+      const t = tracks[trackIdx];
+      t.freqs.forEach((f, i) => {
+        const osc = moodCtx.createOscillator();
+        osc.type = i === 0 ? "sine" : "triangle";
+        osc.frequency.value = f;
+        osc.connect(gain);
+        osc.start();
+        moodNodes.push(osc);
+      });
+    }
+
+    function updateMoodUI() {
+      const t = tracks[trackIdx];
+      moodTitle.textContent = t.title;
+      moodSub.textContent = moodPlaying ? `${t.sub} • Playing` : `${t.sub} • Paused`;
+      moodPlayBtn.textContent = moodPlaying ? "❚❚" : "▶";
+    }
+
+    moodPlayBtn.addEventListener("click", () => {
+      moodPlaying = !moodPlaying;
+      if (moodPlaying) startMoodAudio();
+      else stopMoodAudio();
+      updateMoodUI();
+    });
+    moodPrevBtn.addEventListener("click", () => {
+      trackIdx = (trackIdx - 1 + tracks.length) % tracks.length;
+      if (moodPlaying) startMoodAudio();
+      updateMoodUI();
+    });
+    moodNextBtn.addEventListener("click", () => {
+      trackIdx = (trackIdx + 1) % tracks.length;
+      if (moodPlaying) startMoodAudio();
+      updateMoodUI();
+    });
+    updateMoodUI();
+
+    /* === 4. SECRET TERMINAL & MATRIX RAIN === */
+    const terminalOverlay = document.getElementById("terminalOverlay");
+    const topTermBtn = document.getElementById("topTermBtn");
+    const closeTermBtn = document.getElementById("closeTermBtn");
+    const terminalLog = document.getElementById("terminalLog");
+    const terminalInput = document.getElementById("terminalInput");
+    const matrixCanvas = document.getElementById("matrixCanvas");
+    const mCtx = matrixCanvas.getContext("2d");
+    let matrixTimer = null;
+    let logoTaps = 0;
+    let logoTapTimer = null;
+
+    function appendTerm(text) {
+      terminalLog.textContent += text + "\n";
+      terminalLog.scrollTop = terminalLog.scrollHeight;
+    }
+
+    function startMatrix() {
+      matrixCanvas.width = window.innerWidth;
+      matrixCanvas.height = window.innerHeight;
+      const cols = Math.floor(matrixCanvas.width / 16);
+      const drops = Array(cols).fill(1);
+      clearInterval(matrixTimer);
+      matrixTimer = setInterval(() => {
+        mCtx.fillStyle = "rgba(0, 10, 4, 0.08)";
+        mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+        mCtx.fillStyle = "#22c55e";
+        mCtx.font = "14px monospace";
+        drops.forEach((y, i) => {
+          const char = "01ムㇺARA"[Math.floor(Math.random() * 6)];
+          mCtx.fillText(char, i * 16, y * 16);
+          if (y * 16 > matrixCanvas.height && Math.random() > 0.975) drops[i] = 0;
+          drops[i]++;
+        });
+      }, 50);
+    }
+
+    function openTerminal() {
+      terminalOverlay.classList.add("open");
+      if (!terminalLog.textContent) {
+        appendTerm("Welcome to ARA_HUB Terminal v2.0");
+        appendTerm("Type 'help' to see available commands.");
+      }
+      startMatrix();
+      terminalInput.focus();
+    }
+
+    function closeTerminal() {
+      terminalOverlay.classList.remove("open");
+      clearInterval(matrixTimer);
+    }
+
+    topTermBtn.addEventListener("click", openTerminal);
+    closeTermBtn.addEventListener("click", closeTerminal);
+    document.querySelector(".brand img")?.addEventListener("click", () => {
+      logoTaps++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 1600);
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        openTerminal();
+      }
+    });
+
+    terminalInput.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const cmd = terminalInput.value.trim().toLowerCase();
+      terminalInput.value = "";
+      if (!cmd) return;
+      appendTerm(`> ${cmd}`);
+      if (cmd === "help") {
+        appendTerm("Commands: stats | credits | secret | clear | exit");
+      } else if (cmd === "stats") {
+        appendTerm("Combined Likes: 2.5M+ | Followers: 57.8K | Pages: 12 (5 Active / 3 Sold / 4 Banned)");
+      } else if (cmd === "credits") {
+        appendTerm("Built by ARA LK • Creator & Developer • Sri Lanka");
+      } else if (cmd === "secret") {
+        appendTerm("Unlock unlocked: Respect the grind. Stay quiet, let the edits talk. ⚡");
+      } else if (cmd === "clear") {
+        terminalLog.textContent = "";
+      } else if (cmd === "exit") {
+        closeTerminal();
+      } else {
+        appendTerm(`Unknown command: '${cmd}'. Type 'help'.`);
       }
     });
   </script>
