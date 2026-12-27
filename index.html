@@ -3163,6 +3163,82 @@ const cardVideos = Array.from(document.querySelectorAll(".archive-video, .hub-bg
         closeVideoPreview();
       }
     });
+  
+    function enterSite(skipSave = false) {
+      if (domainGate) domainGate.classList.add("done");
+      document.body.classList.remove("gate-locked");
+      if (!skipSave) {
+        try { sessionStorage.setItem(GATE_KEY, "1"); } catch (_) {}
+      }
+      if (gateBtnVideo) gateBtnVideo.pause();
+      if (heroVideo && localStorage.getItem(BG_PAUSED_KEY) !== "1") {
+        heroVideo.play().catch(() => {});
+      }
+    }
+
+    startDomainBtn?.addEventListener("click", () => enterSite(false));
+
+    drawerReplayBtn?.addEventListener("click", () => {
+      closeDrawer();
+      try { sessionStorage.removeItem(GATE_KEY); } catch (_) {}
+      if (domainGate) domainGate.classList.remove("done");
+      document.body.classList.add("gate-locked");
+      if (gateBtnVideo) gateBtnVideo.play().catch(() => {});
+    });
+
+    function openDrawer() {
+      navDrawer?.classList.add("open");
+      menuBackdrop?.classList.add("open");
+      menuToggleBtn?.setAttribute("aria-expanded", "true");
+    }
+
+    function closeDrawer() {
+      navDrawer?.classList.remove("open");
+      menuBackdrop?.classList.remove("open");
+      menuToggleBtn?.setAttribute("aria-expanded", "false");
+    }
+
+    menuToggleBtn?.addEventListener("click", () => {
+      const isOpen = navDrawer?.classList.contains("open");
+      if (isOpen) closeDrawer();
+      else openDrawer();
+    });
+    menuBackdrop?.addEventListener("click", closeDrawer);
+
+    topMusicBtn?.addEventListener("click", () => {
+      if (!heroVideo) return;
+      heroVideo.muted = !heroVideo.muted;
+      if (!heroVideo.muted) {
+        heroVideo.volume = 1;
+        heroVideo.play().catch(() => {});
+      }
+      syncMusicButton();
+    });
+    syncMusicButton();
+
+    const themePill = document.getElementById("themePill");
+    const themeBtns = Array.from(document.querySelectorAll(".theme-btn[data-theme]"));
+    const THEME_KEY = "ara_theme_mode";
+
+    function applyTheme(mode) {
+      const val = ["light", "evening", "dark"].includes(mode) ? mode : "dark";
+      document.body.setAttribute("data-theme", val);
+      try { localStorage.setItem(THEME_KEY, val); } catch (_) {}
+      if (themePill) {
+        const pos = val === "light" ? "0" : val === "evening" ? "1" : "2";
+        themePill.setAttribute("data-pos", pos);
+      }
+    }
+
+    themeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+    });
+
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme) applyTheme(savedTheme);
+    } catch (_) {}
+
   </script>
 </body>
 </html>
