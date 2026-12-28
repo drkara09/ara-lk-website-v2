@@ -2090,6 +2090,248 @@
       color: #cbd5e1;
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
     }
+  
+    /* Creator Studio Tools: Hashtag Generator, Upload Planner, TikTok Profile Analyzer */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .studio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .studio-card.span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .studio-card {
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .studio-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .studio-head h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .studio-sub {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .studio-input,
+    .studio-select {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(12, 24, 46, 0.35);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    body[data-theme="light"] .studio-input,
+    body[data-theme="light"] .studio-select {
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .studio-input {
+      flex: 1 1 200px;
+    }
+
+    .studio-input:focus,
+    .studio-select:focus {
+      border-color: var(--cyan);
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(186, 230, 253, 0.24);
+      background: rgba(4, 10, 22, 0.42);
+      min-height: 54px;
+    }
+
+    body[data-theme="light"] .tag-cloud {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(36, 198, 255, 0.16);
+      border: 1px solid rgba(186, 230, 253, 0.38);
+      cursor: pointer;
+    }
+
+    .tag-chip:hover {
+      border-color: var(--cyan);
+      background: rgba(36, 198, 255, 0.28);
+    }
+
+    .planner-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .planner-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(12, 24, 46, 0.28);
+    }
+
+    body[data-theme="light"] .planner-item {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .planner-item.done {
+      opacity: 0.72;
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .planner-main strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .planner-main span {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .planner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-toggle-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(36, 198, 255, 0.16);
+      color: var(--cyan);
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .status-toggle-btn.is-done {
+      background: rgba(34, 197, 94, 0.24);
+      border-color: rgba(34, 197, 94, 0.6);
+      color: #bbf7d0;
+    }
+
+    body[data-theme="light"] .status-toggle-btn.is-done {
+      color: #166534;
+    }
+
+    .analyzer-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .analyzer-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .analyzer-stat-box {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(12, 24, 46, 0.28);
+    }
+
+    body[data-theme="light"] .analyzer-stat-box {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .analyzer-stat-box strong {
+      display: block;
+      font-size: 1.12rem;
+      color: var(--cyan);
+    }
+
+    .analyzer-stat-box span {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .growth-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .growth-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      transition: width 0.35s ease;
+    }
+
+    .tips-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
   </style>
 </head>
 <body class="gate-locked" data-theme="dark">
@@ -2149,6 +2391,8 @@
     <a href="#contact-hub">Hub Options <span>↗</span></a>
     <button class="drawer-action" id="openContactDrawerBtn" type="button">Contact Admin <span>✉</span></button>
     <a href="#video-hub">Video Hub <span>🎬</span></a>
+    <a href="#creator-studio">Hashtag &amp; Planner <span>✦</span></a>
+    <a href="#creator-studio">Profile Analyzer <span>📊</span></a>
     <a href="#team-warriors">Team Warriors <span>⚔</span></a>
     <a href="#creator-card">Creator <span>↗</span></a>
     <div class="drawer-divider"></div>
@@ -2490,6 +2734,87 @@
   </section>
 
   <!-- Creator Identity Card -->
+    <!-- Creator Studio: Hashtag Generator, Upload Planner, TikTok Profile Analyzer -->
+  <section id="creator-studio" class="wrap">
+    <div class="sec-head">
+      <h2>Creator Studio Tools</h2>
+      <p>05.2 // Hashtags • Planner • Analyzer</p>
+    </div>
+
+    <div class="studio-grid">
+      <!-- 1. Hashtag Generator -->
+      <article class="studio-card glass-clear">
+        <div class="studio-head">
+          <h3>Hashtag Generator</h3>
+          <button class="copy-btn" id="copyAllHashtagsBtn" type="button">Copy All</button>
+        </div>
+        <p class="studio-sub">Video topic එක අනුව Sinhala / English hashtags &amp; trending ideas generate කරන්න.</p>
+        <div class="studio-controls">
+          <input class="studio-input" id="hashtagTopicInput" type="text" placeholder="Enter video topic (e.g. wadan, boot, love, jjk, bike)..." />
+          <select class="studio-select" id="hashtagLangSelect" aria-label="Hashtag language">
+            <option value="both" selected>Sinhala + English</option>
+            <option value="en">English Only</option>
+            <option value="si">Sinhala Only</option>
+          </select>
+          <button class="btn primary" id="generateHashtagsBtn" type="button">Generate</button>
+        </div>
+        <div class="role-pills" id="trendingTopicPills" aria-label="Trending hashtag ideas">
+          <button type="button" class="role-pill-btn active" data-topic="wadan">Trending: Wadan</button>
+          <button type="button" class="role-pill-btn" data-topic="boot">Boot Status</button>
+          <button type="button" class="role-pill-btn" data-topic="love">Love Edits</button>
+          <button type="button" class="role-pill-btn" data-topic="bike">Bike Rides</button>
+          <button type="button" class="role-pill-btn" data-topic="anime">Anime / JJK</button>
+        </div>
+        <div class="tag-cloud" id="hashtagOutputCloud" aria-live="polite"></div>
+      </article>
+
+      <!-- 2. Upload Planner -->
+      <article class="studio-card glass-clear">
+        <div class="studio-head">
+          <h3>Upload Planner</h3>
+          <span class="acc-log-tag" id="plannerSummaryTag">0 Done • 0 Pending</span>
+        </div>
+        <p class="studio-sub">Video upload schedule, content ideas, posting reminders, and Completed / Pending status.</p>
+        <form id="plannerForm" class="studio-controls">
+          <input class="studio-input" id="plannerIdeaInput" type="text" required placeholder="Content idea / video title..." />
+          <input class="studio-input" id="plannerScheduleInput" type="text" placeholder="Schedule &amp; reminder (e.g. Today 7:30 PM)" style="flex:0 1 180px;" />
+          <button class="btn primary" type="submit">+ Add</button>
+        </form>
+        <div class="filters" id="plannerFilters">
+          <button class="filter-btn active" data-pfilter="all" type="button">All</button>
+          <button class="filter-btn" data-pfilter="pending" type="button">Pending</button>
+          <button class="filter-btn" data-pfilter="completed" type="button">Completed</button>
+        </div>
+        <div class="planner-list" id="plannerList"></div>
+      </article>
+
+      <!-- 3. TikTok Profile Analyzer -->
+      <article class="studio-card glass-clear span-2">
+        <div class="studio-head">
+          <h3>TikTok Profile Analyzer</h3>
+          <span class="acc-log-tag">Public Info • Comparison • Growth • Tips</span>
+        </div>
+        <p class="studio-sub">Public profile information, follower comparison against your archive, growth tracking, and profile improvement tips.</p>
+        <div class="studio-controls">
+          <input class="studio-input" id="analyzerHandleInput" type="text" value="@ara.lk" placeholder="TikTok handle (e.g. @ara.lk)" />
+          <input class="studio-input" id="analyzerFollowersInput" type="number" min="0" value="6603" placeholder="Current followers" style="flex:0 1 150px;" />
+          <input class="studio-input" id="analyzerLikesInput" type="number" min="0" value="184300" placeholder="Total likes" style="flex:0 1 150px;" />
+          <input class="studio-input" id="analyzerTargetInput" type="number" min="1" value="10000" placeholder="Goal followers" style="flex:0 1 150px;" />
+          <button class="btn primary" id="runAnalyzerBtn" type="button">Analyze</button>
+        </div>
+        <div class="analyzer-stats" id="analyzerStats"></div>
+        <div>
+          <div class="draft-meta-bar" style="margin-bottom:6px;">
+            <span id="analyzerGoalLabel">Goal Progress: 0%</span>
+            <span id="analyzerComparisonLabel">Archive Avg: —</span>
+          </div>
+          <div class="growth-bar-track"><div class="growth-bar-fill" id="analyzerGrowthBar"></div></div>
+        </div>
+        <ul class="tips-list" id="analyzerTipsList"></ul>
+      </article>
+    </div>
+  </section>
+
   <section id="creator-card" class="wrap">
     <div class="sec-head">
       <h2>Creator Identity</h2>
@@ -3637,6 +3962,259 @@
       const msg = encodeURIComponent("Hi ARA LK! I have a question about the Growing Hub TikTok reach packages.");
       window.open(`https://wa.me/${GROWING_HUB_WHATSAPP}?text=${msg}`, "_blank", "noopener,noreferrer");
     });
+
+    // --- Creator Studio: Hashtag Generator ---
+    const hashtagTopicInput = document.getElementById("hashtagTopicInput");
+    const hashtagLangSelect = document.getElementById("hashtagLangSelect");
+    const generateHashtagsBtn = document.getElementById("generateHashtagsBtn");
+    const copyAllHashtagsBtn = document.getElementById("copyAllHashtagsBtn");
+    const hashtagOutputCloud = document.getElementById("hashtagOutputCloud");
+    const trendingPills = Array.from(document.querySelectorAll("#trendingTopicPills .role-pill-btn"));
+    let currentGeneratedTags = [];
+
+    const TRENDING_BANK = {
+      en: ["#fyp", "#viral", "#trending", "#tiktoksrilanka", "#reels", "#edit", "#aesthetic", "#creator"],
+      si: ["#සිංහල", "#වදන්", "#ටික්ටොක්", "#ශ්‍රීලංකා", "#පට්ට", "#ආදරේ"]
+    };
+
+    function buildHashtags(rawTopic, lang) {
+      const clean = (rawTopic || "wadan").trim().toLowerCase();
+      const slug = clean.replace(/[^a-z0-9඀-෿]+/gi, "").slice(0, 24) || "edit";
+      const topicEn = clean.replace(/[^a-z0-9]+/gi, "");
+      const tags = new Set();
+
+      if (lang === "en" || lang === "both") {
+        if (topicEn) {
+          tags.add(`#${topicEn}`);
+          tags.add(`#${topicEn}edit`);
+          tags.add(`#${topicEn}status`);
+          tags.add(`#${topicEn}tiktok`);
+        }
+        ["#aralk", "#arastatus", ...TRENDING_BANK.en].forEach((t) => tags.add(t));
+      }
+
+      if (lang === "si" || lang === "both") {
+        tags.add(`#${slug}`);
+        tags.add(`#${slug}වදන්`);
+        TRENDING_BANK.si.forEach((t) => tags.add(t));
+      }
+
+      return Array.from(tags).slice(0, 16);
+    }
+
+    function renderHashtags() {
+      const topic = hashtagTopicInput?.value || "wadan";
+      const lang = hashtagLangSelect?.value || "both";
+      currentGeneratedTags = buildHashtags(topic, lang);
+      if (!hashtagOutputCloud) return;
+      hashtagOutputCloud.replaceChildren(
+        ...currentGeneratedTags.map((tag) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tag-chip";
+          btn.textContent = tag;
+          btn.addEventListener("click", () => copyText(tag));
+          return btn;
+        })
+      );
+    }
+
+    generateHashtagsBtn?.addEventListener("click", renderHashtags);
+    hashtagLangSelect?.addEventListener("change", renderHashtags);
+    hashtagTopicInput?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        renderHashtags();
+      }
+    });
+    trendingPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        trendingPills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        if (hashtagTopicInput) hashtagTopicInput.value = pill.dataset.topic || "";
+        renderHashtags();
+      });
+    });
+    copyAllHashtagsBtn?.addEventListener("click", () => {
+      if (!currentGeneratedTags.length) return;
+      copyText(currentGeneratedTags.join(" "));
+    });
+    renderHashtags();
+
+    // --- Creator Studio: Upload Planner ---
+    const PLANNER_KEY = "ara_upload_planner_v1";
+    const plannerForm = document.getElementById("plannerForm");
+    const plannerIdeaInput = document.getElementById("plannerIdeaInput");
+    const plannerScheduleInput = document.getElementById("plannerScheduleInput");
+    const plannerList = document.getElementById("plannerList");
+    const plannerSummaryTag = document.getElementById("plannerSummaryTag");
+    const plannerFilterBtns = Array.from(document.querySelectorAll("#plannerFilters .filter-btn"));
+    let plannerFilter = "all";
+
+    let plannerItems = [
+      { id: 1, title: "Sinhala Boot Wadan Reel #12", schedule: "Today • 7:30 PM Reminder", done: false },
+      { id: 2, title: "Motorbike Candid Edit + Trend Audio", schedule: "Tomorrow • 6:00 PM Reminder", done: true }
+    ];
+
+    try {
+      const savedPlanner = JSON.parse(localStorage.getItem(PLANNER_KEY) || "null");
+      if (Array.isArray(savedPlanner) && savedPlanner.length) plannerItems = savedPlanner;
+    } catch (_) {}
+
+    function saveAndRenderPlanner() {
+      try { localStorage.setItem(PLANNER_KEY, JSON.stringify(plannerItems)); } catch (_) {}
+      const doneCount = plannerItems.filter((x) => x.done).length;
+      const pendingCount = plannerItems.length - doneCount;
+      if (plannerSummaryTag) {
+        plannerSummaryTag.textContent = `${doneCount} Completed • ${pendingCount} Pending`;
+      }
+      if (!plannerList) return;
+      const filtered = plannerItems.filter((item) => {
+        if (plannerFilter === "completed") return item.done;
+        if (plannerFilter === "pending") return !item.done;
+        return true;
+      });
+      if (!filtered.length) {
+        plannerList.innerHTML = '<div class="planner-item"><span class="acc-note">No items in this view.</span></div>';
+        return;
+      }
+      plannerList.replaceChildren(
+        ...filtered.map((item) => {
+          const row = document.createElement("div");
+          row.className = `planner-item${item.done ? " done" : ""}`;
+          const main = document.createElement("div");
+          main.className = "planner-main";
+          const strong = document.createElement("strong");
+          strong.textContent = item.title;
+          const span = document.createElement("span");
+          span.textContent = item.schedule || "Reminder not set";
+          main.append(strong, span);
+
+          const actions = document.createElement("div");
+          actions.className = "planner-actions";
+          const toggleBtn = document.createElement("button");
+          toggleBtn.type = "button";
+          toggleBtn.className = `status-toggle-btn${item.done ? " is-done" : ""}`;
+          toggleBtn.textContent = item.done ? "Completed" : "Pending";
+          toggleBtn.addEventListener("click", () => {
+            item.done = !item.done;
+            saveAndRenderPlanner();
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "copy-btn";
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", () => {
+            plannerItems = plannerItems.filter((x) => x.id !== item.id);
+            saveAndRenderPlanner();
+          });
+          actions.append(toggleBtn, delBtn);
+          row.append(main, actions);
+          return row;
+        })
+      );
+    }
+
+    plannerForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = (plannerIdeaInput?.value || "").trim();
+      if (!title) return;
+      const schedule = (plannerScheduleInput?.value || "").trim() || "Reminder: Set time";
+      plannerItems.unshift({ id: Date.now(), title, schedule, done: false });
+      if (plannerIdeaInput) plannerIdeaInput.value = "";
+      if (plannerScheduleInput) plannerScheduleInput.value = "";
+      saveAndRenderPlanner();
+      showToast("Added to Upload Planner ✓");
+    });
+
+    plannerFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        plannerFilterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        plannerFilter = btn.dataset.pfilter || "all";
+        saveAndRenderPlanner();
+      });
+    });
+    saveAndRenderPlanner();
+
+    // --- Creator Studio: TikTok Profile Analyzer ---
+    const analyzerHandleInput = document.getElementById("analyzerHandleInput");
+    const analyzerFollowersInput = document.getElementById("analyzerFollowersInput");
+    const analyzerLikesInput = document.getElementById("analyzerLikesInput");
+    const analyzerTargetInput = document.getElementById("analyzerTargetInput");
+    const runAnalyzerBtn = document.getElementById("runAnalyzerBtn");
+    const analyzerStats = document.getElementById("analyzerStats");
+    const analyzerGoalLabel = document.getElementById("analyzerGoalLabel");
+    const analyzerComparisonLabel = document.getElementById("analyzerComparisonLabel");
+    const analyzerGrowthBar = document.getElementById("analyzerGrowthBar");
+    const analyzerTipsList = document.getElementById("analyzerTipsList");
+
+    function runProfileAnalyzer() {
+      const rawHandle = (analyzerHandleInput?.value || "@ara.lk").trim();
+      const handle = rawHandle.startsWith("@") ? rawHandle : `@${rawHandle}`;
+      const followers = Math.max(0, Number(analyzerFollowersInput?.value || 0));
+      const likes = Math.max(0, Number(analyzerLikesInput?.value || 0));
+      const target = Math.max(1, Number(analyzerTargetInput?.value || 10000));
+
+      const archiveAvgFollowers = Math.round(57800 / 12);
+      const ratio = followers > 0 ? (likes / followers).toFixed(1) : "0.0";
+      const diff = followers - archiveAvgFollowers;
+      const diffLabel = diff >= 0 ? `+${diff.toLocaleString()} vs avg` : `${diff.toLocaleString()} vs avg`;
+      const progressPct = Math.min(100, Math.round((followers / target) * 100));
+
+      if (analyzerStats) {
+        const cards = [
+          { label: "Profile", val: handle },
+          { label: "Followers", val: followers.toLocaleString() },
+          { label: "Likes / Follower", val: `${ratio}x` },
+          { label: "Comparison", val: diffLabel }
+        ];
+        analyzerStats.replaceChildren(
+          ...cards.map((c) => {
+            const box = document.createElement("div");
+            box.className = "analyzer-stat-box";
+            const st = document.createElement("strong");
+            st.textContent = c.val;
+            const sp = document.createElement("span");
+            sp.textContent = c.label;
+            box.append(st, sp);
+            return box;
+          })
+        );
+      }
+
+      if (analyzerGoalLabel) analyzerGoalLabel.textContent = `Goal Progress (${target.toLocaleString()}): ${progressPct}%`;
+      if (analyzerComparisonLabel) analyzerComparisonLabel.textContent = `Archive Avg: ${archiveAvgFollowers.toLocaleString()} followers`;
+      if (analyzerGrowthBar) analyzerGrowthBar.style.width = `${progressPct}%`;
+
+      const tips = [];
+      if (Number(ratio) >= 15) {
+        tips.push("Strong like-to-follower ratio — pin your top 3 highest-retention edits to convert viewers.");
+      } else {
+        tips.push("Hook viewers in the first 1.5s with Sinhala/English caption contrast to boost likes-per-view.");
+      }
+      if (followers < archiveAvgFollowers) {
+        tips.push("Post 1–2 consistent daily clips and cross-link from your Backgrounds Channel to close the archive gap.");
+      } else {
+        tips.push("Above archive average — test series parts (Part 1 / Part 2) to build repeat followers.");
+      }
+      tips.push("Keep bio clean with niche keywords, pinned hub link, and clear upload schedule reminders.");
+
+      if (analyzerTipsList) {
+        analyzerTipsList.replaceChildren(
+          ...tips.map((t) => {
+            const li = document.createElement("li");
+            li.textContent = t;
+            return li;
+          })
+        );
+      }
+    }
+
+    runAnalyzerBtn?.addEventListener("click", runProfileAnalyzer);
+    runProfileAnalyzer();
+
   </script>
 </body>
 </html>
