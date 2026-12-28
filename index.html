@@ -1862,7 +1862,6 @@
       .glass-clear::after { display: none; }
     }
 
-
     .bg-video-wrap.bg-paused .bg-video {
       opacity: 0;
       pointer-events: none;
@@ -1874,7 +1873,6 @@
       border-color: rgba(251, 191, 36, 0.72);
       color: #fde68a;
     }
-
 
     /* Growing Hub Full-Page Overlay */
     .growing-overlay {
@@ -2092,7 +2090,6 @@
       color: #cbd5e1;
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
     }
-
   </style>
 </head>
 <body class="gate-locked" data-theme="dark">
@@ -2129,7 +2126,7 @@
     </video>
   </div>
   <div class="bg-overlay" aria-hidden="true"></div>
-<header class="topbar">
+  <header class="topbar">
     <div class="brand">
       <img src="ara.creative.jpg" alt="ARA LK Logo" />
       <span>ARA'S HUB</span>
@@ -2139,7 +2136,7 @@
       <button class="icon-btn" id="menuToggleBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">☰</button>
       <button class="icon-btn" id="topMusicBtn" type="button" aria-label="Toggle music" title="Music">♫</button>
       <button class="icon-btn" id="topBgVideoBtn" type="button" aria-label="Pause or play background video" title="BG Video" aria-pressed="false">🎬</button>
-</div>
+    </div>
   </header>
 
   <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
@@ -2201,7 +2198,7 @@
       <div class="metric glass-clear"><strong>57.8K</strong><span>Total Followers</span></div>
       <div class="metric glass-clear"><strong>12</strong><span>Tracked Pages</span></div>
       <div class="metric glass-clear"><strong>5 / 3 / 4</strong><span>Active / Sold / Banned</span></div>
-<div class="metric glass-clear"><strong>1.53M</strong><span>Top Page Likes</span></div>
+      <div class="metric glass-clear"><strong>1.53M</strong><span>Top Page Likes</span></div>
     </div>
     <div class="status-bar">
       <div class="status-pill glass-clear">
@@ -2475,7 +2472,6 @@
       </div>
     </article>
   </section>
-
 
   <!-- Growing Hub Launcher Section -->
   <section id="growing-hub" class="wrap">
@@ -2810,7 +2806,6 @@
     </div>
   </div>
 
-
   <!-- Growing Hub Full-Screen Page -->
   <div class="growing-overlay" id="growingOverlay" role="dialog" aria-modal="true" aria-labelledby="growingHubTitle">
     <div class="growing-topbar">
@@ -2913,7 +2908,7 @@
 
     const heroVideo = document.getElementById("heroVideo");
     const topMusicBtn = document.getElementById("topMusicBtn");
-const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
     const menuBackdrop = document.getElementById("menuBackdrop");
     const navDrawer = document.getElementById("navDrawer");
     const openBgDrawerBtn = document.getElementById("openBgDrawerBtn");
@@ -3023,7 +3018,6 @@ const menuToggleBtn = document.getElementById("menuToggleBtn");
       });
     });
 
-    
     const bgVideoWrap = document.querySelector(".bg-video-wrap");
     const topBgVideoBtn = document.getElementById("topBgVideoBtn");
     const drawerBgVideoBtn = document.getElementById("drawerBgVideoBtn");
@@ -3079,7 +3073,7 @@ const menuToggleBtn = document.getElementById("menuToggleBtn");
       topMusicBtn.textContent = isMuted ? "♫" : "❚❚";
     }
 
-const cardVideos = Array.from(document.querySelectorAll(".archive-video, .hub-bg-video"));
+    const cardVideos = Array.from(document.querySelectorAll(".archive-video, .hub-bg-video"));
     cardVideos.forEach((v) => {
       v.muted = true;
       v.volume = 0;
@@ -3258,7 +3252,6 @@ const cardVideos = Array.from(document.querySelectorAll(".archive-video, .hub-bg
     closeVideoModalBtn.addEventListener("click", closeVideoPreview);
     videoModal.addEventListener("click", (e) => {
       if (e.target === videoModal) closeVideoPreview();
-        closeGrowingHub();
     });
 
     const contactModal = document.getElementById("contactModal");
@@ -3491,9 +3484,12 @@ const cardVideos = Array.from(document.querySelectorAll(".archive-video, .hub-bg
         closeBgModal();
         closeWarriorsModal();
         closeVideoPreview();
+        if (growingOverlay?.classList.contains("open")) {
+          closeGrowingHub(true);
+        }
       }
     });
-  
+
     function enterSite(skipSave = false) {
       if (domainGate) domainGate.classList.add("done");
       document.body.classList.remove("gate-locked");
@@ -3505,6 +3501,13 @@ const cardVideos = Array.from(document.querySelectorAll(".archive-video, .hub-bg
         heroVideo.play().catch(() => {});
       }
     }
+
+    // Fix 1: Skip Start Gate on page refresh if already entered in this session
+    try {
+      if (sessionStorage.getItem(GATE_KEY) === "1") {
+        enterSite(true);
+      }
+    } catch (_) {}
 
     startDomainBtn?.addEventListener("click", () => enterSite(false));
 
@@ -3569,8 +3572,7 @@ const cardVideos = Array.from(document.querySelectorAll(".archive-video, .hub-bg
       if (savedTheme) applyTheme(savedTheme);
     } catch (_) {}
 
-
-    // Growing Hub Full-Screen Overlay
+    // Growing Hub Full-Screen Overlay + Fix 2: Phone Back button (popstate) support
     const GROWING_HUB_WHATSAPP = "94774539865";
     const growingOverlay = document.getElementById("growingOverlay");
     const openGrowingDrawerBtn = document.getElementById("openGrowingDrawerBtn");
@@ -3578,27 +3580,47 @@ const cardVideos = Array.from(document.querySelectorAll(".archive-video, .hub-bg
     const openGrowingSectionBtn = document.getElementById("openGrowingSectionBtn");
     const closeGrowingBtn = document.getElementById("closeGrowingBtn");
     const growingChatBtn = document.getElementById("growingChatBtn");
+    let growingPushedHistory = false;
 
     function openGrowingHub() {
       closeDrawer();
       if (growingOverlay) {
+        const alreadyOpen = growingOverlay.classList.contains("open");
         growingOverlay.classList.add("open");
         growingOverlay.scrollTop = 0;
         document.body.classList.add("modal-open");
+        if (!alreadyOpen && !growingPushedHistory) {
+          try {
+            history.pushState({ araGrowingHub: true }, "", "#growing-hub-view");
+            growingPushedHistory = true;
+          } catch (_) {}
+        }
       }
     }
 
-    function closeGrowingHub() {
+    function closeGrowingHub(fromPopstate = false) {
       if (growingOverlay) {
         growingOverlay.classList.remove("open");
         document.body.classList.remove("modal-open");
       }
+      if (growingPushedHistory) {
+        growingPushedHistory = false;
+        if (!fromPopstate) {
+          try { history.back(); } catch (_) {}
+        }
+      }
     }
+
+    window.addEventListener("popstate", () => {
+      if (growingOverlay?.classList.contains("open")) {
+        closeGrowingHub(true);
+      }
+    });
 
     openGrowingDrawerBtn?.addEventListener("click", openGrowingHub);
     openGrowingHeroBtn?.addEventListener("click", openGrowingHub);
     openGrowingSectionBtn?.addEventListener("click", openGrowingHub);
-    closeGrowingBtn?.addEventListener("click", closeGrowingHub);
+    closeGrowingBtn?.addEventListener("click", () => closeGrowingHub(false));
 
     document.querySelectorAll(".growing-pkg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -3615,7 +3637,6 @@ const cardVideos = Array.from(document.querySelectorAll(".archive-video, .hub-bg
       const msg = encodeURIComponent("Hi ARA LK! I have a question about the Growing Hub TikTok reach packages.");
       window.open(`https://wa.me/${GROWING_HUB_WHATSAPP}?text=${msg}`, "_blank", "noopener,noreferrer");
     });
-
   </script>
 </body>
 </html>
