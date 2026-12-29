@@ -2734,7 +2734,7 @@
   </section>
 
   <!-- Creator Identity Card -->
-  <!-- Creator Studio: Hashtag Generator, Upload Planner, TikTok Profile Analyzer -->
+    <!-- Creator Studio: Hashtag Generator, Upload Planner, TikTok Profile Analyzer -->
   <section id="creator-studio" class="wrap">
     <div class="sec-head">
       <h2>Creator Studio Tools</h2>
@@ -3461,14 +3461,33 @@
     const openAppsHeroBtn = document.getElementById("openAppsHeroBtn");
     const closeAppsModalBtn = document.getElementById("closeAppsModalBtn");
 
+    function pushOverlayHistory(name) {
+      if (window._araActiveOverlay === name) return;
+      try {
+        history.pushState({ araOverlay: name }, "", `#${name}`);
+        window._araActiveOverlay = name;
+      } catch (_) {}
+    }
+
+    function popOverlayHistory(name, fromPopstate = false) {
+      if (window._araActiveOverlay === name) {
+        window._araActiveOverlay = null;
+        if (!fromPopstate) {
+          try { history.back(); } catch (_) {}
+        }
+      }
+    }
+
     function openAppsModal() {
-      closeDrawer();
+      closeDrawer(true);
       appsModal.classList.add("open");
       document.body.classList.add("modal-open");
+      pushOverlayHistory("admin-apps");
     }
-    function closeAppsModal() {
+    function closeAppsModal(fromPopstate = false) {
       appsModal.classList.remove("open");
       document.body.classList.remove("modal-open");
+      popOverlayHistory("admin-apps", fromPopstate);
     }
 
     openAppsVaultBtn.addEventListener("click", openAppsModal);
@@ -3555,13 +3574,15 @@
       videoModal.classList.add("open");
       document.body.classList.add("modal-open");
       previewModalPlayer.play().catch(() => {});
+      pushOverlayHistory("video-preview");
     }
 
-    function closeVideoPreview() {
+    function closeVideoPreview(fromPopstate = false) {
       previewModalPlayer.pause();
       previewModalPlayer.removeAttribute("src");
       videoModal.classList.remove("open");
       document.body.classList.remove("modal-open");
+      popOverlayHistory("video-preview", fromPopstate);
     }
 
     document.querySelectorAll(".archive-card").forEach((card) => {
@@ -3584,13 +3605,15 @@
     const closeContactModalBtn = document.getElementById("closeContactModalBtn");
 
     function openContactModal() {
-      closeDrawer();
+      closeDrawer(true);
       contactModal.classList.add("open");
       document.body.classList.add("modal-open");
+      pushOverlayHistory("contact-admin");
     }
-    function closeContactModal() {
+    function closeContactModal(fromPopstate = false) {
       contactModal.classList.remove("open");
       document.body.classList.remove("modal-open");
+      popOverlayHistory("contact-admin", fromPopstate);
     }
 
     openContactHeroBtn.addEventListener("click", openContactModal);
@@ -3626,13 +3649,15 @@
     );
 
     function openBgModal() {
-      closeDrawer();
+      closeDrawer(true);
       bgModal.classList.add("open");
       document.body.classList.add("modal-open");
+      pushOverlayHistory("backgrounds-hub");
     }
-    function closeBgModal() {
+    function closeBgModal(fromPopstate = false) {
       bgModal.classList.remove("open");
       document.body.classList.remove("modal-open");
+      popOverlayHistory("backgrounds-hub", fromPopstate);
     }
 
     openBgGroupBtn.addEventListener("click", openBgModal);
@@ -3670,15 +3695,17 @@
     }
 
     function openWarriorsModal() {
-      closeDrawer();
+      closeDrawer(true);
       warriorsModal.classList.add("open");
       document.body.classList.add("modal-open");
       updateWarriorsPreview();
+      pushOverlayHistory("team-warriors-join");
     }
 
-    function closeWarriorsModal() {
+    function closeWarriorsModal(fromPopstate = false) {
       warriorsModal.classList.remove("open");
       document.body.classList.remove("modal-open");
+      popOverlayHistory("team-warriors-join", fromPopstate);
     }
 
     function buildWarriorsMessage() {
@@ -3848,12 +3875,18 @@
       navDrawer?.classList.add("open");
       menuBackdrop?.classList.add("open");
       menuToggleBtn?.setAttribute("aria-expanded", "true");
+      pushOverlayHistory("nav-menu");
     }
 
-    function closeDrawer() {
+    function closeDrawer(skipHistory = false) {
       navDrawer?.classList.remove("open");
       menuBackdrop?.classList.remove("open");
       menuToggleBtn?.setAttribute("aria-expanded", "false");
+      if (!skipHistory) {
+        popOverlayHistory("nav-menu", false);
+      } else if (window._araActiveOverlay === "nav-menu") {
+        window._araActiveOverlay = null;
+      }
     }
 
     menuToggleBtn?.addEventListener("click", () => {
@@ -3908,17 +3941,15 @@
     let growingPushedHistory = false;
 
     function openGrowingHub() {
-      closeDrawer();
+      closeDrawer(true);
       if (growingOverlay) {
         const alreadyOpen = growingOverlay.classList.contains("open");
         growingOverlay.classList.add("open");
         growingOverlay.scrollTop = 0;
         document.body.classList.add("modal-open");
-        if (!alreadyOpen && !growingPushedHistory) {
-          try {
-            history.pushState({ araGrowingHub: true }, "", "#growing-hub-view");
-            growingPushedHistory = true;
-          } catch (_) {}
+        if (!alreadyOpen) {
+          growingPushedHistory = true;
+          pushOverlayHistory("growing-hub-view");
         }
       }
     }
@@ -3928,12 +3959,8 @@
         growingOverlay.classList.remove("open");
         document.body.classList.remove("modal-open");
       }
-      if (growingPushedHistory) {
-        growingPushedHistory = false;
-        if (!fromPopstate) {
-          try { history.back(); } catch (_) {}
-        }
-      }
+      growingPushedHistory = false;
+      popOverlayHistory("growing-hub-view", fromPopstate);
     }
 
     window.addEventListener("popstate", () => {
@@ -3942,27 +3969,27 @@
         return;
       }
       if (appsModal?.classList.contains("open")) {
-        closeAppsModal();
+        closeAppsModal(true);
         return;
       }
       if (contactModal?.classList.contains("open")) {
-        closeContactModal();
+        closeContactModal(true);
         return;
       }
       if (bgModal?.classList.contains("open")) {
-        closeBgModal();
+        closeBgModal(true);
         return;
       }
       if (warriorsModal?.classList.contains("open")) {
-        closeWarriorsModal();
+        closeWarriorsModal(true);
         return;
       }
       if (videoModal?.classList.contains("open")) {
-        closeVideoPreview();
+        closeVideoPreview(true);
         return;
       }
       if (navDrawer?.classList.contains("open")) {
-        closeDrawer();
+        closeDrawer(true);
       }
     });
 
