@@ -2734,7 +2734,7 @@
   </section>
 
   <!-- Creator Identity Card -->
-    <!-- Creator Studio: Hashtag Generator, Upload Planner, TikTok Profile Analyzer -->
+  <!-- Creator Studio: Hashtag Generator, Upload Planner, TikTok Profile Analyzer -->
   <section id="creator-studio" class="wrap">
     <div class="sec-head">
       <h2>Creator Studio Tools</h2>
@@ -3939,6 +3939,30 @@
     window.addEventListener("popstate", () => {
       if (growingOverlay?.classList.contains("open")) {
         closeGrowingHub(true);
+        return;
+      }
+      if (appsModal?.classList.contains("open")) {
+        closeAppsModal();
+        return;
+      }
+      if (contactModal?.classList.contains("open")) {
+        closeContactModal();
+        return;
+      }
+      if (bgModal?.classList.contains("open")) {
+        closeBgModal();
+        return;
+      }
+      if (warriorsModal?.classList.contains("open")) {
+        closeWarriorsModal();
+        return;
+      }
+      if (videoModal?.classList.contains("open")) {
+        closeVideoPreview();
+        return;
+      }
+      if (navDrawer?.classList.contains("open")) {
+        closeDrawer();
       }
     });
 
