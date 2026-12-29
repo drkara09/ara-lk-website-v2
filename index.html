@@ -2332,6 +2332,163 @@
       color: var(--muted);
     }
 
+
+    /* === v3 POLISH: Badges for For Sale / Private / Missing === */
+    .badge.forsale-acc {
+      color: #075985;
+      background: rgba(56, 189, 248, 0.24);
+      border: 1px solid rgba(56, 189, 248, 0.6);
+    }
+    body:not([data-theme="light"]) .badge.forsale-acc { color: #bae6fd; }
+
+    .badge.private-acc {
+      color: #5b21b6;
+      background: rgba(167, 139, 250, 0.24);
+      border: 1px solid rgba(167, 139, 250, 0.6);
+    }
+    body:not([data-theme="light"]) .badge.private-acc { color: #ddd6fe; }
+
+    .badge.missing-acc {
+      color: #334155;
+      background: rgba(148, 163, 184, 0.28);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+    body:not([data-theme="light"]) .badge.missing-acc { color: #e2e8f0; }
+
+    .acc-card[data-status="forsale"] { border-color: rgba(56, 189, 248, 0.45); }
+    .acc-card[data-status="private"] { border-color: rgba(167, 139, 250, 0.45); }
+    .acc-card[data-status="missing"] { border-color: rgba(148, 163, 184, 0.45); }
+
+    /* === v3 POLISH: Background Video Responsive (Tablet & Laptop) === */
+    @media (min-width: 768px) {
+      .bg-video-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: url("backsite.jpg") center / cover no-repeat var(--bg);
+      }
+      .bg-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        max-width: 100vw;
+        max-height: 100vh;
+      }
+    }
+    @media (min-width: 1024px) {
+      .bg-video {
+        object-fit: cover;
+        object-position: center 45%;
+        transform: none;
+      }
+    }
+
+    /* === v3 POLISH: Light Mode Readability Fix === */
+    body[data-theme="light"] .bg-overlay {
+      background: linear-gradient(180deg, rgba(241, 245, 249, 0.68) 0%, rgba(226, 232, 240, 0.78) 100%) !important;
+    }
+    body[data-theme="light"] h1,
+    body[data-theme="light"] h2,
+    body[data-theme="light"] h3,
+    body[data-theme="light"] .kicker,
+    body[data-theme="light"] .creator-sub,
+    body[data-theme="light"] .lead,
+    body[data-theme="light"] .scroll-hint,
+    body[data-theme="light"] .sec-head,
+    body[data-theme="light"] .metric strong,
+    body[data-theme="light"] .acc-handle,
+    body[data-theme="light"] .acc-meta,
+    body[data-theme="light"] .acc-note,
+    body[data-theme="light"] .result-count,
+    body[data-theme="light"] .brand,
+    body[data-theme="light"] .nav-drawer a,
+    body[data-theme="light"] .drawer-action {
+      text-shadow: none !important;
+    }
+    body[data-theme="light"] .glass-clear {
+      background: rgba(255, 255, 255, 0.78) !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    }
+    body[data-theme="light"] .cmd-item,
+    body[data-theme="light"] .analyzer-stat-box,
+    body[data-theme="light"] .tag-cloud,
+    body[data-theme="light"] .warriors-preview-box {
+      background: rgba(255, 255, 255, 0.85) !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+    }
+    body[data-theme="light"] .copy-btn {
+      background: rgba(2, 132, 199, 0.12) !important;
+      color: #0369a1 !important;
+      border-color: rgba(2, 132, 199, 0.35) !important;
+    }
+    body[data-theme="light"] .filter-btn {
+      background: rgba(255, 255, 255, 0.8) !important;
+      color: #1e293b !important;
+      border-color: rgba(15, 23, 42, 0.18) !important;
+    }
+    body[data-theme="light"] .filter-btn.active {
+      background: #0284c7 !important;
+      color: #ffffff !important;
+    }
+    body[data-theme="light"] .btn {
+      background: rgba(255, 255, 255, 0.86) !important;
+      color: #0f172a !important;
+      border-color: rgba(15, 23, 42, 0.18) !important;
+    }
+    body[data-theme="light"] .btn.primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      filter: none !important;
+    }
+    body[data-theme="light"] .metric.featured strong { color: #0284c7 !important; }
+    body[data-theme="light"] .acc-meta,
+    body[data-theme="light"] .creator-role,
+    body[data-theme="light"] .warriors-badge,
+    body[data-theme="light"] .kicker,
+    body[data-theme="light"] h1 span { color: #0369a1 !important; }
+    body[data-theme="light"] .nav-drawer {
+      background: rgba(255, 255, 255, 0.94) !important;
+      border-color: rgba(15, 23, 42, 0.15) !important;
+    }
+    body[data-theme="light"] .bg-modal-card:not(.has-wallpaper):not(.has-apps-wallpaper),
+    body[data-theme="light"] .video-modal-card {
+      background: rgba(255, 255, 255, 0.94) !important;
+      color: #0f172a !important;
+    }
+
+    /* === v3 POLISH: Nothing Here Overlay === */
+    .nothing-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 88;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        linear-gradient(180deg, rgba(4, 8, 17, 0.72), rgba(4, 8, 17, 0.88)),
+        url("backsite.jpg") center / cover no-repeat #040811;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .nothing-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .nothing-card {
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: 20px;
+    }
+
   </style>
 </head>
 <body class="gate-locked" data-theme="dark">
@@ -2391,7 +2548,7 @@
     <a href="#contact-hub">Hub Options <span>↗</span></a>
     <button class="drawer-action" id="openContactDrawerBtn" type="button">Contact Admin <span>✉</span></button>
     <a href="#video-hub">Video Hub <span>🎬</span></a>
-    <a href="#creator-studio">Hashtag &amp; Planner <span>✦</span></a>
+    <a href="#creator-studio">Hashtag &amp; Analyzer <span>✦</span></a>
     <a href="#creator-studio">Profile Analyzer <span>📊</span></a>
     <a href="#team-warriors">Team Warriors <span>⚔</span></a>
     <a href="#creator-card">Creator <span>↗</span></a>
@@ -2441,21 +2598,21 @@
       <div class="metric glass-clear featured"><strong>2.5M+</strong><span>Combined Likes Across Archive</span></div>
       <div class="metric glass-clear"><strong>57.8K</strong><span>Total Followers</span></div>
       <div class="metric glass-clear"><strong>12</strong><span>Tracked Pages</span></div>
-      <div class="metric glass-clear"><strong>5 / 3 / 4</strong><span>Active / Sold / Banned</span></div>
+      <div class="metric glass-clear"><strong>1 / 1 / 4 / 4 / 1 / 1</strong><span>Active / Sale / Sold / Ban / Priv / Miss</span></div>
       <div class="metric glass-clear"><strong>1.53M</strong><span>Top Page Likes</span></div>
     </div>
     <div class="status-bar">
       <div class="status-pill glass-clear">
         <span class="status-dot green"></span>
-        <div><strong>Active Pages:</strong> <span>5 live creator accounts</span></div>
+        <div><strong>Active / For Sale:</strong> <span>1 live • 1 for sale</span></div>
       </div>
       <div class="status-pill glass-clear">
         <span class="status-dot amber"></span>
-        <div><strong>Sold Archive:</strong> <span>3 transferred pages</span></div>
+        <div><strong>Sold Archive:</strong> <span>4 transferred pages</span></div>
       </div>
       <div class="status-pill glass-clear">
         <span class="status-dot red"></span>
-        <div><strong>Banned Log:</strong> <span>4 pages tracked (history)</span></div>
+        <div><strong>Other Status:</strong> <span>4 banned • 1 private • 1 missing</span></div>
       </div>
     </div>
   </section>
@@ -2469,9 +2626,12 @@
     <div class="toolbar">
       <div class="filters">
         <button class="filter-btn active" data-filter="all" type="button">All (12)</button>
-        <button class="filter-btn" data-filter="active" type="button">Active (5)</button>
-        <button class="filter-btn" data-filter="sold" type="button">Sold (3)</button>
+        <button class="filter-btn" data-filter="active" type="button">Active (1)</button>
+        <button class="filter-btn" data-filter="forsale" type="button">For Sale (1)</button>
+        <button class="filter-btn" data-filter="sold" type="button">Sold (4)</button>
         <button class="filter-btn" data-filter="banned" type="button">Banned (4)</button>
+        <button class="filter-btn" data-filter="private" type="button">Private (1)</button>
+        <button class="filter-btn" data-filter="missing" type="button">Missing (1)</button>
       </div>
       <div class="search-wrap">
         <input class="search-input" id="pageSearch" type="search" placeholder="Search account or status..." aria-label="Search TikTok pages" />
@@ -2496,13 +2656,13 @@
         </div>
         <div class="acc-footer"><span class="acc-log-tag">Legacy Archive</span><button class="copy-btn" type="button" data-copy="Account 2">Copy</button></div>
       </article>
-      <article class="acc-card glass-clear" data-status="active" data-likes="184300" data-followers="6603">
+      <article class="acc-card glass-clear" data-status="forsale" data-likes="184300" data-followers="6603">
         <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#3</span>Account 3</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#3</span>Account 3</span><span class="badge forsale-acc">For Sale</span></div>
           <div class="acc-meta">6,603 Followers • 184.3K Likes</div>
           <p class="acc-note">ARA STATUS • Location: Not Supported • "WHERE FEELINGS BECOME WORDS"</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="Account 3">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Available For Sale</span><button class="copy-btn" type="button" data-copy="Account 3">Copy</button></div>
       </article>
       <article class="acc-card glass-clear" data-status="sold" data-likes="134600" data-followers="3087">
         <div>
@@ -2512,13 +2672,13 @@
         </div>
         <div class="acc-footer"><span class="acc-log-tag">Sold Archive</span><button class="copy-btn" type="button" data-copy="Account 4">Copy</button></div>
       </article>
-      <article class="acc-card glass-clear" data-status="active" data-likes="100200" data-followers="6648">
+      <article class="acc-card glass-clear" data-status="sold" data-likes="100200" data-followers="6648">
         <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#5</span>Account 5</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#5</span>Account 5</span><span class="badge sold-acc">Sold</span></div>
           <div class="acc-meta">6,648 Followers • 100.2K Likes</div>
           <p class="acc-note">Secondary edit vault • "ERASE ALL YOUR FACKING MEMORIES".</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Live Page</span><button class="copy-btn" type="button" data-copy="Account 5">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Sold Archive</span><button class="copy-btn" type="button" data-copy="Account 5">Copy</button></div>
       </article>
       <article class="acc-card glass-clear" data-status="active" data-likes="77500" data-followers="1542">
         <div>
@@ -2536,13 +2696,13 @@
         </div>
         <div class="acc-footer"><span class="acc-log-tag">Sold Archive</span><button class="copy-btn" type="button" data-copy="Account 7">Copy</button></div>
       </article>
-      <article class="acc-card glass-clear" data-status="active" data-likes="54300" data-followers="1575">
+      <article class="acc-card glass-clear" data-status="private" data-likes="54300" data-followers="1575">
         <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#8</span>Account 8</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#8</span>Account 8</span><span class="badge private-acc">Private</span></div>
           <div class="acc-meta">1,575 Followers • 54.3K Likes</div>
           <p class="acc-note">Backup status & roster page.</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Backup</span><button class="copy-btn" type="button" data-copy="Account 8">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Private Account</span><button class="copy-btn" type="button" data-copy="Account 8">Copy</button></div>
       </article>
       <article class="acc-card glass-clear" data-status="banned" data-likes="50400" data-followers="2602">
         <div>
@@ -2568,13 +2728,13 @@
         </div>
         <div class="acc-footer"><span class="acc-log-tag">Appeal Log</span><button class="copy-btn" type="button" data-copy="Account 11">Copy</button></div>
       </article>
-      <article class="acc-card glass-clear" data-status="active" data-likes="12800" data-followers="284">
+      <article class="acc-card glass-clear" data-status="missing" data-likes="12800" data-followers="284">
         <div>
-          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#12</span>Account 12</span><span class="badge active-acc">Active</span></div>
+          <div class="acc-top"><span class="acc-handle"><span class="acc-rank">#12</span>Account 12</span><span class="badge missing-acc">Missing</span></div>
           <div class="acc-meta">284 Followers • 12.8K Likes</div>
           <p class="acc-note">Admin: Not Supported • "WRITING MY OWN UNFINISHED STORY"</p>
         </div>
-        <div class="acc-footer"><span class="acc-log-tag">Admin: Not Supported</span><button class="copy-btn" type="button" data-copy="Account 12">Copy</button></div>
+        <div class="acc-footer"><span class="acc-log-tag">Missing Log</span><button class="copy-btn" type="button" data-copy="Account 12">Copy</button></div>
       </article>
     </div>
   </section>
@@ -2602,7 +2762,7 @@
     </div>
 
     <div class="contact-hub-grid">
-      <a class="hub-option not-supported" id="whatsappHubCard" href="#contact-hub" aria-disabled="true" data-real-href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" data-real-desc="Direct message for edits, collabs, and private inquiries via WhatsApp.">
+      <a class="hub-option not-supported" id="whatsappHubCard" href="#contact-hub" aria-disabled="true" data-real-href="#contact-hub" data-real-desc="Direct message for edits, collabs, and private inquiries via WhatsApp.">
         <video class="hub-bg-video" autoplay muted loop playsinline preload="metadata"><source src="backvd.mp4" type="video/mp4" /></video>
         <div class="hub-top"><span class="hub-chip">Not Supported</span><span class="hub-chip alt">WhatsApp</span></div>
         <h3>WhatsApp Direct</h3>
@@ -2707,12 +2867,22 @@
           </p>
         </div>
       </div>
-      <div class="warriors-actions">
-        <div class="actions">
-          <a class="btn primary" href="https://www.pexels.com/search/videos/neon%20city/" target="_blank" rel="noopener noreferrer">Pexels Clips ↗</a>
-          <a class="btn" href="https://pixabay.com/videos/search/sky%20nature/" target="_blank" rel="noopener noreferrer">Pixabay Clips ↗</a>
+      <div class="warriors-actions" style="flex-direction:column; align-items:flex-start; gap:12px;">
+        <div style="width:100%;">
+          <div class="warriors-meta" style="margin-bottom:6px; color:var(--cyan);">Background Videos</div>
+          <div class="actions">
+            <a class="btn primary" href="https://www.pexels.com/search/videos/neon%20city/" target="_blank" rel="noopener noreferrer">Pexels Clips ↗</a>
+            <a class="btn" href="https://pixabay.com/videos/search/sky%20nature/" target="_blank" rel="noopener noreferrer">Pixabay Clips ↗</a>
+          </div>
         </div>
-        <span class="warriors-meta">External Links • No Heavy Autoplay</span>
+        <div style="width:100%; padding-top:10px; border-top:1px solid rgba(186,230,253,0.2);">
+          <div class="warriors-meta" style="margin-bottom:6px; color:var(--cyan);">Background Photos</div>
+          <div class="actions">
+            <a class="btn primary" href="https://www.pinterest.com/search/pins/?q=city%20background%20photos" target="_blank" rel="noopener noreferrer">Pinterest City Photos ↗</a>
+            <a class="btn" href="https://unsplash.com/s/photos/city-night-background" target="_blank" rel="noopener noreferrer">Unsplash Photos ↗</a>
+          </div>
+        </div>
+        <span class="warriors-meta">External Links • Videos &amp; Wallpapers</span>
       </div>
     </article>
   </section>
@@ -2738,7 +2908,7 @@
   <section id="creator-studio" class="wrap">
     <div class="sec-head">
       <h2>Creator Studio Tools</h2>
-      <p>05.2 // Hashtags • Planner • Analyzer</p>
+      <p>05.2 // Hashtags • Analyzer</p>
     </div>
 
     <div class="studio-grid">
@@ -2766,26 +2936,6 @@
           <button type="button" class="role-pill-btn" data-topic="anime">Anime / JJK</button>
         </div>
         <div class="tag-cloud" id="hashtagOutputCloud" aria-live="polite"></div>
-      </article>
-
-      <!-- 2. Upload Planner -->
-      <article class="studio-card glass-clear">
-        <div class="studio-head">
-          <h3>Upload Planner</h3>
-          <span class="acc-log-tag" id="plannerSummaryTag">0 Done • 0 Pending</span>
-        </div>
-        <p class="studio-sub">Video upload schedule, content ideas, posting reminders, and Completed / Pending status.</p>
-        <form id="plannerForm" class="studio-controls">
-          <input class="studio-input" id="plannerIdeaInput" type="text" required placeholder="Content idea / video title..." />
-          <input class="studio-input" id="plannerScheduleInput" type="text" placeholder="Schedule &amp; reminder (e.g. Today 7:30 PM)" style="flex:0 1 180px;" />
-          <button class="btn primary" type="submit">+ Add</button>
-        </form>
-        <div class="filters" id="plannerFilters">
-          <button class="filter-btn active" data-pfilter="all" type="button">All</button>
-          <button class="filter-btn" data-pfilter="pending" type="button">Pending</button>
-          <button class="filter-btn" data-pfilter="completed" type="button">Completed</button>
-        </div>
-        <div class="planner-list" id="plannerList"></div>
       </article>
 
       <!-- 3. TikTok Profile Analyzer -->
@@ -2837,10 +2987,12 @@
     </button>
 
     <div class="pin-box glass-clear" id="pinGateCard" hidden>
-      <p class="acc-note">Private vault access is protected via Cloudflare Access (Zero Trust) rather than a client-side PIN.</p>
-      <div class="pin-row">
-        <a class="btn primary" href="vault.html">Continue to Vault ↗</a>
-      </div>
+      <p class="acc-note">Enter the creator password to unlock this private area.</p>
+      <form id="creatorPinForm" class="pin-row">
+        <input class="pin-input" id="creatorPinInput" type="password" placeholder="Password" autocomplete="off" required />
+        <button class="btn primary" type="submit">Unlock ↗</button>
+      </form>
+      <p class="pin-err" id="creatorPinErr" role="alert"></p>
     </div>
   </section>
 
@@ -3086,7 +3238,7 @@
         </a>
         <button class="copy-btn" type="button" data-copy="https://www.tiktok.com/@ara.lk?_r=1&_t=ZS-9CP0IuSNmRq">Copy</button>
       </div>
-      <div class="contact-pill not-supported" data-personal-contact="whatsapp" data-real-href="https://wa.me/94774539865?text=Hi%20ARA%20LK%2C%20I%20saw%20your%20website!" data-real-sub="+94 77 453 9865" data-real-copy="+94774539865">
+      <div class="contact-pill not-supported" data-personal-contact="whatsapp" data-real-href="#contact-hub" data-real-sub="Not Supported" data-real-copy="">
         <a class="contact-pill-link" href="#contactModal" aria-disabled="true">
           <span class="contact-pill-label">Contact in WhatsApp</span><span class="contact-pill-sub">Not Supported</span>
         </a>
@@ -3218,6 +3370,17 @@
       </div>
 
       <div class="growing-footer-note">ARA LK • Growing Hub</div>
+    </div>
+  </div>
+
+
+  <!-- Locked Vault: Nothing Here Overlay -->
+  <div class="nothing-overlay" id="nothingOverlay" role="dialog" aria-modal="true" aria-labelledby="nothingTitle">
+    <div class="nothing-card glass-clear">
+      <div class="kicker">PRIVATE ACCESS • UNLOCKED</div>
+      <h2 id="nothingTitle" style="margin:6px 0 10px; font-size:clamp(2rem,5vw,3rem); letter-spacing:0.06em;">NOTHING HERE</h2>
+      <p class="lead" style="margin:0 auto 20px;">You unlocked the private creator space — nothing is posted here yet.</p>
+      <button class="btn primary" id="closeNothingBtn" type="button">← Back to Hub</button>
     </div>
   </div>
 
@@ -3931,7 +4094,7 @@
     } catch (_) {}
 
     // Growing Hub Full-Screen Overlay + Fix 2: Phone Back button (popstate) support
-    const GROWING_HUB_WHATSAPP = "94774539865";
+    const GROWING_HUB_WHATSAPP = "";
     const growingOverlay = document.getElementById("growingOverlay");
     const openGrowingDrawerBtn = document.getElementById("openGrowingDrawerBtn");
     const openGrowingHeroBtn = document.getElementById("openGrowingHeroBtn");
@@ -3964,6 +4127,10 @@
     }
 
     window.addEventListener("popstate", () => {
+      if (nothingOverlay?.classList.contains("open")) {
+        closeNothingOverlay(true);
+        return;
+      }
       if (growingOverlay?.classList.contains("open")) {
         closeGrowingHub(true);
         return;
@@ -4005,13 +4172,51 @@
         const msg = encodeURIComponent(
           `Hi ARA LK! I would like to order the Growing Hub package:\n• Package: ${pkg}\n• Price: ${price}\n\nPlease share the next steps.`
         );
-        window.open(`https://wa.me/${GROWING_HUB_WHATSAPP}?text=${msg}`, "_blank", "noopener,noreferrer");
+        showToast("Direct WhatsApp ordering is temporarily disabled");
       });
     });
 
     growingChatBtn?.addEventListener("click", () => {
       const msg = encodeURIComponent("Hi ARA LK! I have a question about the Growing Hub TikTok reach packages.");
-      window.open(`https://wa.me/${GROWING_HUB_WHATSAPP}?text=${msg}`, "_blank", "noopener,noreferrer");
+      showToast("Direct WhatsApp ordering is temporarily disabled");
+    });
+
+
+    // v3: Creator PIN Gate -> "Nothing Here" Page (Default password: "ara")
+    const CREATOR_VAULT_PASSWORD = "ara";
+    const creatorPinForm = document.getElementById("creatorPinForm");
+    const creatorPinInput = document.getElementById("creatorPinInput");
+    const creatorPinErr = document.getElementById("creatorPinErr");
+    const nothingOverlay = document.getElementById("nothingOverlay");
+    const closeNothingBtn = document.getElementById("closeNothingBtn");
+
+    function openNothingOverlay() {
+      if (!nothingOverlay) return;
+      nothingOverlay.classList.add("open");
+      document.body.classList.add("modal-open");
+      pushOverlayHistory("nothing-here");
+    }
+    function closeNothingOverlay(fromPopstate = false) {
+      if (!nothingOverlay) return;
+      nothingOverlay.classList.remove("open");
+      document.body.classList.remove("modal-open");
+      popOverlayHistory("nothing-here", fromPopstate);
+    }
+
+    creatorPinForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = (creatorPinInput?.value || "").trim();
+      if (val === CREATOR_VAULT_PASSWORD) {
+        if (creatorPinErr) creatorPinErr.textContent = "";
+        if (creatorPinInput) creatorPinInput.value = "";
+        openNothingOverlay();
+      } else {
+        if (creatorPinErr) creatorPinErr.textContent = "Wrong password. Try again.";
+      }
+    });
+    closeNothingBtn?.addEventListener("click", () => closeNothingOverlay(false));
+    nothingOverlay?.addEventListener("click", (e) => {
+      if (e.target === nothingOverlay) closeNothingOverlay(false);
     });
 
     // --- Creator Studio: Hashtag Generator ---
